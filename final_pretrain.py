@@ -174,8 +174,19 @@ def run_scale(name: str, device: torch.device) -> None:
     measured = full_bpb(model, val_data, int(candidate["max_seq_len"]), device)
     items = load_benchmark_items(10**9, seed=1337)
     print(f"[{name}] full benchmarks  {len(items)} questions", flush=True)
-    quiz = evaluate_mcq_accuracy(model, items, device)
     parameter_count = int(model.get_num_params())
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+    # Same quiz as the search. The batch size does not change the accuracy.
+    quiz_batch = 8 if parameter_count > 180_000_000 else 32
+    try:
+        quiz = evaluate_mcq_accuracy(model, items, device, batch_size=quiz_batch)
+    except RuntimeError as exc:
+        if "out of memory" not in str(exc).lower():
+            raise
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        quiz = evaluate_mcq_accuracy(model, items, device, batch_size=1)
     score = overall_score(measured["bpb"], quiz["mean_benchmark_acc"], parameter_count)
     out_dir = scale_dir / "final"
     out_dir.mkdir(parents=True, exist_ok=True)

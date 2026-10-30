@@ -61,7 +61,11 @@ Recursive self-improvement, as implemented here, is a loop that retrieves a pret
 \end{figure}}{}
 
 \section{Discussion}
-A keep at 10M is evidence about that 10M training budget. Results compares each kept arXiv id with the other widths that tried it. The logged idea often repeats the edit already in the model, so that comparison is about the edit that was written. It becomes evidence about a wider model only where the same edit was retrained at that width. The widths in this study cover a factor of twenty, not the jump from 200M to 10T. The wall-clock budget also gives the smaller models more tokens, which is reported per trial so that a throughput win can be separated from a loss win.
+The keep rule is not a bits-per-byte rule. In the logs so far, dropping the quiz term flips every disagreement between the composite and bits per byte, and dropping the parameter term flips none. At 100M the rank correlation of the composite with bits per byte is weak, so a keep at that width is not a ranking by held-out loss. The same code and the same step count produce one score. The one-minute budget does not fix the step count, so an unchanged file can still score differently when the minute fits more or fewer steps.
+
+No arXiv id in the current logs was kept at two widths. A keep at one width was discarded at the other widths that tried it, or it was not tried again. The logged edit usually restates the change already in the model: parallel residuals where that was the keep, and LayerScale where that was the keep. Where proposal sources were saved, most of them are byte-identical to the kept file. Those rows are not tests of the paper named in the ledger.
+
+A claim that one change scales has to train that same file at the other widths for the same number of steps. That is the \texttt{--scale-test} option. The per-scale search does not do it: each width picks its own papers, and the written edit often leaves the code unchanged. Results is regenerated from the logs. A width that is still running, or that has not started, is the one whose table is incomplete. Read that width from the table.
 
 \InputIfFileExists{appendix_papers.tex}{}{}
 
@@ -82,7 +86,7 @@ Yi Tay, Mostafa Dehghani, Samira Abnar, Hyung~Won Chung, William Fedus, Jinfeng 
 \newblock Scaling laws vs model architectures: How does inductive bias influence scaling?
 \newblock \emph{arXiv:2207.10551}, 2022.
 
-\bibitem[Ivgi et~al.(2022)]{ivgi2022}
+\bibitem[Ivgi et~al.(2022)Ivgi, Carmon, and Berant]{ivgi2022}
 Maor Ivgi, Yair Carmon, and Jonathan Berant.
 \newblock Scaling laws under the microscope: Predicting transformer performance from small scale experiments.
 \newblock \emph{arXiv:2202.06387}, 2022.

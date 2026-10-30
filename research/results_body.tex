@@ -7,8 +7,8 @@ Scale & Scored & Crashes & Start BPB & Best BPB & Start score & Best score & Spe
 10m & 101 & 0 & 2.352 & 2.274 & 3.696 & 3.592 & 0.725 \\
 50m & 101 & 0 & 2.263 & 2.198 & 3.640 & 3.571 & 0.583 \\
 100m & 99 & 2 & 2.374 & 2.277 & 3.812 & 3.680 & 0.192 \\
-150m & 91 & 2 & 2.365 & 2.287 & 3.860 & 3.764 & 0.810 \\
-200m & 0 & 0 &  &  &  &  &  \\
+150m & 99 & 2 & 2.365 & 2.287 & 3.860 & 3.764 & 0.825 \\
+200m & 2 & 0 & 2.415 & 2.415 & 3.930 & 3.930 & n/a \\
 \bottomrule
 \end{tabular}
 
@@ -26,7 +26,7 @@ Scale & Logged & Composite & BPB only & vs BPB & No quiz & No param \\
 \end{tabular}
 
 
-Across the scored trials in this file, the quiz term ranges from 1.288 to 1.375 and the parameter term ranges from 0.010 to 0.151. The quiz term is the same order of magnitude as bits per byte. The parameter term moves a keep only when an edit changes the parameter count by about ten million or more.
+Across the scored trials in this file, the quiz term ranges from 1.288 to 1.375 and the parameter term ranges from 0.010 to 0.203. The quiz term is the same order of magnitude as bits per byte. The parameter term moves a keep only when an edit changes the parameter count by about ten million or more.
 
 \subsection{Trials where the composite and bits per byte disagree}
 
@@ -58,7 +58,9 @@ The file on disk is the last composite keep. Its bits per byte can be worse than
 
 100m (finished). Last composite keep: iteration 5 (paper 2610.32492), learning rate 0.0003, weight decay 0.1, bits per byte 2.292, score 3.680. Logged change: Keep the shared recursive-pretraining decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-norm, SwiGLU, gated attention, tied embeddings) and add CaiT LayerScal.... Paper edit (one change): CaiT LayerScale on residual branches (Touvron et al., arXiv:2103.17239).
 
-150m (still running). Last composite keep: iteration 28 (hpo), learning rate 0.0003, weight decay 0.1, bits per byte 2.300, score 3.764. Logged change: double learning rate. Architecture edit vs the sequential sandwich block: PaLM/GPT-J parallel attention and MLP (arXiv:2204.02311). Attention and SwiGLU share one pre-norm hidden state; sandwich post-norms are summed onto the residual.
+150m (finished). Last composite keep: iteration 28 (hpo), learning rate 0.0003, weight decay 0.1, bits per byte 2.300, score 3.764. Logged change: double learning rate. Architecture edit vs the sequential sandwich block: PaLM/GPT-J parallel attention and MLP (arXiv:2204.02311). Attention and SwiGLU share one pre-norm hidden state; sandwich post-norms are summed onto the residual.
+
+200m (still running). Baseline, with no keep yet: iteration 0 (baseline), learning rate 0.0003, weight decay 0.1, bits per byte 2.415, score 3.930. Logged change: base.py.
 
 \subsection{Unchanged trials}
 
@@ -71,8 +73,8 @@ Scale & Scored & Distinct outcomes & Repeats \\
 10m & 101 & 56 & 45 \\
 50m & 101 & 40 & 61 \\
 100m & 99 & 24 & 75 \\
-150m & 91 & 59 & 32 \\
-200m & 0 & 0 & 0 \\
+150m & 99 & 62 & 37 \\
+200m & 2 & 2 & 0 \\
 \bottomrule
 \end{tabular}
 
@@ -86,8 +88,8 @@ Scale & Saved sources & Distinct files & Identical to kept & Same steps, differe
 10m & 0 & 0 & 0 & 0 \\
 50m & 0 & 0 & 0 & 0 \\
 100m & 0 & 0 & 0 & 0 \\
-150m & 59 & 6 & 54 & 0 \\
-200m & 0 & 0 & 0 & 0 \\
+150m & 67 & 6 & 62 & 0 \\
+200m & 2 & 2 & 1 & 0 \\
 \bottomrule
 \end{tabular}
 
@@ -124,10 +126,10 @@ Scale & Paper trials & Mention parallel & Mention LayerScale \\
 10m & 91 & 86 & 0 \\
 50m & 94 & 91 & 85 \\
 100m & 94 & 0 & 91 \\
-150m & 86 & 79 & 0 \\
-200m & 0 & 0 & 0 \\
+150m & 94 & 87 & 0 \\
+200m & 1 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 
 
-Notes under \texttt{research/\allowbreak{}papers} cover 190 of 190 ledger ids.
+Notes under \texttt{research/\allowbreak{}papers} cover 193 of 193 ledger ids.

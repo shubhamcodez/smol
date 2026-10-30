@@ -195,6 +195,7 @@ def train_for_budget(
     budget_seconds: float,
     device: torch.device,
     init_checkpoint: Path | None = None,
+    max_steps: int | None = None,
 ) -> tuple[TransformerLM, int, float, bool]:
     torch.manual_seed(int(candidate["seed"]))
     if device.type == "cuda":
@@ -232,6 +233,7 @@ def train_for_budget(
     generator = torch.Generator(device="cpu").manual_seed(int(candidate["seed"]) + 1)
     batch_size = int(candidate["batch_size"])
     seq_len = int(candidate["max_seq_len"])
+    wide_model = model.get_num_params() > 180_000_000
 
     if device.type == "cuda":
         torch.cuda.synchronize()
@@ -242,21 +244,35 @@ def train_for_budget(
     usage = _Usage()
     budget_ticks = max(int(round(budget_seconds)), 1)
     progress = tqdm(
-        total=budget_ticks,
+        total=max_steps if max_steps is not None else budget_ticks,
         desc="train",
-        bar_format="{l_bar}{bar}| {n}/{total}s [{elapsed}<{remaining}]  {postfix}",
+        bar_format=(
+            "{l_bar}{bar}| {n}/{total} steps [{elapsed}<{remaining}]  {postfix}"
+            if max_steps is not None
+            else "{l_bar}{bar}| {n}/{total}s [{elapsed}<{remaining}]  {postfix}"
+        ),
         dynamic_ncols=True,
         leave=True,
         mininterval=0.5,
     )
     try:
-        while step < 5 or time.perf_counter() - start < budget_seconds:
+        while True:
+            if max_steps is not None:
+                if step >= max_steps:
+                    break
+            elif step >= 5 and time.perf_counter() - start >= budget_seconds:
+                break
             step += 1
             inputs, targets = train_shard.sample_batch(batch_size, seq_len, generator, device)
             optimizer.zero_grad(set_to_none=True)
             vocab = int(model.config.vocab_size)
             logit_bytes = batch_size * seq_len * vocab * 2
-            loss_chunk = seq_len if logit_bytes < 256_000_000 else min(128, seq_len)
+            # The chunked loss is the same mean token loss. A 200M model keeps
+            # the language-model head in 128-token pieces so the step fits in 6GB.
+            if wide_model:
+                loss_chunk = min(128, seq_len)
+            else:
+                loss_chunk = seq_len if logit_bytes < 256_000_000 else min(128, seq_len)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
                 result = model(
                     inputs,
@@ -285,11 +301,11 @@ def train_for_budget(
             # A single partial pass of the shard is not labeled as an epoch.
             if tokens_seen >= shard_tokens:
                 bits.insert(0, f"epoch {tokens_seen / shard_tokens:.1f}")
-            progress.n = min(int(elapsed), budget_ticks)
+            progress.n = step if max_steps is not None else min(int(elapsed), budget_ticks)
             progress.set_postfix_str("   ".join(bits), refresh=False)
             progress.refresh()
     finally:
-        progress.n = min(int(time.perf_counter() - start), budget_ticks)
+        progress.n = step if max_steps is not None else min(int(time.perf_counter() - start), budget_ticks)
         progress.refresh()
         progress.close()
     if device.type == "cuda":
@@ -309,6 +325,7 @@ def main() -> None:
     parser.add_argument("--bpb-batches", type=int, default=32)
     parser.add_argument("--init-checkpoint", type=Path, default=None)
     parser.add_argument("--paper-ids", default="")
+    parser.add_argument("--max-steps", type=int, default=0)
     args = parser.parse_args()
 
     candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
@@ -326,6 +343,7 @@ def main() -> None:
         args.budget_seconds,
         device,
         init_checkpoint=args.init_checkpoint,
+        max_steps=args.max_steps if args.max_steps > 0 else None,
     )
 
     seq_len = int(candidate["max_seq_len"])
@@ -339,8 +357,20 @@ def main() -> None:
         device=device,
     )
     items = load_benchmark_items(args.benchmark_limit, seed=args.benchmark_seed)
-    bench = evaluate_mcq_accuracy(model, items, device)
     parameter_count = model.get_num_params()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+    # Each choice is scored on its own. The batch size does not change the accuracy.
+    # A 32-row logit tensor does not fit beside a 200M model in 6GB.
+    bench_batch = 8 if parameter_count > 180_000_000 else 32
+    try:
+        bench = evaluate_mcq_accuracy(model, items, device, batch_size=bench_batch)
+    except RuntimeError as exc:
+        if "out of memory" not in str(exc).lower():
+            raise
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        bench = evaluate_mcq_accuracy(model, items, device, batch_size=1)
     score = overall_score(
         bpb_metrics["bpb"],
         bench["mean_benchmark_acc"],

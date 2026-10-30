@@ -1880,9 +1880,9 @@ Trial papers are appended below as they are used. Related-work entries used in t
 
 ## 2610.38277
 
-@article{paper2026261038277,
-  title={2610.38277},
-  author={Unknown},
+@article{Chen2026261038277,
+  title={The Role of Quantization in Loss Spikes},
+  author={Zaiqian Chen and Aditya Somasundaram and Sophie Li and Sean McLeish and John Kirchenbauer and Tom Goldstein and Micah Goldblum},
   year={2026},
   journal={arXiv preprint arXiv:2610.38277},
   url={https://arxiv.org/abs/2610.38277}
@@ -1891,9 +1891,9 @@ Trial papers are appended below as they are used. Related-work entries used in t
 
 ## 2409.19806
 
-@article{paper2024240919806,
-  title={2409.19806},
-  author={Unknown},
+@article{Hanif2024240919806,
+  title={PALM: Few-Shot Prompt Learning for Audio Language Models},
+  author={Asif Hanif and Maha Tufail Agro and Mohammad Areeb Qazi and Hanan Aldarmaki},
   year={2024},
   journal={arXiv preprint arXiv:2409.19806},
   url={https://arxiv.org/abs/2409.19806}
@@ -2128,5 +2128,38 @@ Trial papers are appended below as they are used. Related-work entries used in t
   year={2026},
   journal={arXiv preprint arXiv:2609.35694},
   url={https://arxiv.org/abs/2609.35694}
+}
+
+
+## 2506.00486
+
+@article{Wu2025250600486,
+  title={It Takes a Good Model to Train a Good Model: Generalized Gaussian Priors for Optimized LLMs},
+  author={Jun Wu and Patrick Huang and Jiangtao Wen and Yuxing Han},
+  year={2025},
+  journal={arXiv preprint arXiv:2506.00486},
+  url={https://arxiv.org/abs/2506.00486}
+}
+
+
+## 2507.15142
+
+@article{Nigatu2025250715142,
+  title={A Case Against Implicit Standards: Homophone Normalization in Machine Translation for Languages that use the Ge'ez Script},
+  author={Hellina Hailu Nigatu and Atnafu Lambebo Tonja and Henok Biadglign Ademtew and Hizkel Mitiku Alemayehu and Negasi Haile Abadi and Tadesse Destaw Belay and Seid Muhie Yimam},
+  year={2025},
+  journal={arXiv preprint arXiv:2507.15142},
+  url={https://arxiv.org/abs/2507.15142}
+}
+
+
+## 2608.27370
+
+@article{Luo2026260827370,
+  title={Puro-2B: Poor Lab's Qwen2-1.5B Trained on RTX 5090 within $5090},
+  author={Kairong Luo and Jiarui Cui and Yaorui Yin and Shengqi Chen and Yiming Yang and Linxiang Gao and Yanmohan Wang and Chengxia Li and Mingzhe Zhang and Kaifeng Lyu and Wenguang Chen},
+  year={2026},
+  journal={arXiv preprint arXiv:2608.27370},
+  url={https://arxiv.org/abs/2608.27370}
 }
 

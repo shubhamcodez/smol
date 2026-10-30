@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import re
 import shutil
 import urllib.request
@@ -397,7 +396,13 @@ def run_trial(
     )
 
 
-def run_scale(scale: dict[str, Any], iterations: int, budget_seconds: float, api_key: str) -> None:
+def run_scale(
+    scale: dict[str, Any],
+    iterations: int,
+    budget_seconds: float,
+    api_key: str,
+    scale_test: int | None = None,
+) -> None:
     install_architecture(scale)
     rows = read_rows(scale)
     candidate = load_candidate(scale)
@@ -410,6 +415,9 @@ def run_scale(scale: dict[str, Any], iterations: int, budget_seconds: float, api
         rows.append(row)
         save_candidate(scale, candidate)
         print(f"[{scale['name']}] baseline bpb {row['bpb']}", flush=True)
+        if scale_test is not None:
+            steps = int(row["training_steps"]) if scale_test < 0 else scale_test
+            scale_test_trial(scale, candidate, 0, "baseline", "", steps)
     best_score = min(float(row["score"]) for row in rows if row.get("score") is not None)
     done = max((int(row["iteration"]) for row in rows if row.get("phase") != "baseline"), default=0)
     for iteration in range(done + 1, iterations + 1):
@@ -447,6 +455,12 @@ def run_scale(scale: dict[str, Any], iterations: int, budget_seconds: float, api
                 [paper_id] if paper_id else [],
                 budget_seconds,
             )
+            if scale_test is not None:
+                try:
+                    steps = int(metrics.get("training_steps") or 0) if scale_test < 0 else scale_test
+                    scale_test_trial(scale, proposal, iteration, phase, paper_id, steps)
+                except Exception as error:
+                    print(f"[{scale['name']}] scale-test failed {error}", flush=True)
         except Exception as error:
             install_architecture(scale)
             append_metrics(
@@ -566,6 +580,21 @@ def _escape_tex(text: str) -> str:
     return "".join(replacements.get(char, char) for char in text)
 
 
+_CITE = re.compile(r"\[@(\*?)([A-Za-z0-9]+)\]")
+
+
+def _prose_tex(part: str) -> str:
+    pieces: list[str] = []
+    last = 0
+    for match in _CITE.finditer(part):
+        pieces.append(_escape_tex(part[last:match.start()]))
+        command = r"\citet*" if match.group(1) else r"\citet"
+        pieces.append(command + "{" + match.group(2) + "}")
+        last = match.end()
+    pieces.append(_escape_tex(part[last:]))
+    return "".join(pieces)
+
+
 def _inline_tex(text: str) -> str:
     parts = text.split("`")
     rendered = []
@@ -573,7 +602,7 @@ def _inline_tex(text: str) -> str:
         if index % 2 == 1:
             rendered.append(_breakable_texttt(part))
         else:
-            rendered.append(_escape_tex(part))
+            rendered.append(_prose_tex(part))
     return "".join(rendered)
 
 
@@ -1129,152 +1158,113 @@ def write_report() -> None:
     write_paper_appendix()
 
 
-def another_search_running() -> bool:
-    import psutil
+def scale_test_trial(
+    home: dict[str, Any],
+    home_candidate: dict[str, Any],
+    iteration: int,
+    phase: str,
+    paper_id: str,
+    steps: int,
+) -> None:
+    """Train the model.py just evaluated at every other width for a fixed step count.
 
-    me = os.getpid()
-    for proc in psutil.process_iter(["pid", "cmdline"]):
-        if proc.info.get("pid") == me:
-            continue
-        command = proc.info.get("cmdline") or []
-        if any("scale_experiment.py" in part for part in command):
-            return True
-    return False
-
-
-def transfer_change(source: Path, selected: set[str], budget_seconds: float) -> None:
-    """Train one architecture at every selected width, and train base.py at those widths too.
-
-    Size fields come from the scale table. Learning rate, weight decay, sequence
-    length, batch, and seed stay on the shared defaults. This does not write the
-    search ledger. It refuses to start while another scale_experiment.py is running.
+    The home trial has already run. This does not write the other scales' ledgers.
     """
-    if another_search_running():
-        raise SystemExit("scale_experiment.py is already running; the transfer test waits until that process exits")
-    source = source.resolve()
-    if not source.is_file():
-        raise SystemExit(f"transfer source does not exist: {source}")
-    label = re.sub(r"[^\w.\-]+", "_", source.stem) or "change"
-    out_dir = SCALES_ROOT / "transfer" / label
+    if steps < 1:
+        return
+    out_dir = scale_dir(home) / "scale-test"
     out_dir.mkdir(parents=True, exist_ok=True)
     log_path = out_dir / "metrics.jsonl"
-    done = set()
+    done: set[tuple[int, str]] = set()
     if log_path.exists():
         for line in log_path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
-            row = json.loads(line)
-            if row.get("status") != "crash":
-                done.add((row.get("scale"), row.get("arm")))
-    backup = out_dir / "model.py.before-transfer"
-    if not backup.exists():
-        shutil.copy2(MODEL_PATH, backup)
-    base_bytes = BASE_PATH.read_bytes()
-    same_as_base = source.read_bytes() == base_bytes
-    arms = [("proposal", source)] if same_as_base else [("baseline", BASE_PATH), ("proposal", source)]
-    try:
-        for scale in SCALES:
-            if scale["name"] not in selected:
-                continue
-            candidate = candidate_for(scale)
-            for arm, path in arms:
-                if (scale["name"], arm) in done:
-                    print(f"[transfer] {scale['name']} {arm} already logged", flush=True)
-                    continue
-                print(f"[transfer] {scale['name']} {arm} {budget_seconds:.0f}s", flush=True)
-                shutil.copy2(path, MODEL_PATH)
-                run_id = f"transfer-{label}-{scale['name']}-{arm}"
-                try:
-                    metrics = evaluate(
-                        out_dir / f"{scale['name']}-{arm}-candidate.json",
-                        candidate,
-                        run_id,
-                        out_dir / "artifacts",
-                        budget_seconds,
-                        "cuda",
-                        64,
-                        32,
-                        None,
-                        [],
-                        1337,
-                    )
-                except Exception as error:
-                    row = {
-                        "scale": scale["name"],
-                        "arm": arm,
-                        "status": "crash",
-                        "source": str(path),
-                        "idea": str(error)[:300],
-                        "score": None,
-                    }
-                    with log_path.open("a", encoding="utf-8") as handle:
-                        handle.write(json.dumps(row) + "\n")
-                    print(f"[transfer] {scale['name']} {arm} crash {error}", flush=True)
-                    continue
-                trained = metrics.get("candidate") or candidate
-                steps = int(metrics.get("training_steps") or 0)
-                seq = int(trained.get("max_seq_len") or candidate["max_seq_len"])
-                batch = int(trained.get("batch_size") or candidate["batch_size"])
-                row = {
-                    "scale": scale["name"],
-                    "arm": arm,
-                    "status": "ok",
-                    "source": str(path),
-                    "target_parameters": scale["target"],
-                    "score": metrics.get("score"),
-                    "bpb": metrics.get("bpb"),
-                    "validation_loss": metrics.get("validation_loss"),
-                    "mean_benchmark_acc": metrics.get("mean_benchmark_acc"),
-                    "task_accuracy": metrics.get("task_accuracy"),
-                    "parameter_count": metrics.get("parameter_count"),
-                    "training_seconds": metrics.get("training_seconds"),
-                    "training_steps": steps,
-                    "tokens": steps * batch * seq,
-                    "learning_rate": trained.get("learning_rate"),
-                    "weight_decay": trained.get("weight_decay"),
-                    "run_id": metrics.get("run_id"),
-                }
-                with log_path.open("a", encoding="utf-8") as handle:
-                    handle.write(json.dumps(row) + "\n")
-                print(
-                    f"[transfer] {scale['name']} {arm} score {row['score']} bpb {row['bpb']} steps {steps}",
-                    flush=True,
-                )
-    finally:
-        if backup.exists():
-            shutil.copy2(backup, MODEL_PATH)
-    write_transfer_summary(log_path, out_dir / "summary.tsv")
-
-
-def write_transfer_summary(log_path: Path, summary_path: Path) -> None:
-    rows = []
-    if log_path.exists():
-        rows = [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    by_scale: dict[str, dict[str, dict[str, Any]]] = {}
-    for row in rows:
-        if row.get("status") != "ok":
+            previous = json.loads(line)
+            if previous.get("status") != "crash":
+                done.add((int(previous.get("iteration") or 0), str(previous.get("scale"))))
+    for other in SCALES:
+        if other["name"] == home["name"]:
             continue
-        by_scale.setdefault(row["scale"], {})[row["arm"]] = row
-    lines = ["scale\tbase_bpb\tchange_bpb\tdelta_bpb\tbase_score\tchange_score\tdelta_score\tparameters"]
-    for scale in SCALES:
-        pair = by_scale.get(scale["name"]) or {}
-        base = pair.get("baseline")
-        change = pair.get("proposal")
-        if change is None:
+        if (iteration, other["name"]) in done:
+            print(f"[{home['name']}] scale-test {other['name']} already logged", flush=True)
             continue
-        if base is None:
-            lines.append(
-                f"{scale['name']}\t\t{change.get('bpb')}\t\t\t{change.get('score')}\t\t{change.get('parameter_count')}"
-            )
-            continue
-        delta_bpb = float(change["bpb"]) - float(base["bpb"])
-        delta_score = float(change["score"]) - float(base["score"])
-        lines.append(
-            f"{scale['name']}\t{base['bpb']}\t{change['bpb']}\t{delta_bpb:.6f}\t"
-            f"{base['score']}\t{change['score']}\t{delta_score:.6f}\t{change.get('parameter_count')}"
+        candidate = candidate_for(
+            other,
+            max_seq_len=home_candidate["max_seq_len"],
+            learning_rate=home_candidate["learning_rate"],
+            weight_decay=home_candidate["weight_decay"],
+            batch_size=home_candidate["batch_size"],
+            beta1=home_candidate["beta1"],
+            beta2=home_candidate["beta2"],
+            seed=home_candidate["seed"],
         )
-    summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(summary_path.read_text(encoding="utf-8"), flush=True)
+        run_id = f"{home['name']}-i{iteration:03d}-at-{other['name']}"
+        print(f"[{home['name']}] scale-test {other['name']} {steps} steps", flush=True)
+        try:
+            metrics = evaluate(
+                out_dir / f"{run_id}-candidate.json",
+                candidate,
+                run_id,
+                out_dir / "artifacts",
+                max(float(steps) * 5.0, 600.0),
+                "cuda",
+                64,
+                32,
+                None,
+                [paper_id] if paper_id else [],
+                1337,
+                max_steps=steps,
+            )
+        except Exception as error:
+            crashed = {
+                "home": home["name"],
+                "iteration": iteration,
+                "phase": phase,
+                "paper_id": paper_id,
+                "scale": other["name"],
+                "status": "crash",
+                "steps_requested": steps,
+                "idea": str(error)[:300],
+                "score": None,
+            }
+            with log_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(crashed) + "\n")
+            print(f"[{home['name']}] scale-test {other['name']} crash {error}", flush=True)
+            continue
+        trained = metrics.get("candidate") or candidate
+        trained_steps = int(metrics.get("training_steps") or 0)
+        seq = int(trained.get("max_seq_len") or candidate["max_seq_len"])
+        batch = int(trained.get("batch_size") or candidate["batch_size"])
+        row = {
+            "home": home["name"],
+            "iteration": iteration,
+            "phase": phase,
+            "paper_id": paper_id,
+            "scale": other["name"],
+            "status": "ok",
+            "steps_requested": steps,
+            "target_parameters": other["target"],
+            "score": metrics.get("score"),
+            "bpb": metrics.get("bpb"),
+            "validation_loss": metrics.get("validation_loss"),
+            "mean_benchmark_acc": metrics.get("mean_benchmark_acc"),
+            "task_accuracy": metrics.get("task_accuracy"),
+            "parameter_count": metrics.get("parameter_count"),
+            "training_seconds": metrics.get("training_seconds"),
+            "training_steps": trained_steps,
+            "tokens": trained_steps * batch * seq,
+            "learning_rate": trained.get("learning_rate"),
+            "weight_decay": trained.get("weight_decay"),
+            "run_id": metrics.get("run_id"),
+        }
+        with log_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row) + "\n")
+        print(
+            f"[{home['name']}] scale-test {other['name']} score {row['score']} bpb {row['bpb']} steps {trained_steps}",
+            flush=True,
+        )
+
 
 
 def main() -> None:
@@ -1284,18 +1274,20 @@ def main() -> None:
     parser.add_argument("--scales", default=",".join(scale["name"] for scale in SCALES))
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument(
-        "--transfer",
-        default="",
-        help="Train this architecture file at every selected width, and train base.py at those widths too. Does not start while a search is running.",
+        "--scale-test",
+        nargs="?",
+        const=-1,
+        default=None,
+        type=int,
+        metavar="STEPS",
+        help="After each trial, train that same model at the other widths for STEPS optimizer steps. Omit STEPS to reuse the trial's own step count.",
     )
     args = parser.parse_args()
     if args.report_only:
         write_report()
         return
-    selected = {name.strip() for name in args.scales.split(",") if name.strip()}
-    if args.transfer:
-        transfer_change(Path(args.transfer), selected, args.budget_seconds)
-        return
+    if args.scale_test is not None and args.scale_test != -1 and args.scale_test < 1:
+        raise SystemExit("--scale-test STEPS must be a positive step count")
     original = SCALES_ROOT / "original_model.py"
     if not original.exists():
         shutil.copy2(MODEL_PATH, original)
@@ -1306,7 +1298,7 @@ def main() -> None:
     for scale in SCALES:
         if scale["name"] not in selected:
             continue
-        run_scale(scale, args.iterations, args.budget_seconds, api_key)
+        run_scale(scale, args.iterations, args.budget_seconds, api_key, args.scale_test)
     shutil.copy2(original, MODEL_PATH)
     write_report()
 

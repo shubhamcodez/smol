@@ -155,6 +155,7 @@ def evaluate(
     init_checkpoint: Path | None,
     paper_ids: list[str],
     benchmark_seed: int,
+    max_steps: int | None = None,
 ) -> dict[str, Any]:
     write_json(candidate_path, candidate)
     command = [
@@ -181,6 +182,8 @@ def evaluate(
     ]
     if init_checkpoint is not None:
         command.extend(["--init-checkpoint", str(init_checkpoint)])
+    if max_steps is not None:
+        command.extend(["--max-steps", str(max_steps)])
     completed = subprocess.run(
         command,
         cwd=ROOT,
