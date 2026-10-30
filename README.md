@@ -62,7 +62,7 @@ score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count
 ```
 
 Lower is better. `bpb` is held-out FineWeb bits-per-byte; `mean_benchmark_acc`
-averages one random 64 questions from each of MMLU, ARC-Challenge, and OpenBookQA, shared by every arm in that run (log-likelihood MCQ).
+averages one random 64 questions from each of MMLU, ARC-Challenge, OpenBookQA, ARC-Easy, HellaSwag, PIQA, WinoGrande, BoolQ, CommonsenseQA, and SocialIQA, shared by every arm in that run (log-likelihood MCQ).
 
 ### Literature + checkpoints
 

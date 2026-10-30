@@ -158,13 +158,132 @@ def _load_mmlu(limit: int, rng: random.Random) -> list[dict[str, Any]]:
     return items
 
 
+def _rows(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        raise FileNotFoundError(f"missing benchmark file {path}")
+    return pq.read_table(path).to_pylist()
+
+
+def _letter_index(answer_key: str) -> int:
+    key = str(answer_key).strip().upper()
+    if len(key) != 1 or key < "A" or key > "Z":
+        raise ValueError(f"expected a letter answer key, got {answer_key!r}")
+    return ord(key) - ord("A")
+
+
+def _load_arc_easy(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "arc_easy" / "test.parquet"), limit, rng)
+    items = []
+    for row in rows:
+        labels = list(row["choices"]["label"])
+        items.append(
+            {
+                "question": row["question"],
+                "choices": _choice_texts_arc_obqa(row["choices"]),
+                "answer": labels.index(row["answerKey"]),
+                "task": "arc_easy",
+            }
+        )
+    return items
+
+
+def _load_hellaswag(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "hellaswag" / "validation.parquet"), limit, rng)
+    return [
+        {
+            "question": row["ctx"],
+            "choices": list(row["endings"]),
+            "answer": int(row["label"]),
+            "task": "hellaswag",
+        }
+        for row in rows
+    ]
+
+
+def _load_piqa(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "piqa" / "validation.parquet"), limit, rng)
+    return [
+        {
+            "question": row["goal"],
+            "choices": [row["sol1"], row["sol2"]],
+            "answer": int(row["label"]),
+            "task": "piqa",
+        }
+        for row in rows
+    ]
+
+
+def _load_winogrande(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "winogrande" / "validation.parquet"), limit, rng)
+    return [
+        {
+            "question": row["sentence"],
+            "choices": [row["option1"], row["option2"]],
+            "answer": int(row["answer"]) - 1,
+            "task": "winogrande",
+        }
+        for row in rows
+    ]
+
+
+def _load_boolq(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "boolq" / "validation.parquet"), limit, rng)
+    items = []
+    for row in rows:
+        answer = row["answer"]
+        yes = answer if isinstance(answer, bool) else str(answer).strip().lower() == "true"
+        items.append(
+            {
+                "question": f"{row['passage'].strip()}\n{row['question'].strip()}",
+                "choices": ["no", "yes"],
+                "answer": 1 if yes else 0,
+                "task": "boolq",
+            }
+        )
+    return items
+
+
+def _load_commonsenseqa(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "commonsenseqa" / "validation.parquet"), limit, rng)
+    return [
+        {
+            "question": row["question"],
+            "choices": list(row["choices"]["text"]),
+            "answer": _letter_index(row["answerKey"]),
+            "task": "commonsenseqa",
+        }
+        for row in rows
+    ]
+
+
+def _load_socialiqa(limit: int, rng: random.Random) -> list[dict[str, Any]]:
+    rows = _sample_rows(_rows(ROOT / "benchmarks" / "socialiqa" / "validation.parquet"), limit, rng)
+    return [
+        {
+            "question": f"{row['context'].strip()}\n{row['question'].strip()}",
+            "choices": [row["answerA"], row["answerB"], row["answerC"]],
+            "answer": int(row["label"]) - 1,
+            "task": "socialiqa",
+        }
+        for row in rows
+    ]
+
+
 def load_benchmark_items(limit_per_task: int, seed: int | None = None) -> list[dict[str, Any]]:
     rng = random.Random() if seed is None else random.Random(seed)
-    return (
-        _load_mmlu(limit_per_task, rng)
-        + _load_arc(limit_per_task, rng)
-        + _load_openbookqa(limit_per_task, rng)
+    loaders = (
+        _load_mmlu,
+        _load_arc,
+        _load_openbookqa,
+        _load_arc_easy,
+        _load_hellaswag,
+        _load_piqa,
+        _load_winogrande,
+        _load_boolq,
+        _load_commonsenseqa,
+        _load_socialiqa,
     )
+    return [item for loader in loaders for item in loader(limit_per_task, rng)]
 
 
 def format_mcq_prompt(question: str, choice: str) -> tuple[list[int], list[int]]:

@@ -1,0 +1,19 @@
+{
+  "scale": "150m",
+  "stem": "i034",
+  "candidate": {
+    "n_layer": 15,
+    "n_embd": 768,
+    "n_head": 12,
+    "n_kv_head": 4,
+    "intermediate_size": 2304,
+    "max_seq_len": 512,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "batch_size": 1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "seed": 1337
+  },
+  "captured_by": "watch_sources.py"
+}

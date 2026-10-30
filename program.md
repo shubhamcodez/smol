@@ -7,8 +7,10 @@ score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count
 ```
 
 `bpb` is held-out FineWeb bits-per-byte. `mean_benchmark_acc` averages a random
-64 questions from each of MMLU, ARC-Challenge, and OpenBookQA, scored by
-log-likelihood. One loop run shares that draw across the baseline and trials.
+64 questions from each of ten tasks, scored by log-likelihood: MMLU,
+ARC-Challenge, OpenBookQA, ARC-Easy, HellaSwag, PIQA, WinoGrande, BoolQ,
+CommonsenseQA, and SocialIQA. One loop run shares that draw across the
+baseline and trials.
 Lower is better.
 
 ## Literature-driven methodology
@@ -64,6 +66,6 @@ or schedule mutations warm-start from `checkpoints/best`.
 2. Run a baseline before changing anything.
 3. Search for one method and rewrite `model.py` from that paper.
 4. Train for the same wall-clock budget on FineWeb shards.
-5. Measure held-out BPB and one random 64-question sample of MMLU, ARC-Challenge, and OpenBookQA. That sample is shared by the baseline and every trial in the session.
+5. Measure held-out BPB and one random 64-question sample of each of the ten tasks in the score. That sample is shared by the baseline and every trial in the session.
 6. Keep the mutation only when its score improves by at least 0.01.
 7. Log every completed experiment and update paper status when applicable.

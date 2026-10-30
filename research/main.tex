@@ -1,0 +1,101 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{longtable}
+\usepackage{array}
+
+\title{Cross-Scale Transfer of Recursive Pretraining Search\\from 10 Million to 200 Million Parameters}
+\author{Autoresearch study}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recursive self-improvement, as implemented here, is a loop that retrieves a pretraining paper, applies one change to a language model, trains for a fixed wall-clock budget, and keeps the change only when a fixed score falls by at least 0.01. That score is held-out bits per byte, plus twice the error on a ten-task quiz, plus a penalty of \(10^{-9}\) per parameter. Scaling laws for a single architecture do not say whether that keep decision transfers to a larger model. We run the same loop at five widths, about 10M, 50M, 100M, 150M, and 200M parameters, each for 100 iterations from one shared base model. A paper may be tried at more than one width and is never repeated inside one width. The measurement is the trajectory of validation bits per byte, the paper behind every kept edit, and the final architecture at each width.
+\end{abstract}
+
+\section{Introduction}
+\input{introduction_body.tex}
+
+\section{Data}
+\input{data_body.tex}
+
+\section{Methods}
+\input{methods_body.tex}
+
+\section{Results}
+\input{results_body.tex}
+
+\IfFileExists{figures/best_bpb_by_iteration.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/best_bpb_by_iteration.png}
+  \caption{Best validation bits per byte at each width across search iterations.}
+\end{figure}}{}
+
+\IfFileExists{figures/pareto_bpb.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pareto_bpb.png}
+  \caption{Kept models. Each annotation is the title of the paper whose edit produced that point.}
+\end{figure}}{}
+
+\IfFileExists{figures/score_bench_term.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/score_bench_term.png}
+  \caption{The benchmark term of the search score, \(2(1-\mathrm{accuracy})\), at each logged trial.}
+\end{figure}}{}
+
+\IfFileExists{figures/best_score_by_iteration.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/best_score_by_iteration.png}
+  \caption{Best composite search score at each width. Lower is better. This is the quantity the keep rule optimizes.}
+\end{figure}}{}
+
+\section{Discussion}
+A keep at 10M is evidence about that 10M training budget. Results compares each kept arXiv id with the other widths that tried it. The logged idea often repeats the edit already in the model, so that comparison is about the edit that was written. It becomes evidence about a wider model only where the same edit was retrained at that width. The widths in this study cover a factor of twenty, not the jump from 200M to 10T. The wall-clock budget also gives the smaller models more tokens, which is reported per trial so that a throughput win can be separated from a loss win.
+
+\InputIfFileExists{appendix_papers.tex}{}{}
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{9}
+\bibitem[Kaplan et~al.(2020)]{kaplan2020}
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
+\newblock Scaling laws for neural language models.
+\newblock \emph{arXiv:2001.08361}, 2020.
+
+\bibitem[Hoffmann et~al.(2022)]{hoffmann2022}
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de~Las~Casas, Lisa~Anne Hendricks, Johannes Welbl, Aidan Clark, et~al.
+\newblock Training compute-optimal large language models.
+\newblock \emph{arXiv:2203.15556}, 2022.
+
+\bibitem[Tay et~al.(2022)]{tay2022}
+Yi Tay, Mostafa Dehghani, Samira Abnar, Hyung~Won Chung, William Fedus, Jinfeng Rao, Sharan Narang, Vinh~Q. Tran, Dani Yogatama, and Donald Metzler.
+\newblock Scaling laws vs model architectures: How does inductive bias influence scaling?
+\newblock \emph{arXiv:2207.10551}, 2022.
+
+\bibitem[Ivgi et~al.(2022)]{ivgi2022}
+Maor Ivgi, Yair Carmon, and Jonathan Berant.
+\newblock Scaling laws under the microscope: Predicting transformer performance from small scale experiments.
+\newblock \emph{arXiv:2202.06387}, 2022.
+
+\bibitem[Choshen et~al.(2024)]{choshen2024}
+Leshem Choshen, Yang Zhang, and Jacob Andreas.
+\newblock A hitchhiker's guide to scaling law estimation.
+\newblock \emph{arXiv:2410.11840}, 2024.
+
+\bibitem[Tay et~al.(2021)]{tay2021}
+Yi Tay, Mostafa Dehghani, Jinfeng Rao, William Fedus, Samira Abnar, Hyung~Won Chung, Sharan Narang, Dani Yogatama, Ashish Vaswani, and Donald Metzler.
+\newblock Scale efficiently: Insights from pre-training and fine-tuning transformers.
+\newblock \emph{arXiv:2109.10686}, 2021.
+\end{thebibliography}
+
+\end{document}

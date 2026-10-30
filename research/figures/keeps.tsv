@@ -1,0 +1,10 @@
+scale	paper_id	title	bpb	parameters	idea
+10m	2610.15124	ShellElastic: Scalable Elastic Pretraining with Simultaneous Maximal Updates and Hyperparameter Transfer	2.2940294188067893	10070784	Use a PaLM/GPT-J parallel residual: attention and SwiGLU run on the same pre-nor
+10m	2607.16669	OpenLanguageModel: Readable and Composable Small-Language-Model Pretraining for Education and Research	2.2815778117646275	10070784	Keep the shared ~204M pre-norm decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-
+10m	2603.14315	Enhancing LLM Training via Spectral Clipping	2.2790821247991766	10070784	Keep the shared ~204M pre-norm decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-
+50m	2610.35130	TUON: A Tensor-Aware Optimizer Utilizing Tensor-SVD and Polarization for Large Language Model Pretraining	2.231536482081028	49228160	Replace sequential attn-then-MLP residuals with a GPT-J/PaLM-style parallel bloc
+50m	2605.25263	Mimir: Large-scale Multilingual Concept Modeling	2.2097549242818406	49240448	Add LayerScale (learnable per-channel residual multipliers) on the parallel atte
+100m	2608.30320	On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability	2.277480574011954	100799744	Add CaiT LayerScale: learnable per-channel residual multipliers after attention 
+100m	2610.32492	Accordion: Elastic-Depth Inference via Fixed-Prefix Layer Looping	2.2921651305386654	100799744	Keep the shared recursive-pretraining decoder (Gemma-2 sandwich RMSNorm, RoPE, G
+150m	2402.08971	Structured Language Generation Model: Loss Calibration and Formatted Decoding for Robust Structure Prediction and Knowledge Retrieval	2.3138240556232668	150737280	Replace sequential attention-then-MLP residuals with PaLM/GPT-J parallel residua
+150m	2410.20022	Dynamic layer selection in decoder-only transformers	2.286619585489004	150737280	Keep the shared ~204M pre-norm decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-

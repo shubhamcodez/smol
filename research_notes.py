@@ -30,16 +30,6 @@ def note_path(paper_id: str) -> Path:
     return RESEARCH / f"{safe}.md"
 
 
-def next_draft_path() -> Path:
-    RESEARCH.mkdir(parents=True, exist_ok=True)
-    numbers = []
-    for path in RESEARCH.glob("proposal_draft_*.md"):
-        match = re.fullmatch(r"proposal_draft_(\d+)", path.stem)
-        if match:
-            numbers.append(int(match.group(1)))
-    return RESEARCH / f"proposal_draft_{max(numbers, default=0) + 1}.md"
-
-
 def existing_ids() -> set[str]:
     if not RESEARCH.exists():
         return set()

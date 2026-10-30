@@ -184,7 +184,7 @@ def evaluate(
     completed = subprocess.run(
         command,
         cwd=ROOT,
-        timeout=max(600.0, budget_seconds + 480.0),
+        timeout=budget_seconds + 2400.0,
         check=False,
     )
     metrics_path = artifacts / run_id / "metrics.json"
