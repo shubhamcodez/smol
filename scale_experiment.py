@@ -894,6 +894,7 @@ def write_score_report(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]
         note = (
             f"{scale['name']} ({state}). {label}: iteration {current.get('iteration')} ({where}), "
             f"learning rate {current.get('learning_rate')}, weight decay {current.get('weight_decay')}, "
+            f"{int(current.get('training_steps') or 0)} steps, "
             f"bits per byte {float(current['bpb']):.3f}, score {float(current['score']):.3f}. "
             f"Logged change: {idea}."
         )
@@ -965,8 +966,8 @@ def unchanged_lines(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]]) 
             "",
             "Where a trial saved its source, that file can be compared with the kept architecture. Same steps, different score counts kept-architecture copies that share a learning rate, weight decay, and step count but not a score. Scales from before the source copy was added have no saved files.",
             "",
-            "| Scale | Saved sources | Distinct files | Identical to kept | Same steps, different score |",
-            "|---|---:|---:|---:|---:|",
+            "| Scale | Saved sources | Distinct files | Identical to kept | Step span | Same steps, different score |",
+            "|---|---:|---:|---:|---|---:|",
         ]
     )
     for scale, rows in bundles:
@@ -977,16 +978,25 @@ def unchanged_lines(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]]) 
         arch = hashlib.sha256(arch_path.read_bytes()).hexdigest() if arch_path.exists() else ""
         digests = [hashlib.sha256(path.read_bytes()).hexdigest() for path in paths]
         grouped: dict[tuple[Any, Any, Any], set[Any]] = {}
+        kept_steps: list[int] = []
         for path, digest in zip(paths, digests):
             if digest != arch:
                 continue
             row = by_run.get(path.parent.name) or {}
+            if row.get("training_steps") is not None:
+                kept_steps.append(int(row["training_steps"]))
             key = (row.get("learning_rate"), row.get("weight_decay"), row.get("training_steps"))
             grouped.setdefault(key, set()).add(row.get("score"))
         conflicts = sum(1 for scores in grouped.values() if len(scores) > 1)
         identical = sum(1 for digest in digests if digest == arch)
+        if not kept_steps:
+            step_span = ""
+        elif min(kept_steps) == max(kept_steps):
+            step_span = str(min(kept_steps))
+        else:
+            step_span = f"{min(kept_steps)}-{max(kept_steps)}"
         lines.append(
-            f"| {scale['name']} | {len(paths)} | {len(set(digests))} | {identical} | {conflicts} |"
+            f"| {scale['name']} | {len(paths)} | {len(set(digests))} | {identical} | {step_span} | {conflicts} |"
         )
     lines.append("")
     return lines
@@ -1020,7 +1030,8 @@ def write_paper_appendix() -> None:
             r"The note for each id is under \texttt{research/\allowbreak{}papers/}. "
         ),
         r"\small",
-        r"\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{2.55in}lllll@{}}",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{2.4in}lllll@{}}",
         r"\toprule",
         r"arXiv & Year & Title & 10M & 50M & 100M & 150M & 200M \\",
         r"\midrule",

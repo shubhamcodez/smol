@@ -4,7 +4,10 @@ Every scale (10M, 50M, 100M, 150M, 200M) starts from this file. Depth, width,
 and the feed-forward width change to hit the parameter target. The block
 itself does not. The design is a pre-norm decoder with Gemma-2 sandwich
 RMSNorm, rotary positions, grouped-query attention, QK-norm, SwiGLU, gated
-attention, and a tied 50,304-token embedding. No paper edit is applied here.
+attention, and a tied 50,304-token embedding.
+
+One paper edit is applied: PaLM parallel residual (attention and MLP from the
+same residual stream; Chowdhery et al. 2022, arXiv:2204.02311).
 
 A practical ~204M parameter decoder-only language model for a 6GB GPU.
 
@@ -21,6 +24,7 @@ selected modern decoder features:
 * memory-efficient KV caching for autoregressive generation
 * residual-projection initialization scaled by model depth
 * gated attention (sigmoid gate on attn output; Qiu et al. 2025, arXiv:2505.06708)
+* parallel attention + MLP residual (PaLM; arXiv:2204.02311)
 
 Paper 2506.02523 studies MLA reuse vs recompute of latent projections; applying
 true MLA would change KV tensor sizes, which is disallowed for this checkpoint.
@@ -273,7 +277,7 @@ class SwiGLU(nn.Module):
 
 
 class DecoderBlock(nn.Module):
-    """Gemma-2 sandwich RMSNorm: pre-norm plus post-norm before residual adds."""
+    """Gemma-2 sandwich RMSNorm with PaLM parallel residual (arXiv:2204.02311)."""
 
     def __init__(self, config: ModelConfig) -> None:
         super().__init__()
@@ -295,8 +299,8 @@ class DecoderBlock(nn.Module):
             past_key_value=past_key_value,
             use_cache=use_cache,
         )
-        x = x + self.post_attn_norm(attention)
-        x = x + self.post_mlp_norm(self.mlp(self.pre_mlp_norm(x)))
+        mlp_out = self.mlp(self.pre_mlp_norm(x))
+        x = x + self.post_attn_norm(attention) + self.post_mlp_norm(mlp_out)
         return x, present
 
 

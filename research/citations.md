@@ -2163,3 +2163,190 @@ Trial papers are appended below as they are used. Related-work entries used in t
   url={https://arxiv.org/abs/2608.27370}
 }
 
+
+## 2606.23357
+
+@article{Minut2026260623357,
+  title={SOAP-Bubbles: Structured Weight Uncertainty for Neural Networks},
+  author={Adrian Robert Minut and Nico Daheim and Marco Miani and Mohammad Emtiyaz Khan and Wu Lin and Thomas Möllenhoff},
+  year={2026},
+  journal={arXiv preprint arXiv:2606.23357},
+  url={https://arxiv.org/abs/2606.23357}
+}
+
+
+## 2610.05292
+
+@article{Li2026261005292,
+  title={Erased, Rerouted, or Rescaled? Post-Training and the Causal Quotient of a Language Model's Belief State},
+  author={Weihan Li and Tianshi Zheng and Junhao Wu and Xinlei Chen},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.05292},
+  url={https://arxiv.org/abs/2610.05292}
+}
+
+
+## 2605.21882
+
+@article{Thushara2026260521882,
+  title={Thermo-VL: Extending Vision-Language Models to Thermal Infrared Perception},
+  author={Rusiru Thushara and Yasiru Ranasinghe and Jay Paranjape and Vishal M. Patel},
+  year={2026},
+  journal={arXiv preprint arXiv:2605.21882},
+  url={https://arxiv.org/abs/2605.21882}
+}
+
+
+## 2606.27527
+
+@article{Liang2026260627527,
+  title={Large Language Model Teaches Visual Students: Cross-Modality Transfer of Fine-Grained Conceptual Knowledge},
+  author={Thomas Shih-Chao Liang and Zhuoran Yu and Yong Jae Lee},
+  year={2026},
+  journal={arXiv preprint arXiv:2606.27527},
+  url={https://arxiv.org/abs/2606.27527}
+}
+
+
+## 2602.00158
+
+@article{Gao2026260200158,
+  title={RAPTOR: Ridge-Adaptive Logistic Probes},
+  author={Ziqi Gao and Yaotian Zhu and Qingcheng Zeng and Xu Zhao and Ziqing Wang and Feng Ruan and Kaize Ding},
+  year={2026},
+  journal={arXiv preprint arXiv:2602.00158},
+  url={https://arxiv.org/abs/2602.00158}
+}
+
+
+## 2609.12915
+
+@article{Ye2026260912915,
+  title={LLM-Enhanced Dual-Branch Learning for Large-Scale Multi-Label Text Classification},
+  author={Hui Ye and Jing Zhang and Xiulong Yang and Rajshekhar Sunderraman},
+  year={2026},
+  journal={arXiv preprint arXiv:2609.12915},
+  url={https://arxiv.org/abs/2609.12915}
+}
+
+
+## 2606.06712
+
+@article{Su2026260606712,
+  title={Data-Efficient Autoregressive-to-Diffusion Language Models via On-Policy Distillation},
+  author={Xingyu Su and Jacob Helwig and Shubham Parashar and Atharv Chagi and Lakshmi Jotsna and Degui Zhi and James Caverlee and Dileep Kalathil and Shuiwang Ji},
+  year={2026},
+  journal={arXiv preprint arXiv:2606.06712},
+  url={https://arxiv.org/abs/2606.06712}
+}
+
+
+## 2609.00746
+
+@article{Choi2026260900746,
+  title={Text Capability Loss in Vision-Language Adaptation: An Attention-Sink Diagnosis},
+  author={Minsik Choi and Geewook Kim and Young Geun Kim},
+  year={2026},
+  journal={arXiv preprint arXiv:2609.00746},
+  url={https://arxiv.org/abs/2609.00746}
+}
+
+
+## 2609.35457
+
+@article{Chen2026260935457,
+  title={How Far Are We from Removing the Visual Encoder? Scaling Laws for Encoder-Free Multimodal Pretraining},
+  author={Lin Chen and Bolin Ni and Qi Yang and Lan Jiang and Kun Ding and Xiaoran Fan and Hower Yang and Ying Wang and Shiming Xiang},
+  year={2026},
+  journal={arXiv preprint arXiv:2609.35457},
+  url={https://arxiv.org/abs/2609.35457}
+}
+
+
+## 2504.08818
+
+@article{paper2025250408818,
+  title={2504.08818},
+  author={Unknown},
+  year={2025},
+  journal={arXiv preprint arXiv:2504.08818},
+  url={https://arxiv.org/abs/2504.08818}
+}
+
+
+## 2609.32534
+
+@article{paper2026260932534,
+  title={2609.32534},
+  author={Unknown},
+  year={2026},
+  journal={arXiv preprint arXiv:2609.32534},
+  url={https://arxiv.org/abs/2609.32534}
+}
+
+
+## 2603.10145
+
+@article{paper2026260310145,
+  title={2603.10145},
+  author={Unknown},
+  year={2026},
+  journal={arXiv preprint arXiv:2603.10145},
+  url={https://arxiv.org/abs/2603.10145}
+}
+
+
+## 2610.01428
+
+@article{paper2026261001428,
+  title={2610.01428},
+  author={Unknown},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.01428},
+  url={https://arxiv.org/abs/2610.01428}
+}
+
+
+## 2610.18809
+
+@article{paper2026261018809,
+  title={2610.18809},
+  author={Unknown},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.18809},
+  url={https://arxiv.org/abs/2610.18809}
+}
+
+
+## 2605.30919
+
+@article{Lu2026260530919,
+  title={De-attribute to Forget for LLM Unlearning},
+  author={Xinyang Lu and Jiabao Pan and Rachael Hwee Ling Sim and See-Kiong Ng and Anthony Kum Hoe Tung and Bryan Kian Hsiang Low},
+  year={2026},
+  journal={arXiv preprint arXiv:2605.30919},
+  url={https://arxiv.org/abs/2605.30919}
+}
+
+
+## 2506.22049
+
+@article{paper2025250622049,
+  title={2506.22049},
+  author={Unknown},
+  year={2025},
+  journal={arXiv preprint arXiv:2506.22049},
+  url={https://arxiv.org/abs/2506.22049}
+}
+
+
+## 2505.07796
+
+@article{Wang2025250507796,
+  title={Learning Dynamics in Continual Pre-Training for Large Language Models},
+  author={Xingjin Wang and Howe Tissue and Lu Wang and Linjing Li and Daniel Dajun Zeng},
+  year={2025},
+  journal={arXiv preprint arXiv:2505.07796},
+  url={https://arxiv.org/abs/2505.07796}
+}
+

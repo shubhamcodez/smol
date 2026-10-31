@@ -1,12 +1,4 @@
-"""Shared baseline for the five-scale recursive-pretraining study.
-
-Every scale (10M, 50M, 100M, 150M, 200M) starts from this file. Depth, width,
-and the feed-forward width change to hit the parameter target. The block
-itself does not. The design is a pre-norm decoder with Gemma-2 sandwich
-RMSNorm, rotary positions, grouped-query attention, QK-norm, SwiGLU, gated
-attention, and a tied 50,304-token embedding. No paper edit is applied here.
-
-A practical ~204M parameter decoder-only language model for a 6GB GPU.
+"""A practical ~204M parameter decoder-only language model for a 6GB GPU.
 
 This combines a straightforward nanoGPT-style PyTorch training interface with
 selected modern decoder features:
