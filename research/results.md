@@ -1,6 +1,6 @@
 # Score measurement
 
-The search minimizes `score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count`. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Numbers are whatever `scales/*/metrics.jsonl` contains when this file is generated. A scale whose log has not reached iteration 100 is still running.
+The search minimizes `score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count`. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Numbers are whatever `scales/*/metrics.jsonl` contains when this file is generated. Each width is finished when its log reaches iteration 100.
 
 | Scale | Scored | Crashes | Start BPB | Best BPB | Start score | Best score | Spearman |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -8,7 +8,7 @@ The search minimizes `score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * para
 | 50m | 101 | 0 | 2.263 | 2.198 | 3.640 | 3.571 | 0.583 |
 | 100m | 99 | 2 | 2.374 | 2.277 | 3.812 | 3.680 | 0.192 |
 | 150m | 99 | 2 | 2.365 | 2.287 | 3.860 | 3.764 | 0.825 |
-| 200m | 78 | 1 | 2.415 | 2.344 | 3.930 | 3.872 | 0.947 |
+| 200m | 100 | 1 | 2.415 | 2.344 | 3.930 | 3.872 | 0.945 |
 
 | Scale | Logged | Composite | BPB only | vs BPB | No quiz | No param |
 |---|---:|---:|---:|---:|---:|---:|
@@ -49,7 +49,35 @@ The file on disk is the last composite keep. Its bits per byte can be worse than
 
 150m (finished). Last composite keep: iteration 28 (hpo), learning rate 0.0003, weight decay 0.1, 263 steps, bits per byte 2.300, score 3.764. Logged change: double learning rate. Architecture edit vs the sequential sandwich block: PaLM/GPT-J parallel attention and MLP (arXiv:2204.02311). Attention and SwiGLU share one pre-norm hidden state; sandwich post-norms are summed onto the residual.
 
-200m (still running). Last composite keep: iteration 42 (paper 2506.05447), learning rate 0.0003, weight decay 0.1, 169 steps, bits per byte 2.354, score 3.873. Logged change: Keep the Gemma-2 sandwich RMSNorm decoder, GQA, RoPE, QK-norm, SwiGLU, gated attention, and tied embeddings, but replace sequential residuals with PaLM paral....
+200m (finished). Last composite keep: iteration 42 (paper 2506.05447), learning rate 0.0003, weight decay 0.1, 169 steps, bits per byte 2.354, score 3.873. Logged change: Keep the Gemma-2 sandwich RMSNorm decoder, GQA, RoPE, QK-norm, SwiGLU, gated attention, and tied embeddings, but replace sequential residuals with PaLM paral.... One paper edit is applied: PaLM parallel residual (attention and MLP from the same residual stream; Chowdhery et al. 2022, arXiv:2204.02311).
+
+## Final architectures
+
+Each width ends with its own `scales/<name>/architecture.py`. The five files are pairwise distinct by SHA-256; no two widths share an identical kept file. They are not five unrelated designs. The kept edits collapse into two families: PaLM/GPT-J parallel residuals (attention and MLP from the same pre-norm state, summed in one skip), and LayerScale (learnable per-channel residual multipliers), alone or on top of parallel residuals. Width, depth, heads, and feed-forward size still follow the scale table in `data.md`; only the block topology differs across keeps.
+
+| Scale | SHA-256 | Bytes | Family | Last keep |
+|---|---|---:|---|---|
+| 10m | `e72b201c97ac` | 21071 | parallel residuals | i33 / 2603.14315 |
+| 50m | `528268a2fc3d` | 22845 | LayerScale on parallel residuals | i10 / 2605.25263 |
+| 100m | `f1bbcde077e7` | 22654 | LayerScale | i5 / 2610.32492 |
+| 150m | `a8dd986047c0` | 21073 | parallel residuals | i28 / hpo |
+| 200m | `a97307a7d70e` | 22334 | parallel residuals | i42 / 2506.05447 |
+
+Distinct file hashes: 5 of 5. Family counts: parallel residuals (10m, 150m, 200m), LayerScale on parallel residuals (50m), LayerScale (100m).
+
+So the search did produce a different on-disk keep at every width, but the inductive bias that survived is narrow: three widths kept parallel residuals without LayerScale (10M, 150M, 200M), and two kept LayerScale (50M on parallel residuals, 100M as CaiT-style LayerScale). The 10M and 150M files are not byte-identical—their banners and a few lines differ—but they implement the same parallel-residual change relative to the sequential sandwich baseline.
+
+Edit banners from each file:
+
+- 10m: Architecture edit vs the sequential sandwich baseline: PaLM/GPT-J parallel residuals (attention and MLP from the same residual, summed in one skip).
+
+- 50m: Paper edit (this file): LayerScale on parallel attn+MLP residuals (Touvron et al. 2021, arXiv:2103.17239).
+
+- 100m: Paper edit (one change): CaiT LayerScale on residual branches (Touvron et al., arXiv:2103.17239).
+
+- 150m: Architecture edit vs the sequential sandwich block: PaLM/GPT-J parallel attention and MLP (arXiv:2204.02311). Attention and SwiGLU share one pre-norm hidden state; sandwich post-norms are summed onto the residual.
+
+- 200m: One paper edit is applied: PaLM parallel residual (attention and MLP from the same residual stream; Chowdhery et al. 2022, arXiv:2204.02311).
 
 ## Unchanged trials
 
@@ -61,7 +89,7 @@ The seed is fixed, and the budget is one minute of wall clock rather than a fixe
 | 50m | 101 | 40 | 61 |
 | 100m | 99 | 24 | 75 |
 | 150m | 99 | 62 | 37 |
-| 200m | 78 | 40 | 38 |
+| 200m | 100 | 49 | 51 |
 
 Where a trial saved its source, that file can be compared with the kept architecture. Same steps, different score counts kept-architecture copies that share a learning rate, weight decay, and step count but not a score. Scales from before the source copy was added have no saved files.
 
@@ -71,7 +99,19 @@ Where a trial saved its source, that file can be compared with the kept architec
 | 50m | 0 | 0 | 0 |  | 0 |
 | 100m | 0 | 0 | 0 |  | 0 |
 | 150m | 67 | 6 | 62 | 136-259 | 0 |
-| 200m | 78 | 6 | 73 | 77-183 | 0 |
+| 200m | 100 | 6 | 95 | 77-183 | 0 |
+
+## Full-data final train
+
+After search, each kept architecture is trained for one ordered pass over the 50M-token train shard, then scored on the full validation shard and every labeled example of the ten tasks. The search score used a 60-second budget and 64 questions per task. The table compares the last search keep with that full-data run when `scales/<name>/final/metrics.json` exists.
+
+| Scale | Search BPB | Final BPB | Search score | Final score | Search quiz | Final quiz | Final steps |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10m | 2.279 | 1.843 | 3.595 | 3.273 | 34.7% | 29.0% | 97656 |
+| 50m | 2.210 | 1.711 | 3.571 | 3.173 | 34.4% | 29.4% | 97656 |
+| 100m | 2.292 | 1.700 | 3.680 | 3.217 | 35.6% | 29.2% | 97656 |
+| 150m | 2.300 | 1.698 | 3.764 | 3.266 | 34.4% | 29.1% | 97656 |
+| 200m | 2.354 | 1.693 | 3.873 | 3.310 | 34.2% | 29.3% | 97656 |
 
 ## Cross-scale outcomes
 
@@ -102,6 +142,6 @@ The logged idea is the edit that was written into the model. It is not a check t
 | 50m | 94 | 91 | 85 |
 | 100m | 94 | 0 | 91 |
 | 150m | 94 | 87 | 0 |
-| 200m | 69 | 65 | 0 |
+| 200m | 91 | 87 | 0 |
 
-Notes under `research/papers` cover 205 of 205 ledger ids.
+Notes under `research/papers` cover 210 of 210 ledger ids.

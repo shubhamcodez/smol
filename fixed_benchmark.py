@@ -196,7 +196,9 @@ def train_for_budget(
     device: torch.device,
     init_checkpoint: Path | None = None,
     max_steps: int | None = None,
-) -> tuple[TransformerLM, int, float, bool]:
+    train_log_path: Path | None = None,
+    log_every: int = 1,
+) -> tuple[TransformerLM, int, float, bool, dict[str, Any]]:
     torch.manual_seed(int(candidate["seed"]))
     if device.type == "cuda":
         torch.cuda.manual_seed_all(int(candidate["seed"]))
@@ -234,6 +236,10 @@ def train_for_budget(
     batch_size = int(candidate["batch_size"])
     seq_len = int(candidate["max_seq_len"])
     wide_model = model.get_num_params() > 180_000_000
+    train_log_handle = None
+    if train_log_path is not None:
+        train_log_path.parent.mkdir(parents=True, exist_ok=True)
+        train_log_handle = train_log_path.open("w", encoding="utf-8")
 
     if device.type == "cuda":
         torch.cuda.synchronize()
@@ -243,6 +249,11 @@ def train_for_budget(
     shard_tokens = max(len(train_shard), 1)
     usage = _Usage()
     budget_ticks = max(int(round(budget_seconds)), 1)
+    loss_sum = 0.0
+    loss_count = 0
+    first_loss: float | None = None
+    last_loss: float | None = None
+    min_loss: float | None = None
     progress = tqdm(
         total=max_steps if max_steps is not None else budget_ticks,
         desc="train",
@@ -282,6 +293,14 @@ def train_for_budget(
                 )
             if result.loss is None:
                 raise RuntimeError("training step did not return a loss")
+            loss_value = float(result.loss.detach().float().item())
+            loss_sum += loss_value
+            loss_count += 1
+            last_loss = loss_value
+            if first_loss is None:
+                first_loss = loss_value
+            if min_loss is None or loss_value < min_loss:
+                min_loss = loss_value
             scaler.scale(result.loss).backward()
             scaler.step(optimizer)
             scaler.update()
@@ -292,6 +311,7 @@ def train_for_budget(
             gpu_line, cpu = usage.snapshot(device)
             rate = f"{step / elapsed:.2f}" if elapsed > 0 else "0.00"
             bits = [
+                f"loss {loss_value:.4f}",
                 f"data {_token_label(tokens_seen)}/{_token_label(shard_tokens)}",
                 f"iter {step}",
                 f"{rate} it/s",
@@ -304,13 +324,44 @@ def train_for_budget(
             progress.n = step if max_steps is not None else min(int(elapsed), budget_ticks)
             progress.set_postfix_str("   ".join(bits), refresh=False)
             progress.refresh()
+            if train_log_handle is not None and (step % max(log_every, 1) == 0 or step == 1):
+                mem = {}
+                if device.type == "cuda" and torch.cuda.is_available():
+                    free_b, total_b = torch.cuda.mem_get_info(device)
+                    mem = {
+                        "gpu_used_gb": (total_b - free_b) / 2**30,
+                        "gpu_total_gb": total_b / 2**30,
+                    }
+                row = {
+                    "step": step,
+                    "loss": loss_value,
+                    "tokens_seen": tokens_seen,
+                    "elapsed_seconds": elapsed,
+                    "it_per_s": (step / elapsed) if elapsed > 0 else 0.0,
+                    "learning_rate": float(candidate["learning_rate"]),
+                    "cpu_percent": cpu,
+                    **mem,
+                }
+                train_log_handle.write(json.dumps(row) + "\n")
+                if step % 50 == 0:
+                    train_log_handle.flush()
     finally:
         progress.n = step if max_steps is not None else min(int(time.perf_counter() - start), budget_ticks)
         progress.refresh()
         progress.close()
+        if train_log_handle is not None:
+            train_log_handle.flush()
+            train_log_handle.close()
     if device.type == "cuda":
         torch.cuda.synchronize()
-    return model, step, time.perf_counter() - start, resumed
+    train_stats = {
+        "first_train_loss": first_loss,
+        "last_train_loss": last_loss,
+        "min_train_loss": min_loss,
+        "mean_train_loss": (loss_sum / loss_count) if loss_count else None,
+        "train_loss_steps": loss_count,
+    }
+    return model, step, time.perf_counter() - start, resumed, train_stats
 
 
 def main() -> None:
@@ -326,6 +377,13 @@ def main() -> None:
     parser.add_argument("--init-checkpoint", type=Path, default=None)
     parser.add_argument("--paper-ids", default="")
     parser.add_argument("--max-steps", type=int, default=0)
+    parser.add_argument(
+        "--train-log",
+        type=Path,
+        default=None,
+        help="Write per-step train loss JSONL (default: <artifacts>/<run-id>/train_loss.jsonl)",
+    )
+    parser.add_argument("--log-every", type=int, default=1, help="Write every N train steps to --train-log")
     args = parser.parse_args()
 
     candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
@@ -337,13 +395,19 @@ def main() -> None:
     train_shard = TokenShard(shards.train)
     val_shard = TokenShard(shards.val)
 
-    model, steps, train_seconds, resumed = train_for_budget(
+    run_dir_early = args.artifacts / args.run_id
+    run_dir_early.mkdir(parents=True, exist_ok=True)
+    train_log_path = args.train_log or (run_dir_early / "train_loss.jsonl")
+
+    model, steps, train_seconds, resumed, train_stats = train_for_budget(
         candidate,
         train_shard,
         args.budget_seconds,
         device,
         init_checkpoint=args.init_checkpoint,
         max_steps=args.max_steps if args.max_steps > 0 else None,
+        train_log_path=train_log_path,
+        log_every=max(int(args.log_every), 1),
     )
 
     seq_len = int(candidate["max_seq_len"])
@@ -385,6 +449,12 @@ def main() -> None:
     proposal = ROOT / "model.py"
     if proposal.exists():
         (run_dir / "source.py").write_bytes(proposal.read_bytes())
+    active_params = parameter_count
+    if hasattr(model, "get_num_active_params"):
+        try:
+            active_params = int(model.get_num_active_params())
+        except Exception:
+            active_params = parameter_count
     metrics = {
         "run_id": args.run_id,
         "score": score,
@@ -395,6 +465,7 @@ def main() -> None:
         "benchmark_examples": bench["examples_evaluated"],
         "benchmark_weight": BENCH_WEIGHT,
         "parameter_count": parameter_count,
+        "active_parameter_count": active_params,
         "training_backend": training_backend,
         "training_seconds": train_seconds,
         "training_steps": steps,
@@ -402,6 +473,8 @@ def main() -> None:
         "init_checkpoint": str(args.init_checkpoint) if args.init_checkpoint else None,
         "paper_ids": paper_ids,
         "candidate": candidate,
+        "train_log": str(train_log_path),
+        **train_stats,
     }
     from checkpointing import save_best_checkpoint
 

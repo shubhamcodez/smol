@@ -1,0 +1,8 @@
+{
+  "iteration": 11,
+  "bpb_10m": 1.9727059794803927,
+  "paper_id": "2502.02732",
+  "idea": "Peri-LN: RMSNorm after embeddings",
+  "model_sha256": "20eba5547cdfca49f8b7e41b6addbf5fc27e0efe945d1d0978e986f10f5e4e45",
+  "family": "mamba"
+}

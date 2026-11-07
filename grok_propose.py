@@ -317,6 +317,8 @@ def choose_method_query(
                     "curriculum, data mixing, token weighting, optimizer signal, normalization, "
                     "or the forward computation. Do not restrict the search to attention "
                     "variants from well-known model families. "
+                    "When told an architecture edit is already applied (e.g. parallel residuals), "
+                    "do not search for that family — search optimizer / loss / norm / init instead. "
                     "Do not invent an arXiv id. Reply with one line: QUERY: <search words>"
                 ),
             },
@@ -403,8 +405,25 @@ def propose_architecture(
     candidate_json: str = "",
     best_score: float | None = None,
     tried: str = "",
+    forbidden_edits: list[str] | None = None,
 ) -> ArchitectureProposal:
     paper_id = paper["arxiv_id"]
+    forbidden = forbidden_edits or []
+    forbidden_note = ""
+    if forbidden:
+        forbidden_note = (
+            "CRITICAL: these edits are ALREADY in model.py and MUST NOT be restated "
+            f"or re-applied: {', '.join(forbidden)}. "
+            "If the paper is about one of those, implement a DIFFERENT mechanism from "
+            "the paper (loss, optimizer, norm math, init) or the trial fails. "
+            "Returning a byte-identical or comment-only file is a failed trial. "
+        )
+        if "parallel_residuals" in forbidden:
+            forbidden_note += (
+                "TransformerBlock ALREADY uses PaLM parallel attention+MLP on one residual. "
+                "Do NOT put parallel residuals in IDEA. Do NOT touch residual topology. "
+                "Change only loss, configure_optimizer, norm formula, init, or gating math. "
+            )
     system = (
         "You edit model.py for a small decoder-only language model trained on FineWeb. "
         "The training loop, score, tokenizer, and data shards are fixed. "
@@ -420,7 +439,8 @@ def propose_architecture(
         "Change the computation, not tensor sizes. A pretraining-loop paper is in scope "
         "when its idea can live in the loss, the targets, the residual path, or "
         "configure_optimizer. Do not repeat an idea already listed as tried. "
-        "Reply with the header lines and a unified diff. Do not return the whole file.\n"
+        + forbidden_note
+        + "Reply with the header lines and a unified diff. Do not return the whole file.\n"
         "IDEA: one sentence of what this trial changes\n"
         "MATH: the equation or update this change implements\n"
         "```diff\n--- a/model.py\n+++ b/model.py\n<unified diff>\n```"

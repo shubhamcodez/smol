@@ -14,7 +14,7 @@ Each iteration is one trial.
 
 Crashes are logged and consume an iteration. The paper that crashed is marked rejected for that scale so the loop cannot select it again there.
 
-The runner now copies each proposal to `scales/<size>/iterations/` before training, and the evaluator copies `model.py` to `source.py` next to that trial's checkpoint. The process that wrote the 10M, 50M, and 100M logs, and the early 150M trials, started before those copies, so those scales have no saved proposals. Results counts the files that exist. The search itself still uses a 60-second budget. After the search, `replay_budget.py` retrains only the sources that were saved, for 600 seconds, and writes `scales/<size>/replay-600/metrics.jsonl`. That replay does not change the search ledger. The kept `architecture.py` at each finished width can still be trained on the full shard.
+The runner copies each proposal to `scales/<size>/iterations/` before training, and the evaluator copies `model.py` to `source.py` next to that trial's checkpoint. The process that wrote the 10M, 50M, and 100M logs, and the early 150M trials, started before those copies, so those scales have no saved proposals. Results counts the files that exist. The search itself uses a 60-second budget. Saved sources can be replayed with `replay_budget.py` for 600 seconds into `scales/<size>/replay-600/metrics.jsonl` without changing the search ledger; that replay was not required for the results below. After search, each kept `architecture.py` is trained on the full shard as described next.
 
 ## Score
 
@@ -28,7 +28,7 @@ score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count
 
 ## Same change at every width
 
-`--scale-test` trains the model from the width you are searching at every other width. A 10M run then trains that same file at 50M, 100M, 150M, and 200M. Only the depth, width, heads, and feed-forward size change. Learning rate, weight decay, sequence length, batch, and seed stay with the trial. The extra runs use a fixed step count, not the one-minute budget, so a slower wide model is not cut off early. `--scale-test` alone reuses the step count of the trial just finished. `--scale-test 200` trains each other width for 200 steps. This happens after every successful trial, including the baseline, and before a discarded edit is restored. Results go to `scales/<home>/scale-test/metrics.jsonl` and do not enter the other widths' ledgers. Pass `--scales 10m --scale-test 200` to search at 10M and train each other width for 200 steps.
+`--scale-test` trains the model from the width you are searching at every other width. A 10M run then trains that same file at 50M, 100M, 150M, and 200M. Only the depth, width, heads, and feed-forward size change. Learning rate, weight decay, sequence length, batch, and seed stay with the trial. The extra runs use a fixed step count, not the one-minute budget, so a slower wide model is not cut off early. `--scale-test` alone reuses the step count of the trial just finished. `--scale-test --steps 200` trains each other width for 200 steps. This happens after every successful trial, including the baseline, and before a discarded edit is restored. Results go to `scales/<home>/scale-test/metrics.jsonl` and do not enter the other widths' ledgers. Pass `--scales 10m --scale-test --steps 200` to search at 10M and train each other width for 200 steps.
 
 ## Final pretraining
 

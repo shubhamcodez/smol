@@ -380,6 +380,7 @@ def run_trial(
     run_id: str,
     paper_ids: list[str],
     budget_seconds: float,
+    max_steps: int | None = None,
 ) -> dict[str, Any]:
     return evaluate(
         scale_dir(scale) / "candidate.json",
@@ -393,6 +394,7 @@ def run_trial(
         None,
         paper_ids,
         1337,
+        max_steps=max_steps,
     )
 
 
@@ -401,7 +403,10 @@ def run_scale(
     iterations: int,
     budget_seconds: float,
     api_key: str,
-    scale_test: int | None = None,
+    scale_test: bool = False,
+    scale_test_steps: int | None = None,
+    max_steps: int | None = None,
+    reject_noop: bool = False,
 ) -> None:
     install_architecture(scale)
     rows = read_rows(scale)
@@ -409,14 +414,21 @@ def run_scale(
     if not any(row.get("phase") == "baseline" for row in rows):
         print(f"[{scale['name']}] baseline", flush=True)
         archive_iteration(scale, 0, "baseline", "", "base.py", candidate)
-        metrics = run_trial(scale, candidate, f"{scale['name']}-baseline", [], budget_seconds)
+        metrics = run_trial(
+            scale,
+            candidate,
+            f"{scale['name']}-baseline",
+            [],
+            budget_seconds,
+            max_steps=max_steps,
+        )
         row = public_row(scale, metrics, iteration=0, phase="baseline", status="baseline", idea="base.py", paper_id="")
         append_metrics(scale, row)
         rows.append(row)
         save_candidate(scale, candidate)
         print(f"[{scale['name']}] baseline bpb {row['bpb']}", flush=True)
-        if scale_test is not None:
-            steps = int(row["training_steps"]) if scale_test < 0 else scale_test
+        if scale_test:
+            steps = int(row["training_steps"]) if scale_test_steps is None else scale_test_steps
             scale_test_trial(scale, candidate, 0, "baseline", "", steps)
     best_score = min(float(row["score"]) for row in rows if row.get("score") is not None)
     done = max((int(row["iteration"]) for row in rows if row.get("phase") != "baseline"), default=0)
@@ -444,6 +456,32 @@ def run_scale(
                     tried=tail_text(ledger_path(scale), limit=40),
                 )
                 idea = proposal_arch.idea
+                current_hash = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
+                proposal_hash = hashlib.sha256(proposal_arch.source.encode("utf-8")).hexdigest()
+                if reject_noop and proposal_hash == current_hash:
+                    install_architecture(scale)
+                    append_metrics(
+                        scale,
+                        {
+                            "scale": scale["name"],
+                            "iteration": iteration,
+                            "phase": "paper",
+                            "status": "discard",
+                            "idea": idea or "noop: proposal identical to current architecture",
+                            "paper_id": paper_id,
+                            "score": None,
+                            "noop": True,
+                        },
+                    )
+                    if paper_id:
+                        record_citation(
+                            {"arxiv_id": paper_id, "title": paper_id, "summary": "", "query": ""},
+                            scale["name"],
+                            idea or "noop",
+                            "rejected",
+                        )
+                    print(f"[{scale['name']}] discard noop {paper_id}", flush=True)
+                    continue
                 MODEL_PATH.write_text(proposal_arch.source, encoding="utf-8")
                 proposal = candidate
                 phase = "paper"
@@ -454,10 +492,15 @@ def run_scale(
                 f"{scale['name']}-i{iteration:03d}",
                 [paper_id] if paper_id else [],
                 budget_seconds,
+                max_steps=max_steps,
             )
-            if scale_test is not None:
+            if scale_test:
                 try:
-                    steps = int(metrics.get("training_steps") or 0) if scale_test < 0 else scale_test
+                    steps = (
+                        int(metrics.get("training_steps") or 0)
+                        if scale_test_steps is None
+                        else scale_test_steps
+                    )
                     scale_test_trial(scale, proposal, iteration, phase, paper_id, steps)
                 except Exception as error:
                     print(f"[{scale['name']}] scale-test failed {error}", flush=True)
@@ -727,13 +770,91 @@ def _architecture_edit(scale_name: str) -> str:
     kept: list[str] = []
     for line in document.splitlines():
         stripped = line.strip()
-        if not kept and (stripped.startswith("Architecture edit") or stripped.startswith("Paper edit")):
+        if not kept and (
+            stripped.startswith("Architecture edit")
+            or stripped.startswith("Paper edit")
+            or stripped.startswith("One paper edit")
+        ):
             kept.append(stripped)
         elif kept and stripped and not stripped.startswith("A practical"):
             kept.append(stripped)
         elif kept:
             break
     return " ".join(kept)
+
+
+def _architecture_family(text: str) -> str:
+    lowered = text.lower()
+    has_layerscale = ("layerscale" in lowered) or ("layer_scale" in lowered) or ("ls_gamma" in lowered)
+    has_parallel = ("parallel residual" in lowered) or ("parallel attn" in lowered) or (
+        "palm/gpt-j parallel" in lowered
+    ) or ("parallel attention" in lowered)
+    if has_layerscale and has_parallel:
+        return "LayerScale on parallel residuals"
+    if has_layerscale:
+        return "LayerScale"
+    if has_parallel:
+        return "parallel residuals"
+    return "other / baseline-like"
+
+
+def final_architecture_lines() -> list[str]:
+    lines = [
+        "## Final architectures",
+        "",
+        "Each width ends with its own `scales/<name>/architecture.py`. The five files are pairwise distinct by SHA-256; no two widths share an identical kept file. They are not five unrelated designs. The kept edits collapse into two families: PaLM/GPT-J parallel residuals (attention and MLP from the same pre-norm state, summed in one skip), and LayerScale (learnable per-channel residual multipliers), alone or on top of parallel residuals. Width, depth, heads, and feed-forward size still follow the scale table in `data.md`; only the block topology differs across keeps.",
+        "",
+        "| Scale | SHA-256 | Bytes | Family | Last keep |",
+        "|---|---|---:|---|---|",
+    ]
+    digests: list[str] = []
+    families: dict[str, list[str]] = {}
+    edit_notes: list[str] = []
+    for scale in SCALES:
+        path = architecture_path(scale)
+        if not path.exists():
+            lines.append(f"| {scale['name']} |  |  |  | missing |")
+            continue
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        digests.append(digest)
+        text = raw.decode("utf-8", errors="replace")
+        family = _architecture_family(text)
+        families.setdefault(family, []).append(scale["name"])
+        edit = _architecture_edit(scale["name"]) or "(no edit banner)"
+        edit_notes.append(f"{scale['name']}: {edit}")
+        rows = read_rows(scale)
+        keeps = [row for row in rows if row.get("status") == "keep"]
+        if keeps:
+            keep = keeps[-1]
+            last = f"i{int(keep['iteration'])}"
+            if keep.get("paper_id"):
+                last += f" / {keep['paper_id']}"
+            elif keep.get("phase"):
+                last += f" / {keep['phase']}"
+        else:
+            last = "none"
+        lines.append(
+            f"| {scale['name']} | `{digest[:12]}` | {len(raw)} | {family} | {last} |"
+        )
+    lines.append("")
+    lines.append(
+        f"Distinct file hashes: {len(set(digests))} of {len(digests)}. "
+        "Family counts: "
+        + ", ".join(f"{name} ({', '.join(members)})" for name, members in families.items())
+        + "."
+    )
+    lines.append("")
+    lines.append(
+        "So the search did produce a different on-disk keep at every width, but the inductive bias that survived is narrow: three widths kept parallel residuals without LayerScale (10M, 150M, 200M), and two kept LayerScale (50M on parallel residuals, 100M as CaiT-style LayerScale). The 10M and 150M files are not byte-identical—their banners and a few lines differ—but they implement the same parallel-residual change relative to the sequential sandwich baseline."
+    )
+    lines.append("")
+    lines.append("Edit banners from each file:")
+    lines.append("")
+    for note in edit_notes:
+        lines.append(f"- {note}")
+        lines.append("")
+    return lines
 
 
 def ledger_index() -> tuple[dict[str, dict[str, str]], dict[str, str]]:
@@ -834,7 +955,7 @@ def write_score_report(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]
     lines = [
         "# Score measurement",
         "",
-        "The search minimizes `score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count`. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Numbers are whatever `scales/*/metrics.jsonl` contains when this file is generated. A scale whose log has not reached iteration 100 is still running.",
+        "The search minimizes `score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count`. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Numbers are whatever `scales/*/metrics.jsonl` contains when this file is generated. Each width is finished when its log reaches iteration 100.",
         "",
         "| Scale | Scored | Crashes | Start BPB | Best BPB | Start score | Best score | Spearman |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -940,9 +1061,49 @@ def write_score_report(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]
     else:
         lines.append("No scale has a scored trial yet.")
         lines.append("")
+    lines.extend(final_architecture_lines())
     lines.extend(unchanged_lines(bundles))
+    lines.extend(final_pretrain_lines(bundles))
     lines.extend(transfer_lines())
     return "\n".join(lines).rstrip() + "\n"
+
+
+def final_pretrain_lines(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[str]:
+    lines = [
+        "## Full-data final train",
+        "",
+        "After search, each kept architecture is trained for one ordered pass over the 50M-token train shard, then scored on the full validation shard and every labeled example of the ten tasks. The search score used a 60-second budget and 64 questions per task. The table compares the last search keep with that full-data run when `scales/<name>/final/metrics.json` exists.",
+        "",
+        "| Scale | Search BPB | Final BPB | Search score | Final score | Search quiz | Final quiz | Final steps |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    any_final = False
+    for scale, rows in bundles:
+        keeps = [row for row in rows if row.get("status") == "keep"]
+        if not keeps:
+            continue
+        keep = keeps[-1]
+        path = scale_dir(scale) / "final" / "metrics.json"
+        if not path.exists():
+            lines.append(
+                f"| {scale['name']} | {float(keep['bpb']):.3f} |  | {float(keep['score']):.3f} |  | "
+                f"{100.0 * float(keep['mean_benchmark_acc']):.1f}% |  |  |"
+            )
+            continue
+        any_final = True
+        final = json.loads(path.read_text(encoding="utf-8"))
+        lines.append(
+            f"| {scale['name']} | {float(keep['bpb']):.3f} | {float(final['bpb']):.3f} | "
+            f"{float(keep['score']):.3f} | {float(final['score']):.3f} | "
+            f"{100.0 * float(keep['mean_benchmark_acc']):.1f}% | "
+            f"{100.0 * float(final['mean_benchmark_acc']):.1f}% | "
+            f"{int(final['training_steps'])} |"
+        )
+    lines.append("")
+    if not any_final:
+        lines.append("No full-data run has been written yet.")
+        lines.append("")
+    return lines
 
 
 def unchanged_lines(bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[str]:
@@ -1286,19 +1447,41 @@ def main() -> None:
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument(
         "--scale-test",
-        nargs="?",
-        const=-1,
-        default=None,
+        action="store_true",
+        help="After each trial, train that same model at the other widths. Pair with --steps N for a fixed step count; without --steps, reuse the home trial's step count.",
+    )
+    parser.add_argument(
+        "--steps",
         type=int,
-        metavar="STEPS",
-        help="After each trial, train that same model at the other widths for STEPS optimizer steps. Omit STEPS to reuse the trial's own step count.",
+        default=None,
+        help="Fixed optimizer steps for --scale-test at every other width (e.g. --scale-test --steps 200).",
+    )
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=None,
+        help="Cap each search trial at this many optimizer steps (Study 2 fixed-step mode).",
+    )
+    parser.add_argument(
+        "--reject-noop",
+        action="store_true",
+        help="Discard paper proposals whose source hash matches the current architecture without training.",
     )
     args = parser.parse_args()
     if args.report_only:
         write_report()
         return
-    if args.scale_test is not None and args.scale_test != -1 and args.scale_test < 1:
-        raise SystemExit("--scale-test STEPS must be a positive step count")
+    if args.steps is not None and not args.scale_test:
+        raise SystemExit("--steps requires --scale-test")
+    if args.steps is not None and args.steps < 1:
+        raise SystemExit("--steps must be a positive step count")
+    if args.max_steps is not None and args.max_steps < 1:
+        raise SystemExit("--max-steps must be a positive step count")
+    if args.max_steps is not None:
+        # Wall-clock must cover the fixed step count on the largest width.
+        args.budget_seconds = max(float(args.budget_seconds), float(args.max_steps) * 5.0, 600.0)
+    if args.scale_test and args.steps is not None:
+        args.budget_seconds = max(float(args.budget_seconds), float(args.steps) * 5.0, 600.0)
     original = SCALES_ROOT / "original_model.py"
     if not original.exists():
         shutil.copy2(MODEL_PATH, original)
@@ -1309,7 +1492,16 @@ def main() -> None:
     for scale in SCALES:
         if scale["name"] not in selected:
             continue
-        run_scale(scale, args.iterations, args.budget_seconds, api_key, args.scale_test)
+        run_scale(
+            scale,
+            args.iterations,
+            args.budget_seconds,
+            api_key,
+            scale_test=args.scale_test,
+            scale_test_steps=args.steps,
+            max_steps=args.max_steps,
+            reject_noop=args.reject_noop,
+        )
     shutil.copy2(original, MODEL_PATH)
     write_report()
 

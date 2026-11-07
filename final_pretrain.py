@@ -9,13 +9,14 @@ import argparse
 import importlib.util
 import json
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import torch
-from tqdm import tqdm
+import traceback
 
 from fixed_benchmark import _Usage, _token_label, choose_training_backend
 from pretrain_eval import (
@@ -32,10 +33,12 @@ ROOT = Path(__file__).resolve().parent
 
 
 def load_architecture(path: Path) -> Any:
-    spec = importlib.util.spec_from_file_location("kept_architecture", path)
+    name = "kept_architecture_" + path.parent.name
+    spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"cannot import {path}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -83,8 +86,7 @@ def train_epoch(
     if device.type == "cuda":
         torch.cuda.synchronize()
     clock = time.perf_counter()
-    progress = tqdm(range(steps), desc="epoch", dynamic_ncols=True, mininterval=0.5)
-    for step in progress:
+    for step in range(steps):
         learning_rate = scheduled_lr(step, steps, peak)
         set_lr(optimizer, learning_rate)
         inputs, targets = window(data, step * seq_len, seq_len, device)
@@ -98,14 +100,15 @@ def train_epoch(
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
         scaler.update()
-        if step % 20 == 0:
+        if step % 1000 == 0 or step + 1 == steps:
             gpu_line, cpu = usage.snapshot(device)
             elapsed = time.perf_counter() - clock
-            progress.set_postfix_str(
+            print(
+                f"  step {step + 1}/{steps}  "
                 f"data {_token_label((step + 1) * seq_len)}/{_token_label(len(data))}  "
-                f"lr {learning_rate:.2e}  {gpu_line}  cpu {cpu:3.0f}%  "
+                f"lr {learning_rate:.2e}  {gpu_line}  "
                 f"{(step + 1) / max(elapsed, 1e-6):.2f} it/s",
-                refresh=False,
+                flush=True,
             )
     if device.type == "cuda":
         torch.cuda.synchronize()
@@ -124,7 +127,7 @@ def full_bpb(model: torch.nn.Module, data: np.memmap, seq_len: int, device: torc
     total_nll = 0.0
     total_tokens = 0
     total_bytes = 0
-    for step in tqdm(range(steps), desc="val", dynamic_ncols=True, mininterval=0.5):
+    for step in range(steps):
         inputs, targets = window(data, step * seq_len, seq_len, device)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             output = model(inputs, targets=targets, return_logits=False, loss_chunk_size=min(256, seq_len))
@@ -135,6 +138,8 @@ def full_bpb(model: torch.nn.Module, data: np.memmap, seq_len: int, device: torc
         total_tokens += n_tokens
         for row in targets.detach().cpu().tolist():
             total_bytes += len(decode_tokens([int(token) for token in row]).encode("utf-8", errors="replace"))
+        if step % 500 == 0 or step + 1 == steps:
+            print(f"  val {step + 1}/{steps}", flush=True)
     return {
         "bpb": bits_per_byte_from_token_nll(total_nll, total_tokens, max(total_bytes, 1)),
         "validation_loss": total_nll / max(total_tokens, 1),
@@ -147,6 +152,16 @@ def run_scale(name: str, device: torch.device) -> None:
     architecture = scale_dir / "architecture.py"
     # candidate.json is the trial in progress. best.json is the last keep.
     candidate_path = scale_dir / "best.json"
+    out_dir = scale_dir / "final"
+    done = out_dir / "metrics.json"
+    if done.exists():
+        report = json.loads(done.read_text(encoding="utf-8"))
+        print(
+            f"[{name}] skip  score {report['score']:.4f}  bpb {report['bpb']:.4f}  "
+            f"acc {100.0 * report['mean_benchmark_acc']:.1f}%",
+            flush=True,
+        )
+        return
     if not architecture.exists() or not candidate_path.exists():
         raise FileNotFoundError(f"{name} has no kept architecture yet")
     candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
@@ -188,7 +203,6 @@ def run_scale(name: str, device: torch.device) -> None:
             torch.cuda.empty_cache()
         quiz = evaluate_mcq_accuracy(model, items, device, batch_size=1)
     score = overall_score(measured["bpb"], quiz["mean_benchmark_acc"], parameter_count)
-    out_dir = scale_dir / "final"
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.save({"model": model.state_dict(), "candidate": candidate}, out_dir / "model.pt")
     report = {
@@ -233,7 +247,14 @@ def main() -> None:
         raise RuntimeError("the final pretrain requires CUDA")
     device = torch.device("cuda")
     for name in [part.strip() for part in args.scales.split(",") if part.strip()]:
-        run_scale(name, device)
+        try:
+            run_scale(name, device)
+        except Exception as exc:
+            crash = ROOT / "scales" / name / "final" / "crash.txt"
+            crash.parent.mkdir(parents=True, exist_ok=True)
+            crash.write_text(traceback.format_exc(), encoding="utf-8")
+            print(f"[{name}] crashed: {exc}", flush=True)
+            raise
 
 
 if __name__ == "__main__":

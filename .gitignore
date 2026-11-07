@@ -19,3 +19,15 @@ papers.tsv
 *.onnx
 data/
 benchmarks/
+
+# Experiment runtime (keep metrics/journal/code; drop heavy logs/weights)
+research/**/logs/
+research/**/*-candidate.json
+research/**/artifacts/
+research/family_rsi_100*.log
+research/family_rsi_100*.err.log
+research/family_rsi_100*.out.log
+research/family_rsi_100.pid.txt
+*.pt
+scales/**/model.pt
+scales/**/final/model.pt

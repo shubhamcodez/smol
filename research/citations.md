@@ -803,7 +803,7 @@ Trial papers are appended below as they are used. Related-work entries used in t
 ## 2610.09179
 
 @article{Srivastava2026261009179,
-  title={LayerRoPE: Dynamic Depth-wise Magnitude &amp; Angular Superposition},
+  title={LayerRoPE: Dynamic Depth-wise Magnitude & Angular Superposition},
   author={Shikhar Srivastava and Christopher Kanan},
   year={2026},
   journal={arXiv preprint arXiv:2610.09179},
@@ -1364,7 +1364,7 @@ Trial papers are appended below as they are used. Related-work entries used in t
 ## 2605.19095
 
 @article{Defazio2026260519095,
-  title={ScheduleFree+: Scaling Learning-Rate-Free &amp; Schedule-Free Learning to Large Language Models},
+  title={ScheduleFree+: Scaling Learning-Rate-Free & Schedule-Free Learning to Large Language Models},
   author={Aaron Defazio},
   year={2026},
   journal={arXiv preprint arXiv:2605.19095},
@@ -2348,5 +2348,764 @@ Trial papers are appended below as they are used. Related-work entries used in t
   year={2025},
   journal={arXiv preprint arXiv:2505.07796},
   url={https://arxiv.org/abs/2505.07796}
+}
+
+
+## 2502.16982
+
+@article{Liu2025250216982,
+  title={Muon is Scalable for LLM Training},
+  author={Jingyuan Liu and Jianlin Su and Xingcheng Yao and Zhejun Jiang and Guokun Lai and Yulun Du and Yidao Qin and Weixin Xu and Enzhe Lu and Junjie Yan and Yanru Chen and Huabin Zheng and Yibo Liu and Shaowei Liu and Bohong Yin and Weiran He and Han Zhu and Yuzhi Wang and Jianzhou Wang and Mengnan Dong and Zheng Zhang and Yongsheng Kang and Hao Zhang and Xinran Xu and Yutao Zhang and Yuxin Wu and Xinyu Zhou and Zhilin Yang},
+  year={2025},
+  journal={arXiv preprint arXiv:2502.16982},
+  url={https://arxiv.org/abs/2502.16982}
+}
+
+
+## 2511.18903
+
+@article{Luo2025251118903,
+  title={How Learning Rate Decay Wastes Your Best Data in Curriculum-Based LLM Pretraining},
+  author={Kairong Luo and Zhenbo Sun and Haodong Wen and Xinyu Shi and Jiarui Cui and Chenyi Dang and Kaifeng Lyu and Wenguang Chen},
+  year={2025},
+  journal={arXiv preprint arXiv:2511.18903},
+  url={https://arxiv.org/abs/2511.18903}
+}
+
+
+## 2601.02031
+
+@article{Stollenwerk2026260102031,
+  title={Output Embedding Centering for Stable LLM Pretraining},
+  author={Felix Stollenwerk and Anna Lokrantz and Niclas Hertzberg},
+  year={2026},
+  journal={arXiv preprint arXiv:2601.02031},
+  url={https://arxiv.org/abs/2601.02031}
+}
+
+
+## 2301.09602
+
+@article{Bertoldo2023230109602,
+  title={Adapting the Hypersphere Loss Function from Anomaly Detection to Anomaly Segmentation},
+  author={Joao P. C. Bertoldo and Santiago Velasco-Forero and Jesus Angulo and Etienne Decencière},
+  year={2023},
+  journal={arXiv preprint arXiv:2301.09602},
+  url={https://arxiv.org/abs/2301.09602}
+}
+
+
+## 2404.19737
+
+@article{Gloeckle2024240419737,
+  title={Better & Faster Large Language Models via Multi-token Prediction},
+  author={Fabian Gloeckle and Badr Youbi Idrissi and Baptiste Rozière and David Lopez-Paz and Gabriel Synnaeve},
+  year={2024},
+  journal={arXiv preprint arXiv:2404.19737},
+  url={https://arxiv.org/abs/2404.19737}
+}
+
+
+## 2505.22042
+
+@article{Yang2025250522042,
+  title={Estimating the Effects of Sample Training Orders for Large Language Models without Retraining},
+  author={Hao Yang and Haoxuan Li and Mengyue Yang and Xu Chen and Mingming Gong},
+  year={2025},
+  journal={arXiv preprint arXiv:2505.22042},
+  url={https://arxiv.org/abs/2505.22042}
+}
+
+
+## 2610.26742
+
+@article{Du2026261026742,
+  title={Polar Switch: Fast Muon Orthogonalization with Polynomial Circuits},
+  author={Zhehang Du and Weijie Su},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.26742},
+  url={https://arxiv.org/abs/2610.26742}
+}
+
+
+## 2610.08975
+
+@article{Dang2026261008975,
+  title={The Best Optimizer Depends on Batch Size},
+  author={Xingyu Dang and Kaiyue Wen and Sadhika Malladi},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.08975},
+  url={https://arxiv.org/abs/2610.08975}
+}
+
+
+## 2608.28442
+
+@article{Zhu2026260828442,
+  title={Curvature-Conditioned Multiscale Momentum with Sphere Constraints for LLM Pretraining},
+  author={Shuchen Zhu and Yuxin Fang and Mingze Wang and Kun Yuan},
+  year={2026},
+  journal={arXiv preprint arXiv:2608.28442},
+  url={https://arxiv.org/abs/2608.28442}
+}
+
+
+## 2610.37647
+
+@article{Glentis2026261037647,
+  title={MuonGS: Pretraining LLMs with Relaxed Weight-Norm Control},
+  author={Athanasios Glentis and Dawei Li and Mingyi Hong},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.37647},
+  url={https://arxiv.org/abs/2610.37647}
+}
+
+
+## 2312.15829
+
+@article{Chen2023231215829,
+  title={MaskCRT: Masked Conditional Residual Transformer for Learned Video Compression},
+  author={Yi-Hsin Chen and Hong-Sheng Xie and Cheng-Wei Chen and Zong-Lin Gao and Martin Benjak and Wen-Hsiao Peng and Jörn Ostermann},
+  year={2023},
+  journal={arXiv preprint arXiv:2312.15829},
+  url={https://arxiv.org/abs/2312.15829}
+}
+
+
+## 2609.09338
+
+@article{Bie2026260909338,
+  title={Osprey: Target-agnostic Pre-training Makes Stronger Drafters in Speculative Decoding},
+  author={Fengxiang Bie and Yuqing Jian and Yifan Yu and Zhongzhu Zhou and Zelei Shao and Ben Athiwaratkun and Shuaiwen Leon Song and Chenfeng Xu and Xiaoxia Wu and Tianyi Zhang},
+  year={2026},
+  journal={arXiv preprint arXiv:2609.09338},
+  url={https://arxiv.org/abs/2609.09338}
+}
+
+
+## 2610.23807
+
+@article{Lin2026261023807,
+  title={Steering beyond Language: Improving Multilingual Training-Free Text Embeddings via Paired-Residual Subspace Removal},
+  author={Ailiang Lin and Zhuoyun Li and Yusong Wang and Keyu Mao and Kotaro Funakoshi and Manabu Okumura},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.23807},
+  url={https://arxiv.org/abs/2610.23807}
+}
+
+
+## 2607.13491
+
+@article{Li2026260713491,
+  title={DeepLoop: Depth Scaling for Looped Transformers},
+  author={Shuzhen Li and Yifan Zhang and Jiacheng Guo and Quanquan Gu and Mengdi Wang},
+  year={2026},
+  journal={arXiv preprint arXiv:2607.13491},
+  url={https://arxiv.org/abs/2607.13491}
+}
+
+
+## 2610.26754
+
+@article{paper2026261026754,
+  title={TokenGate: Adapting LLMs for Fast and Memory-Efficient Prefill with Learned Token Pruning},
+  author={Unknown},
+  year={2026},
+  journal={arXiv preprint arXiv:2610.26754},
+  url={https://arxiv.org/abs/2610.26754}
+}
+
+
+## 2412.13795
+
+@article{Li2024241213795,
+  title={Mix-LN: Unleashing the Power of Deeper Layers by Combining Pre-LN and Post-LN},
+  author={Pengxiang Li and Lu Yin and Shiwei Liu},
+  year={2024},
+  journal={arXiv preprint arXiv:2412.13795},
+  url={https://arxiv.org/abs/2412.13795}
+}
+
+
+## 2408.00118
+
+@article{Team2024240800118,
+  title={Gemma 2: Improving Open Language Models at a Practical Size},
+  author={Gemma Team and Morgane Riviere and Shreya Pathak and Pier Giuseppe Sessa and Cassidy Hardin and Surya Bhupatiraju and Léonard Hussenot and Thomas Mesnard and Bobak Shahriari and Alexandre Ramé and Johan Ferret and Peter Liu and Pouya Tafti and Abe Friesen and Michelle Casbon and Sabela Ramos and Ravin Kumar and Charline Le Lan and Sammy Jerome and Anton Tsitsulin and Nino Vieillard and Piotr Stanczyk and Sertan Girgin and Nikola Momchev and Matt Hoffman and Shantanu Thakoor and Jean-Bastien Grill and Behnam Neyshabur and Olivier Bachem and Alanna Walton and Aliaksei Severyn and Alicia Parrish and Aliya Ahmad and Allen Hutchison and Alvin Abdagic and Amanda Carl and Amy Shen and Andy Brock and Andy Coenen and Anthony Laforge and Antonia Paterson and Ben Bastian and Bilal Piot and Bo Wu and Brandon Royal and Charlie Chen and Chintu Kumar and Chris Perry and Chris Welty and Christopher A. Choquette-Choo and Danila Sinopalnikov and David Weinberger and Dimple Vijaykumar and Dominika Rogozińska and Dustin Herbison and Elisa Bandy and Emma Wang and Eric Noland and Erica Moreira and Evan Senter and Evgenii Eltyshev and Francesco Visin and Gabriel Rasskin and Gary Wei and Glenn Cameron and Gus Martins and Hadi Hashemi and Hanna Klimczak-Plucińska and Harleen Batra and Harsh Dhand and Ivan Nardini and Jacinda Mein and Jack Zhou and James Svensson and Jeff Stanway and Jetha Chan and Jin Peng Zhou and Joana Carrasqueira and Joana Iljazi and Jocelyn Becker and Joe Fernandez and Joost van Amersfoort and Josh Gordon and Josh Lipschultz and Josh Newlan and Ju-yeong Ji and Kareem Mohamed and Kartikeya Badola and Kat Black and Katie Millican and Keelin McDonell and Kelvin Nguyen and Kiranbir Sodhia and Kish Greene and Lars Lowe Sjoesund and Lauren Usui and Laurent Sifre and Lena Heuermann and Leticia Lago and Lilly McNealus and Livio Baldini Soares and Logan Kilpatrick and Lucas Dixon and Luciano Martins and Machel Reid and Manvinder Singh and Mark Iverson and Martin Görner and Mat Velloso and Mateo Wirth and Matt Davidow and Matt Miller and Matthew Rahtz and Matthew Watson and Meg Risdal and Mehran Kazemi and Michael Moynihan and Ming Zhang and Minsuk Kahng and Minwoo Park and Mofi Rahman and Mohit Khatwani and Natalie Dao and Nenshad Bardoliwalla and Nesh Devanathan and Neta Dumai and Nilay Chauhan and Oscar Wahltinez and Pankil Botarda and Parker Barnes and Paul Barham and Paul Michel and Pengchong Jin and Petko Georgiev and Phil Culliton and Pradeep Kuppala and Ramona Comanescu and Ramona Merhej and Reena Jana and Reza Ardeshir Rokni and Rishabh Agarwal and Ryan Mullins and Samaneh Saadat and Sara Mc Carthy and Sarah Cogan and Sarah Perrin and Sébastien M. R. Arnold and Sebastian Krause and Shengyang Dai and Shruti Garg and Shruti Sheth and Sue Ronstrom and Susan Chan and Timothy Jordan and Ting Yu and Tom Eccles and Tom Hennigan and Tomas Kocisky and Tulsee Doshi and Vihan Jain and Vikas Yadav and Vilobh Meshram and Vishal Dharmadhikari and Warren Barkley and Wei Wei and Wenming Ye and Woohyun Han and Woosuk Kwon and Xiang Xu and Zhe Shen and Zhitao Gong and Zichuan Wei and Victor Cotruta and Phoebe Kirk and Anand Rao and Minh Giang and Ludovic Peran and Tris Warkentin and Eli Collins and Joelle Barral and Zoubin Ghahramani and Raia Hadsell and D. Sculley and Jeanine Banks and Anca Dragan and Slav Petrov and Oriol Vinyals and Jeff Dean and Demis Hassabis and Koray Kavukcuoglu and Clement Farabet and Elena Buchatskaya and Sebastian Borgeaud and Noah Fiedel and Armand Joulin and Kathleen Kenealy and Robert Dadashi and Alek Andreev},
+  year={2024},
+  journal={arXiv preprint arXiv:2408.00118},
+  url={https://arxiv.org/abs/2408.00118}
+}
+
+
+## 2103.17239
+
+@article{Touvron2021210317239,
+  title={Going deeper with Image Transformers},
+  author={Hugo Touvron and Matthieu Cord and Alexandre Sablayrolles and Gabriel Synnaeve and Hervé Jégou},
+  year={2021},
+  journal={arXiv preprint arXiv:2103.17239},
+  url={https://arxiv.org/abs/2103.17239}
+}
+
+
+## 2002.05202
+
+@article{paper2020200205202,
+  title={2002.05202},
+  author={Unknown},
+  year={2020},
+  journal={arXiv preprint arXiv:2002.05202},
+  url={https://arxiv.org/abs/2002.05202}
+}
+
+
+## 2003.04887
+
+@article{paper2020200304887,
+  title={2003.04887},
+  author={Unknown},
+  year={2020},
+  journal={arXiv preprint arXiv:2003.04887},
+  url={https://arxiv.org/abs/2003.04887}
+}
+
+
+## 2410.17897
+
+@article{paper2024241017897,
+  title={2410.17897},
+  author={Unknown},
+  year={2024},
+  journal={arXiv preprint arXiv:2410.17897},
+  url={https://arxiv.org/abs/2410.17897}
+}
+
+
+## 2203.00555
+
+@article{paper2022220300555,
+  title={2203.00555},
+  author={Unknown},
+  year={2022},
+  journal={arXiv preprint arXiv:2203.00555},
+  url={https://arxiv.org/abs/2203.00555}
+}
+
+
+## 2110.12661
+
+@article{Zhao2021211012661,
+  title={ZerO Initialization: Initializing Neural Networks with only Zeros and Ones},
+  author={Jiawei Zhao and Florian Schäfer and Anima Anandkumar},
+  year={2021},
+  journal={arXiv preprint arXiv:2110.12661},
+  url={https://arxiv.org/abs/2110.12661}
+}
+
+
+## 1706.03762
+
+@article{Vaswani2017170603762,
+  title={Attention Is All You Need},
+  author={Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Lukasz Kaiser and Illia Polosukhin},
+  year={2017},
+  journal={arXiv preprint arXiv:1706.03762},
+  url={https://arxiv.org/abs/1706.03762}
+}
+
+
+## 2002.04745
+
+@article{Xiong2020200204745,
+  title={On Layer Normalization in the Transformer Architecture},
+  author={Ruibin Xiong and Yunchang Yang and Di He and Kai Zheng and Shuxin Zheng and Chen Xing and Huishuai Zhang and Yanyan Lan and Liwei Wang and Tie-Yan Liu},
+  year={2020},
+  journal={arXiv preprint arXiv:2002.04745},
+  url={https://arxiv.org/abs/2002.04745}
+}
+
+
+## 2309.00071
+
+@article{Peng2023230900071,
+  title={YaRN: Efficient Context Window Extension of Large Language Models},
+  author={Bowen Peng and Jeffrey Quesnelle and Honglu Fan and Enrico Shippole},
+  year={2023},
+  journal={arXiv preprint arXiv:2309.00071},
+  url={https://arxiv.org/abs/2309.00071}
+}
+
+
+## 2410.01131
+
+@article{Loshchilov2024241001131,
+  title={nGPT: Normalized Transformer with Representation Learning on the Hypersphere},
+  author={Ilya Loshchilov and Cheng-Ping Hsieh and Simeng Sun and Boris Ginsburg},
+  year={2024},
+  journal={arXiv preprint arXiv:2410.01131},
+  url={https://arxiv.org/abs/2410.01131}
+}
+
+
+## 1711.05101
+
+@article{Loshchilov2017171105101,
+  title={Decoupled Weight Decay Regularization},
+  author={Ilya Loshchilov and Frank Hutter},
+  year={2017},
+  journal={arXiv preprint arXiv:1711.05101},
+  url={https://arxiv.org/abs/1711.05101}
+}
+
+
+## 2302.06675
+
+@article{Chen2023230206675,
+  title={Symbolic Discovery of Optimization Algorithms},
+  author={Xiangning Chen and Chen Liang and Da Huang and Esteban Real and Kaiyuan Wang and Yao Liu and Hieu Pham and Xuanyi Dong and Thang Luong and Cho-Jui Hsieh and Yifeng Lu and Quoc V. Le},
+  year={2023},
+  journal={arXiv preprint arXiv:2302.06675},
+  url={https://arxiv.org/abs/2302.06675}
+}
+
+
+## 2402.00838
+
+@article{Groeneveld2024240200838,
+  title={OLMo: Accelerating the Science of Language Models},
+  author={Dirk Groeneveld and Iz Beltagy and Pete Walsh and Akshita Bhagia and Rodney Kinney and Oyvind Tafjord and Ananya Harsh Jha and Hamish Ivison and Ian Magnusson and Yizhong Wang and Shane Arora and David Atkinson and Russell Authur and Khyathi Raghavi Chandu and Arman Cohan and Jennifer Dumas and Yanai Elazar and Yuling Gu and Jack Hessel and Tushar Khot and William Merrill and Jacob Morrison and Niklas Muennighoff and Aakanksha Naik and Crystal Nam and Matthew E. Peters and Valentina Pyatkin and Abhilasha Ravichander and Dustin Schwenk and Saurabh Shah and Will Smith and Emma Strubell and Nishant Subramani and Mitchell Wortsman and Pradeep Dasigi and Nathan Lambert and Kyle Richardson and Luke Zettlemoyer and Jesse Dodge and Kyle Lo and Luca Soldaini and Noah A. Smith and Hannaneh Hajishirzi},
+  year={2024},
+  journal={arXiv preprint arXiv:2402.00838},
+  url={https://arxiv.org/abs/2402.00838}
+}
+
+
+## 2411.07501
+
+@article{Menghani2024241107501,
+  title={LAuReL: Learned Augmented Residual Layer},
+  author={Gaurav Menghani and Ravi Kumar and Sanjiv Kumar},
+  year={2024},
+  journal={arXiv preprint arXiv:2411.07501},
+  url={https://arxiv.org/abs/2411.07501}
+}
+
+
+## 2109.08668
+
+@article{So2021210908668,
+  title={Primer: Searching for Efficient Transformers for Language Modeling},
+  author={David R. So and Wojciech Mańke and Hanxiao Liu and Zihang Dai and Noam Shazeer and Quoc V. Le},
+  year={2021},
+  journal={arXiv preprint arXiv:2109.08668},
+  url={https://arxiv.org/abs/2109.08668}
+}
+
+
+## 2510.05554
+
+@article{Chen2025251005554,
+  title={Critical attention scaling in long-context transformers},
+  author={Shi Chen and Zhengjiang Lin and Yury Polyanskiy and Philippe Rigollet},
+  year={2025},
+  journal={arXiv preprint arXiv:2510.05554},
+  url={https://arxiv.org/abs/2510.05554}
+}
+
+
+## 2110.09456
+
+@article{Shleifer2021211009456,
+  title={NormFormer: Improved Transformer Pretraining with Extra Normalization},
+  author={Sam Shleifer and Jason Weston and Myle Ott},
+  year={2021},
+  journal={arXiv preprint arXiv:2110.09456},
+  url={https://arxiv.org/abs/2110.09456}
+}
+
+
+## 2309.05233
+
+@article{Sun2023230905233,
+  title={Uniform bounds for Kloosterman sums of half-integral weight, same-sign case},
+  author={Qihang Sun},
+  year={2023},
+  journal={arXiv preprint arXiv:2309.05233},
+  url={https://arxiv.org/abs/2309.05233}
+}
+
+
+## 2204.06745
+
+@article{Black2022220406745,
+  title={GPT-NeoX-20B: An Open-Source Autoregressive Language Model},
+  author={Sid Black and Stella Biderman and Eric Hallahan and Quentin Anthony and Leo Gao and Laurence Golding and Horace He and Connor Leahy and Kyle McDonell and Jason Phang and Michael Pieler and USVSN Sai Prashanth and Shivanshu Purohit and Laria Reynolds and Jonathan Tow and Ben Wang and Samuel Weinbach},
+  year={2022},
+  journal={arXiv preprint arXiv:2204.06745},
+  url={https://arxiv.org/abs/2204.06745}
+}
+
+
+## 2302.13971
+
+@article{Touvron2023230213971,
+  title={LLaMA: Open and Efficient Foundation Language Models},
+  author={Hugo Touvron and Thibaut Lavril and Gautier Izacard and Xavier Martinet and Marie-Anne Lachaux and Timothée Lacroix and Baptiste Rozière and Naman Goyal and Eric Hambro and Faisal Azhar and Aurelien Rodriguez and Armand Joulin and Edouard Grave and Guillaume Lample},
+  year={2023},
+  journal={arXiv preprint arXiv:2302.13971},
+  url={https://arxiv.org/abs/2302.13971}
+}
+
+
+## 2307.09288
+
+@article{Touvron2023230709288,
+  title={Llama 2: Open Foundation and Fine-Tuned Chat Models},
+  author={Hugo Touvron and Louis Martin and Kevin Stone and Peter Albert and Amjad Almahairi and Yasmine Babaei and Nikolay Bashlykov and Soumya Batra and Prajjwal Bhargava and Shruti Bhosale and Dan Bikel and Lukas Blecher and Cristian Canton Ferrer and Moya Chen and Guillem Cucurull and David Esiobu and Jude Fernandes and Jeremy Fu and Wenyin Fu and Brian Fuller and Cynthia Gao and Vedanuj Goswami and Naman Goyal and Anthony Hartshorn and Saghar Hosseini and Rui Hou and Hakan Inan and Marcin Kardas and Viktor Kerkez and Madian Khabsa and Isabel Kloumann and Artem Korenev and Punit Singh Koura and Marie-Anne Lachaux and Thibaut Lavril and Jenya Lee and Diana Liskovich and Yinghai Lu and Yuning Mao and Xavier Martinet and Todor Mihaylov and Pushkar Mishra and Igor Molybog and Yixin Nie and Andrew Poulton and Jeremy Reizenstein and Rashi Rungta and Kalyan Saladi and Alan Schelten and Ruan Silva and Eric Michael Smith and Ranjan Subramanian and Xiaoqing Ellen Tan and Binh Tang and Ross Taylor and Adina Williams and Jian Xiang Kuan and Puxin Xu and Zheng Yan and Iliyan Zarov and Yuchen Zhang and Angela Fan and Melanie Kambadur and Sharan Narang and Aurelien Rodriguez and Robert Stojnic and Sergey Edunov and Thomas Scialom},
+  year={2023},
+  journal={arXiv preprint arXiv:2307.09288},
+  url={https://arxiv.org/abs/2307.09288}
+}
+
+
+## 2106.04560
+
+@article{Zhai2021210604560,
+  title={Scaling Vision Transformers},
+  author={Xiaohua Zhai and Alexander Kolesnikov and Neil Houlsby and Lucas Beyer},
+  year={2021},
+  journal={arXiv preprint arXiv:2106.04560},
+  url={https://arxiv.org/abs/2106.04560}
+}
+
+
+## 1909.11556
+
+@article{Fan2019190911556,
+  title={Reducing Transformer Depth on Demand with Structured Dropout},
+  author={Angela Fan and Edouard Grave and Armand Joulin},
+  year={2019},
+  journal={arXiv preprint arXiv:1909.11556},
+  url={https://arxiv.org/abs/1909.11556}
+}
+
+
+## 2406.01468
+
+@article{Cho2024240601468,
+  title={Understanding Token Probability Encoding in Output Embeddings},
+  author={Hakaze Cho and Yoshihiro Sakai and Kenshiro Tanaka and Mariko Kato and Naoya Inoue},
+  year={2024},
+  journal={arXiv preprint arXiv:2406.01468},
+  url={https://arxiv.org/abs/2406.01468}
+}
+
+
+## 2503.04598
+
+@article{Zhuo2025250304598,
+  title={HybridNorm: Towards Stable and Efficient Transformer Training via Hybrid Normalization},
+  author={Zhijian Zhuo and Yutao Zeng and Ya Wang and Sijun Zhang and Jian Yang and Xiaoqing Li and Xun Zhou and Jinwen Ma},
+  year={2025},
+  journal={arXiv preprint arXiv:2503.04598},
+  url={https://arxiv.org/abs/2503.04598}
+}
+
+
+## 2104.09864
+
+@article{Su2021210409864,
+  title={RoFormer: Enhanced Transformer with Rotary Position Embedding},
+  author={Jianlin Su and Yu Lu and Shengfeng Pan and Ahmed Murtadha and Bo Wen and Yunfeng Liu},
+  year={2021},
+  journal={arXiv preprint arXiv:2104.09864},
+  url={https://arxiv.org/abs/2104.09864}
+}
+
+
+## 2505.06708
+
+@article{Qiu2025250506708,
+  title={Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free},
+  author={Zihan Qiu and Zekun Wang and Bo Zheng and Zeyu Huang and Kaiyue Wen and Songlin Yang and Rui Men and Le Yu and Fei Huang and Suozhi Huang and Dayiheng Liu and Jingren Zhou and Junyang Lin},
+  year={2025},
+  journal={arXiv preprint arXiv:2505.06708},
+  url={https://arxiv.org/abs/2505.06708}
+}
+
+
+## 2302.05442
+
+@article{Dehghani2023230205442,
+  title={Scaling Vision Transformers to 22 Billion Parameters},
+  author={Mostafa Dehghani and Josip Djolonga and Basil Mustafa and Piotr Padlewski and Jonathan Heek and Justin Gilmer and Andreas Steiner and Mathilde Caron and Robert Geirhos and Ibrahim Alabdulmohsin and Rodolphe Jenatton and Lucas Beyer and Michael Tschannen and Anurag Arnab and Xiao Wang and Carlos Riquelme and Matthias Minderer and Joan Puigcerver and Utku Evci and Manoj Kumar and Sjoerd van Steenkiste and Gamaleldin F. Elsayed and Aravindh Mahendran and Fisher Yu and Avital Oliver and Fantine Huot and Jasmijn Bastings and Mark Patrick Collier and Alexey Gritsenko and Vighnesh Birodkar and Cristina Vasconcelos and Yi Tay and Thomas Mensink and Alexander Kolesnikov and Filip Pavetić and Dustin Tran and Thomas Kipf and Mario Lučić and Xiaohua Zhai and Daniel Keysers and Jeremiah Harmsen and Neil Houlsby},
+  year={2023},
+  journal={arXiv preprint arXiv:2302.05442},
+  url={https://arxiv.org/abs/2302.05442}
+}
+
+
+## 2409.03137
+
+@article{Pagliardini2024240903137,
+  title={The AdEMAMix Optimizer: Better, Faster, Older},
+  author={Matteo Pagliardini and Pierre Ablin and David Grangier},
+  year={2024},
+  journal={arXiv preprint arXiv:2409.03137},
+  url={https://arxiv.org/abs/2409.03137}
+}
+
+
+## 2503.19786
+
+@article{Team2025250319786,
+  title={Gemma 3 Technical Report},
+  author={Gemma Team and Aishwarya Kamath and Johan Ferret and Shreya Pathak and Nino Vieillard and Ramona Merhej and Sarah Perrin and Tatiana Matejovicova and Alexandre Ramé and Morgane Rivière and Louis Rouillard and Thomas Mesnard and Geoffrey Cideron and Jean-bastien Grill and Sabela Ramos and Edouard Yvinec and Michelle Casbon and Etienne Pot and Ivo Penchev and Gaël Liu and Francesco Visin and Kathleen Kenealy and Lucas Beyer and Xiaohai Zhai and Anton Tsitsulin and Robert Busa-Fekete and Alex Feng and Noveen Sachdeva and Benjamin Coleman and Yi Gao and Basil Mustafa and Iain Barr and Emilio Parisotto and David Tian and Matan Eyal and Colin Cherry and Jan-Thorsten Peter and Danila Sinopalnikov and Surya Bhupatiraju and Rishabh Agarwal and Mehran Kazemi and Dan Malkin and Ravin Kumar and David Vilar and Idan Brusilovsky and Jiaming Luo and Andreas Steiner and Abe Friesen and Abhanshu Sharma and Abheesht Sharma and Adi Mayrav Gilady and Adrian Goedeckemeyer and Alaa Saade and Alex Feng and Alexander Kolesnikov and Alexei Bendebury and Alvin Abdagic and Amit Vadi and András György and André Susano Pinto and Anil Das and Ankur Bapna and Antoine Miech and Antoine Yang and Antonia Paterson and Ashish Shenoy and Ayan Chakrabarti and Bilal Piot and Bo Wu and Bobak Shahriari and Bryce Petrini and Charlie Chen and Charline Le Lan and Christopher A. Choquette-Choo and CJ Carey and Cormac Brick and Daniel Deutsch and Danielle Eisenbud and Dee Cattle and Derek Cheng and Dimitris Paparas and Divyashree Shivakumar Sreepathihalli and Doug Reid and Dustin Tran and Dustin Zelle and Eric Noland and Erwin Huizenga and Eugene Kharitonov and Frederick Liu and Gagik Amirkhanyan and Glenn Cameron and Hadi Hashemi and Hanna Klimczak-Plucińska and Harman Singh and Harsh Mehta and Harshal Tushar Lehri and Hussein Hazimeh and Ian Ballantyne and Idan Szpektor and Ivan Nardini and Jean Pouget-Abadie and Jetha Chan and Joe Stanton and John Wieting and Jonathan Lai and Jordi Orbay and Joseph Fernandez and Josh Newlan and Ju-yeong Ji and Jyotinder Singh and Kat Black and Kathy Yu and Kevin Hui and Kiran Vodrahalli and Klaus Greff and Linhai Qiu and Marcella Valentine and Marina Coelho and Marvin Ritter and Matt Hoffman and Matthew Watson and Mayank Chaturvedi and Michael Moynihan and Min Ma and Nabila Babar and Natasha Noy and Nathan Byrd and Nick Roy and Nikola Momchev and Nilay Chauhan and Noveen Sachdeva and Oskar Bunyan and Pankil Botarda and Paul Caron and Paul Kishan Rubenstein and Phil Culliton and Philipp Schmid and Pier Giuseppe Sessa and Pingmei Xu and Piotr Stanczyk and Pouya Tafti and Rakesh Shivanna and Renjie Wu and Renke Pan and Reza Rokni and Rob Willoughby and Rohith Vallu and Ryan Mullins and Sammy Jerome and Sara Smoot and Sertan Girgin and Shariq Iqbal and Shashir Reddy and Shruti Sheth and Siim Põder and Sijal Bhatnagar and Sindhu Raghuram Panyam and Sivan Eiger and Susan Zhang and Tianqi Liu and Trevor Yacovone and Tyler Liechty and Uday Kalra and Utku Evci and Vedant Misra and Vincent Roseberry and Vlad Feinberg and Vlad Kolesnikov and Woohyun Han and Woosuk Kwon and Xi Chen and Yinlam Chow and Yuvein Zhu and Zichuan Wei and Zoltan Egyed and Victor Cotruta and Minh Giang and Phoebe Kirk and Anand Rao and Kat Black and Nabila Babar and Jessica Lo and Erica Moreira and Luiz Gustavo Martins and Omar Sanseviero and Lucas Gonzalez and Zach Gleicher and Tris Warkentin and Vahab Mirrokni and Evan Senter and Eli Collins and Joelle Barral and Zoubin Ghahramani and Raia Hadsell and Yossi Matias and D. Sculley and Slav Petrov and Noah Fiedel and Noam Shazeer and Oriol Vinyals and Jeff Dean and Demis Hassabis and Koray Kavukcuoglu and Clement Farabet and Elena Buchatskaya and Jean-Baptiste Alayrac and Rohan Anil and Dmitry and Lepikhin and Sebastian Borgeaud and Olivier Bachem and Armand Joulin and Alek Andreev and Cassidy Hardin and Robert Dadashi and Léonard Hussenot},
+  year={2025},
+  journal={arXiv preprint arXiv:2503.19786},
+  url={https://arxiv.org/abs/2503.19786}
+}
+
+
+## 1412.6980
+
+@article{Kingma201414126980,
+  title={Adam: A Method for Stochastic Optimization},
+  author={Diederik P. Kingma and Jimmy Ba},
+  year={2014},
+  journal={arXiv preprint arXiv:1412.6980},
+  url={https://arxiv.org/abs/1412.6980}
+}
+
+
+## 1606.08415
+
+@article{Hendrycks2016160608415,
+  title={Gaussian Error Linear Units (GELUs)},
+  author={Dan Hendrycks and Kevin Gimpel},
+  year={2016},
+  journal={arXiv preprint arXiv:1606.08415},
+  url={https://arxiv.org/abs/1606.08415}
+}
+
+
+## 1804.04235
+
+@article{Shazeer2018180404235,
+  title={Adafactor: Adaptive Learning Rates with Sublinear Memory Cost},
+  author={Noam Shazeer and Mitchell Stern},
+  year={2018},
+  journal={arXiv preprint arXiv:1804.04235},
+  url={https://arxiv.org/abs/1804.04235}
+}
+
+
+## 1607.06450
+
+@article{Ba2016160706450,
+  title={Layer Normalization},
+  author={Jimmy Lei Ba and Jamie Ryan Kiros and Geoffrey E. Hinton},
+  year={2016},
+  journal={arXiv preprint arXiv:1607.06450},
+  url={https://arxiv.org/abs/1607.06450}
+}
+
+
+## 1910.07467
+
+@article{Zhang2019191007467,
+  title={Root Mean Square Layer Normalization},
+  author={Biao Zhang and Rico Sennrich},
+  year={2019},
+  journal={arXiv preprint arXiv:1910.07467},
+  url={https://arxiv.org/abs/1910.07467}
+}
+
+
+## 1801.10459
+
+@article{Zhang2018180110459,
+  title={Pretraining Deep Actor-Critic Reinforcement Learning Algorithms With Expert Demonstrations},
+  author={Xiaoqin Zhang and Huimin Ma},
+  year={2018},
+  journal={arXiv preprint arXiv:1801.10459},
+  url={https://arxiv.org/abs/1801.10459}
+}
+
+
+## 2312.00752
+
+@article{Gu2023231200752,
+  title={Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  author={Albert Gu and Tri Dao},
+  year={2023},
+  journal={arXiv preprint arXiv:2312.00752},
+  url={https://arxiv.org/abs/2312.00752}
+}
+
+
+## 2401.04088
+
+@article{Jiang2024240104088,
+  title={Mixtral of Experts},
+  author={Albert Q. Jiang and Alexandre Sablayrolles and Antoine Roux and Arthur Mensch and Blanche Savary and Chris Bamford and Devendra Singh Chaplot and Diego de las Casas and Emma Bou Hanna and Florian Bressand and Gianna Lengyel and Guillaume Bour and Guillaume Lample and Lélio Renard Lavaud and Lucile Saulnier and Marie-Anne Lachaux and Pierre Stock and Sandeep Subramanian and Sophia Yang and Szymon Antoniak and Teven Le Scao and Théophile Gervet and Thibaut Lavril and Thomas Wang and Timothée Lacroix and William El Sayed},
+  year={2024},
+  journal={arXiv preprint arXiv:2401.04088},
+  url={https://arxiv.org/abs/2401.04088}
+}
+
+
+## 1606.04838
+
+@article{Bottou2016160604838,
+  title={Optimization Methods for Large-Scale Machine Learning},
+  author={Léon Bottou and Frank E. Curtis and Jorge Nocedal},
+  year={2016},
+  journal={arXiv preprint arXiv:1606.04838},
+  url={https://arxiv.org/abs/1606.04838}
+}
+
+
+## 2004.05150
+
+@article{Beltagy2020200405150,
+  title={Longformer: The Long-Document Transformer},
+  author={Iz Beltagy and Matthew E. Peters and Arman Cohan},
+  year={2020},
+  journal={arXiv preprint arXiv:2004.05150},
+  url={https://arxiv.org/abs/2004.05150}
+}
+
+
+## 1909.08593
+
+@article{Ziegler2019190908593,
+  title={Fine-Tuning Language Models from Human Preferences},
+  author={Daniel M. Ziegler and Nisan Stiennon and Jeffrey Wu and Tom B. Brown and Alec Radford and Dario Amodei and Paul Christiano and Geoffrey Irving},
+  year={2019},
+  journal={arXiv preprint arXiv:1909.08593},
+  url={https://arxiv.org/abs/1909.08593}
+}
+
+
+## 2305.11206
+
+@article{Zhou2023230511206,
+  title={LIMA: Less Is More for Alignment},
+  author={Chunting Zhou and Pengfei Liu and Puxin Xu and Srini Iyer and Jiao Sun and Yuning Mao and Xuezhe Ma and Avia Efrat and Ping Yu and Lili Yu and Susan Zhang and Gargi Ghosh and Mike Lewis and Luke Zettlemoyer and Omer Levy},
+  year={2023},
+  journal={arXiv preprint arXiv:2305.11206},
+  url={https://arxiv.org/abs/2305.11206}
+}
+
+
+## 2210.13432
+
+@article{Liu2022221013432,
+  title={Towards Better Few-Shot and Finetuning Performance with Forgetful Causal Language Models},
+  author={Hao Liu and Xinyang Geng and Lisa Lee and Igor Mordatch and Sergey Levine and Sharan Narang and Pieter Abbeel},
+  year={2022},
+  journal={arXiv preprint arXiv:2210.13432},
+  url={https://arxiv.org/abs/2210.13432}
+}
+
+
+## 2310.06825
+
+@article{Jiang2023231006825,
+  title={Mistral 7B},
+  author={Albert Q. Jiang and Alexandre Sablayrolles and Arthur Mensch and Chris Bamford and Devendra Singh Chaplot and Diego de las Casas and Florian Bressand and Gianna Lengyel and Guillaume Lample and Lucile Saulnier and Lélio Renard Lavaud and Marie-Anne Lachaux and Pierre Stock and Teven Le Scao and Thibaut Lavril and Thomas Wang and Timothée Lacroix and William El Sayed},
+  year={2023},
+  journal={arXiv preprint arXiv:2310.06825},
+  url={https://arxiv.org/abs/2310.06825}
+}
+
+
+## 2401.14196
+
+@article{Guo2024240114196,
+  title={DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence},
+  author={Daya Guo and Qihao Zhu and Dejian Yang and Zhenda Xie and Kai Dong and Wentao Zhang and Guanting Chen and Xiao Bi and Y. Wu and Y. K. Li and Fuli Luo and Yingfei Xiong and Wenfeng Liang},
+  year={2024},
+  journal={arXiv preprint arXiv:2401.14196},
+  url={https://arxiv.org/abs/2401.14196}
+}
+
+
+## 2404.06673
+
+@article{Diab2024240406673,
+  title={Non-extensive Effects on the QCD Equation of State and Fluctuations of Conserved Charges within Polyakov Quark Meson Model},
+  author={Abdel Magied Diab},
+  year={2024},
+  journal={arXiv preprint arXiv:2404.06673},
+  url={https://arxiv.org/abs/2404.06673}
+}
+
+
+## 2407.10671
+
+@article{Yang2024240710671,
+  title={Qwen2 Technical Report},
+  author={An Yang and Baosong Yang and Binyuan Hui and Bo Zheng and Bowen Yu and Chang Zhou and Chengpeng Li and Chengyuan Li and Dayiheng Liu and Fei Huang and Guanting Dong and Haoran Wei and Huan Lin and Jialong Tang and Jialin Wang and Jian Yang and Jianhong Tu and Jianwei Zhang and Jianxin Ma and Jianxin Yang and Jin Xu and Jingren Zhou and Jinze Bai and Jinzheng He and Junyang Lin and Kai Dang and Keming Lu and Keqin Chen and Kexin Yang and Mei Li and Mingfeng Xue and Na Ni and Pei Zhang and Peng Wang and Ru Peng and Rui Men and Ruize Gao and Runji Lin and Shijie Wang and Shuai Bai and Sinan Tan and Tianhang Zhu and Tianhao Li and Tianyu Liu and Wenbin Ge and Xiaodong Deng and Xiaohuan Zhou and Xingzhang Ren and Xinyu Zhang and Xipin Wei and Xuancheng Ren and Xuejing Liu and Yang Fan and Yang Yao and Yichang Zhang and Yu Wan and Yunfei Chu and Yuqiong Liu and Zeyu Cui and Zhenru Zhang and Zhifang Guo and Zhihao Fan},
+  year={2024},
+  journal={arXiv preprint arXiv:2407.10671},
+  url={https://arxiv.org/abs/2407.10671}
+}
+
+
+## 2412.19437
+
+@article{DeepSeekAI2024241219437,
+  title={DeepSeek-V3 Technical Report},
+  author={DeepSeek-AI and Aixin Liu and Bei Feng and Bing Xue and Bingxuan Wang and Bochao Wu and Chengda Lu and Chenggang Zhao and Chengqi Deng and Chenyu Zhang and Chong Ruan and Damai Dai and Daya Guo and Dejian Yang and Deli Chen and Dongjie Ji and Erhang Li and Fangyun Lin and Fucong Dai and Fuli Luo and Guangbo Hao and Guanting Chen and Guowei Li and H. Zhang and Han Bao and Hanwei Xu and Haocheng Wang and Haowei Zhang and Honghui Ding and Huajian Xin and Huazuo Gao and Hui Li and Hui Qu and J. L. Cai and Jian Liang and Jianzhong Guo and Jiaqi Ni and Jiashi Li and Jiawei Wang and Jin Chen and Jingchang Chen and Jingyang Yuan and Junjie Qiu and Junlong Li and Junxiao Song and Kai Dong and Kai Hu and Kaige Gao and Kang Guan and Kexin Huang and Kuai Yu and Lean Wang and Lecong Zhang and Lei Xu and Leyi Xia and Liang Zhao and Litong Wang and Liyue Zhang and Meng Li and Miaojun Wang and Mingchuan Zhang and Minghua Zhang and Minghui Tang and Mingming Li and Ning Tian and Panpan Huang and Peiyi Wang and Peng Zhang and Qiancheng Wang and Qihao Zhu and Qinyu Chen and Qiushi Du and R. J. Chen and R. L. Jin and Ruiqi Ge and Ruisong Zhang and Ruizhe Pan and Runji Wang and Runxin Xu and Ruoyu Zhang and Ruyi Chen and S. S. Li and Shanghao Lu and Shangyan Zhou and Shanhuang Chen and Shaoqing Wu and Shengfeng Ye and Shengfeng Ye and Shirong Ma and Shiyu Wang and Shuang Zhou and Shuiping Yu and Shunfeng Zhou and Shuting Pan and T. Wang and Tao Yun and Tian Pei and Tianyu Sun and W. L. Xiao and Wangding Zeng and Wanjia Zhao and Wei An and Wen Liu and Wenfeng Liang and Wenjun Gao and Wenqin Yu and Wentao Zhang and X. Q. Li and Xiangyue Jin and Xianzu Wang and Xiao Bi and Xiaodong Liu and Xiaohan Wang and Xiaojin Shen and Xiaokang Chen and Xiaokang Zhang and Xiaosha Chen and Xiaotao Nie and Xiaowen Sun and Xiaoxiang Wang and Xin Cheng and Xin Liu and Xin Xie and Xingchao Liu and Xingkai Yu and Xinnan Song and Xinxia Shan and Xinyi Zhou and Xinyu Yang and Xinyuan Li and Xuecheng Su and Xuheng Lin and Y. K. Li and Y. Q. Wang and Y. X. Wei and Y. X. Zhu and Yang Zhang and Yanhong Xu and Yanhong Xu and Yanping Huang and Yao Li and Yao Zhao and Yaofeng Sun and Yaohui Li and Yaohui Wang and Yi Yu and Yi Zheng and Yichao Zhang and Yifan Shi and Yiliang Xiong and Ying He and Ying Tang and Yishi Piao and Yisong Wang and Yixuan Tan and Yiyang Ma and Yiyuan Liu and Yongqiang Guo and Yu Wu and Yuan Ou and Yuchen Zhu and Yuduan Wang and Yue Gong and Yuheng Zou and Yujia He and Yukun Zha and Yunfan Xiong and Yunxian Ma and Yuting Yan and Yuxiang Luo and Yuxiang You and Yuxuan Liu and Yuyang Zhou and Z. F. Wu and Z. Z. Ren and Zehui Ren and Zhangli Sha and Zhe Fu and Zhean Xu and Zhen Huang and Zhen Zhang and Zhenda Xie and Zhengyan Zhang and Zhewen Hao and Zhibin Gou and Zhicheng Ma and Zhigang Yan and Zhihong Shao and Zhipeng Xu and Zhiyu Wu and Zhongyu Zhang and Zhuoshu Li and Zihui Gu and Zijia Zhu and Zijun Liu and Zilin Li and Ziwei Xie and Ziyang Song and Ziyi Gao and Zizheng Pan},
+  year={2024},
+  journal={arXiv preprint arXiv:2412.19437},
+  url={https://arxiv.org/abs/2412.19437}
+}
+
+
+## 2501.12948
+
+@article{paper2025250112948,
+  title={2501.12948},
+  author={Unknown},
+  year={2025},
+  journal={arXiv preprint arXiv:2501.12948},
+  url={https://arxiv.org/abs/2501.12948}
+}
+
+
+## 2506.02523
+
+@article{paper2025250602523,
+  title={2506.02523},
+  author={Unknown},
+  year={2025},
+  journal={arXiv preprint arXiv:2506.02523},
+  url={https://arxiv.org/abs/2506.02523}
+}
+
+
+## 2507.06412
+
+@article{paper2025250706412,
+  title={2507.06412},
+  author={Unknown},
+  year={2025},
+  journal={arXiv preprint arXiv:2507.06412},
+  url={https://arxiv.org/abs/2507.06412}
+}
+
+
+## 2508.01128
+
+@article{Wang2025250801128,
+  title={When Reviews Are Scarce: Structure-Aware Review Imputation for Recommendation in Realistic Sparse Review Settings},
+  author={Leyao Wang and Xutao Mao and Qinwen Ge and Xuhui Zhan and Yuying Zhao and Bo Ni and Ryan A. Rossi and Nesreen K. Ahmed and Tyler Derr},
+  year={2025},
+  journal={arXiv preprint arXiv:2508.01128},
+  url={https://arxiv.org/abs/2508.01128}
 }
 

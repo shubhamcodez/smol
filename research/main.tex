@@ -33,42 +33,79 @@ Recursive self-improvement, as implemented here, is a loop that retrieves a pret
 \section{Results}
 \input{results_body.tex}
 
-\IfFileExists{figures/best_bpb_by_iteration.png}{%
+\IfFileExists{figures/fig1_best_bpb_by_iteration.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/best_bpb_by_iteration.png}
+  \includegraphics[width=\linewidth]{figures/fig1_best_bpb_by_iteration.png}
   \caption{Best validation bits per byte at each width across search iterations.}
+  \label{fig:best-bpb}
 \end{figure}}{}
 
-\IfFileExists{figures/pareto_bpb.png}{%
+\IfFileExists{figures/fig2_pareto_bpb.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/pareto_bpb.png}
+  \includegraphics[width=\linewidth]{figures/fig2_pareto_bpb.png}
   \caption{Kept models. Each annotation is the title of the paper whose edit produced that point.}
+  \label{fig:pareto-bpb}
 \end{figure}}{}
 
-\IfFileExists{figures/score_bench_term.png}{%
+\IfFileExists{figures/fig3_score_bench_term.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/score_bench_term.png}
+  \includegraphics[width=\linewidth]{figures/fig3_score_bench_term.png}
   \caption{The benchmark term of the search score, \(2(1-\mathrm{accuracy})\), at each logged trial.}
+  \label{fig:score-bench}
 \end{figure}}{}
 
-\IfFileExists{figures/best_score_by_iteration.png}{%
+\IfFileExists{figures/fig4_best_score_by_iteration.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/best_score_by_iteration.png}
+  \includegraphics[width=\linewidth]{figures/fig4_best_score_by_iteration.png}
   \caption{Best composite search score at each width. Lower is better. This is the quantity the keep rule optimizes.}
+  \label{fig:best-score}
 \end{figure}}{}
 
 \section{Discussion}
-The keep rule is not a bits-per-byte rule. In the logs so far, dropping the quiz term flips every disagreement between the composite and bits per byte, and dropping the parameter term flips none. At 100M the rank correlation of the composite with bits per byte is weak, so a keep at that width is not a ranking by held-out loss. The same code and the same step count produce one score. The one-minute budget does not fix the step count, so an unchanged file can still score differently when the minute fits more or fewer steps. The kept 150M file was saved on 62 trials and ran for anywhere from 136 to 259 steps. No two of those copies with the same step count, learning rate, and weight decay produced different scores.
 
-No arXiv id in the current logs was kept at two widths. A keep at one width was discarded at the other widths that tried it, or it was not tried again. The logged edit usually restates the change already in the model: parallel residuals where that was the keep, and LayerScale where that was the keep. Where proposal sources were saved, most of them are byte-identical to the kept file. Those rows are not tests of the paper named in the ledger.
+\subsection*{Learnings}
+Five results constrain what this search protocol can claim.
 
-The first 200M keep lowered bits per byte from 2.415 to 2.370 and raised the quiz error, from 34.4\% to 32.7\%. The composite still fell by just over 0.01, and bits per byte alone would have kept it too. The next three trials halved the learning rate, doubled it, and halved weight decay. All three were discarded. They ran for 77, 79, and 78 steps, against 162 for the keep, on the same file. The worse bits per byte are not a clean hyperparameter comparison. Iteration 17 then kept the same bytes again. It ran for 167 steps instead of 162, lowered bits per byte from 2.370 to 2.359, and lowered the score from 3.920 to 3.884. The ledger names a residual-warmup paper. The file did not change. The next three trials used that same file for 165, 161, and 163 steps. Halving the learning rate to 0.00015 scored 3.887, with bits per byte 2.349. Doubling it to 0.0006 scored 3.945, with bits per byte 2.383. Halving weight decay to 0.05 scored 3.931, with bits per byte 2.365. All three were discarded. A later trial of the same file ran for 166 steps and scored 3.887, with bits per byte 2.359. That is 0.003 worse than the 167-step keep, so the 0.01 rule discarded it. The next trial of the same file ran for 168 steps and scored 3.879, with bits per byte 2.357. That is 0.005 better than the keep and was still discarded. The best score in the log is therefore not the kept score. Later trials of the same file at 167 steps have reproduced score 3.883511924113145 and the same ten task accuracies. Each was discarded because the score did not fall. Later trials at 168 steps have likewise reproduced score 3.87893170754001. The unchanged-score table counts every copy. Iteration 25 changed the file. It reweighted each SwiGLU channel by a stop-gradient second-moment factor and added no parameters. The trial ran for 159 steps, scored 3.886, and was discarded. Bits per byte fell from 2.359 to 2.348, past the 0.01 line, so bits per byte alone would have kept it. The quiz fell from 33.9\% to 33.3\%. Iteration 42 then kept the same bytes again. It ran for 169 steps, scored 3.873, and lowered bits per byte from 2.359 to 2.354. The drop from 3.884 was 0.0105, so the composite kept it. Bits per byte alone would not have: 2.354 is worse than the discarded reweighting at 2.348. The quiz rose from 33.9\% to 34.2\%, and that carried the composite across 0.01. The next trial halved the learning rate to 0.00015 and also ran for 169 steps. It scored 3.872, with bits per byte 2.344, and was discarded because the composite drop was 0.001. That discarded score is the best in the log. Doubling the learning rate and halving weight decay were discarded. Iteration 48 changed the file. It added a last-hidden \(\ell_2\) penalty of \(10^{-4}\) and no parameters. The trial scored 3.893 and was discarded. Iteration 78 tried to scale hidden-state gradients by the square root of vocabulary size over width and left the forward pass unchanged. The evaluator exited with code 1, and the proposal source was not saved.
+\begin{enumerate}
+  \item \textbf{The keep rule is not a loss rule.}
+  Dropping the quiz term flips every disagreement between the composite and bits per byte; dropping the parameter term flips none. At 100M the Spearman correlation of the composite with bits per byte is 0.192, so a keep there is not a ranking by held-out loss. The quiz term is the same order of magnitude as bits per byte; the parameter term only matters for edits that move parameter count by about \(10^{7}\) or more.
 
-A claim that one change scales has to train that same file at the other widths for the same number of steps. That is the \texttt{--scale-test} option. The per-scale search does not do it: each width picks its own papers, and the written edit often leaves the code unchanged. Results is regenerated from the logs. A width that is still running, or that has not started, is the one whose table is incomplete. Read that width from the table.
+  \item \textbf{Named papers rarely transfer; written edits often do not change the file.}
+  No arXiv id was kept at two widths. A keep at one width was discarded wherever it was retried, or it was never retried. The logged idea usually restates parallel residuals or LayerScale. Where proposal sources were saved, most are byte-identical to the kept file. Those rows are ledger entries for a paper, not tests of that paper's method.
+
+  \item \textbf{Final keeps differ on disk, not in inductive bias.}
+  The five finished \texttt{architecture.py} files are pairwise distinct by SHA-256. They are not five unrelated architectures. Results lists each hash, byte size, and family. Three widths (10M, 150M, 200M) kept PaLM/GPT-J parallel residuals without LayerScale. Two widths kept LayerScale: 50M on top of parallel residuals, and 100M as CaiT-style residual multipliers. The 10M and 150M files implement the same parallel-residual change; they are not byte-identical only because their comment banners and a few surrounding lines differ. Width, depth, heads, and feed-forward size still come from the shared scale table; what the search changed is the block topology, and that change collapsed to two families.
+
+  \item \textbf{Short-budget ranking is not full-pretrain ranking.}
+  After one ordered pass over the 50M-token shard, bits per byte fell at every width (search keeps near 2.21--2.35 down to about 1.69--1.84), while the full quiz stayed near 29\%. The composite fell mainly because loss fell. The search ranking by width is not the full-data ranking: 50M has the best full-data score, then 100M, 150M, 10M, and 200M. 200M has the lowest full-data bits per byte and the worst full-data score.
+
+  \item \textbf{A wall-clock budget is a noisy keep signal.}
+  The same code and the same step count produce one score. The one-minute budget does not fix the step count, so an unchanged file can still score differently when the minute fits more or fewer steps. The kept 150M file ran for 136--259 steps across saved copies; same steps, learning rate, and weight decay never disagreed on score. At 200M the best logged score is a discarded hyperparameter trial that missed the 0.01 threshold, and several ``keeps'' were the same bytes with more steps than the previous keep.
+\end{enumerate}
+
+\subsection*{Final architectures in detail}
+Every scale writes its last composite keep to \texttt{scales/<name>/architecture.py}. After 100 iterations at each width, those five paths hold five different byte strings. That matters for provenance: a later transfer run can point at a concrete file per width. It does not mean the search discovered five scaling-specific algorithms. Relative to the shared sequential sandwich baseline in \texttt{base.py}, the surviving edits are:
+
+\begin{itemize}
+  \item \textbf{10M.} Parallel residuals. Last keep at iteration 33 (paper 2603.14315). Attention and MLP read the same pre-norm hidden state; their post-norm outputs are added in one skip.
+  \item \textbf{50M.} LayerScale on parallel residuals. Last keep at iteration 10 (paper 2605.25263). Same parallel block, plus learnable per-channel multipliers on the residual branches.
+  \item \textbf{100M.} LayerScale. Last keep at iteration 5 (paper 2610.32492). CaiT-style residual multipliers on the branches; the ledger names Accordion, but the file is LayerScale.
+  \item \textbf{150M.} Parallel residuals. Last keep at iteration 28 (hyperparameter double learning rate on a prior parallel keep). Same family as 10M; file hash differs from 10M.
+  \item \textbf{200M.} Parallel residuals. Last keep at iteration 42 (paper 2506.05447). Same parallel family; several earlier ``keeps'' at this width reused the same bytes with more steps.
+\end{itemize}
+
+No width kept a third family (for example a changed attention kernel, a different MLP, or an optimizer rewrite) as its final on-disk architecture. The paper titles in the ledgers therefore overstate diversity: five keeps, two block templates.
+
+The 200M log makes the wall-clock point concrete. The first keep lowered bits per byte from 2.415 to 2.370 while the quiz rose; the composite still cleared 0.01. The next three hyperparameter turns used the same file for 77--79 steps against 162 for the keep, so they are not clean learning-rate comparisons. Later ``keeps'' at iterations 17 and 42 reused the same bytes at 167 and 169 steps. Iteration 25 actually changed the file (SwiGLU channel reweighting): bits per byte alone would have kept it, the composite discarded it. Iteration 42's composite keep was carried by the quiz, not by a new low in bits per byte.
+
+A claim that one change scales has to train that same file at the other widths for the same number of steps. That is the \texttt{--scale-test} option. Study~1 did not make that the primary measurement: each width picked its own papers, and many written edits left the code unchanged.
+
+\subsection*{Next experiment}
+Experiment~1 is archived under \texttt{research/experiment1/}. Experiment~2 (\texttt{research/experiment2/}) is the transformer arm: shared \texttt{model.py}, agent paper edits, 10M BPB gate (\(\varepsilon=0.01\)), matched-step promote at 50M--200M, \(S=2048\). Sibling family arms reuse that protocol with different backbones: \texttt{research/experiment-mamba/} (selective SSM), \texttt{research/experiment-lfm/} (liquid/LFM hybrid), and \texttt{research/experiment-moe/} (sparse MoE). The cross-family question is whether pretraining RSI remains productive as width grows, and whether that depends on inductive bias.
 
 \InputIfFileExists{appendix_papers.tex}{}{}
 

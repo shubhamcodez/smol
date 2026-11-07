@@ -1,0 +1,158 @@
+{
+  "study": 1,
+  "title": "Cross-Scale Transfer of Recursive Pretraining Search",
+  "heavy_data": "E:\\smol\\scales",
+  "note": "Full checkpoints and artifacts remain under scales/; this folder holds the analysis copies and protocol.",
+  "scales": {
+    "10m": {
+      "architecture_sha256": "e72b201c97ac0dc05af5c92a8f78ae4210109910d6e3ff5ffd96d6a8386e08b7",
+      "final": {
+        "scale": "10m",
+        "score": 3.273389694774332,
+        "bpb": 1.8430652087415318,
+        "validation_loss": 5.954806538282512,
+        "mean_benchmark_acc": 0.2898731489835996,
+        "task_accuracy": {
+          "mmlu": 0.26541803161942745,
+          "arc": 0.2226962457337884,
+          "openbookqa": 0.232,
+          "arc_easy": 0.2777777777777778,
+          "hellaswag": 0.23839872535351522,
+          "piqa": 0.5108813928182807,
+          "winogrande": 0.4996053670086819,
+          "boolq": 0.3782874617737003,
+          "commonsenseqa": 0.19656019656019655,
+          "socialiqa": 0.3664278403275333
+        },
+        "examples_evaluated": 37682,
+        "parameter_count": 10070784,
+        "bench_term": 1.4202537020328008,
+        "parameter_term": 0.010070784000000001,
+        "training_steps": 97656.0,
+        "tokens": 49999872.0,
+        "training_seconds": 10885.9695125,
+        "val_tokens": 999936.0
+      }
+    },
+    "50m": {
+      "architecture_sha256": "528268a2fc3d70da73f85b6ebeca80c7b97c4413cbf18186cf0c1b6d3b0c7808",
+      "final": {
+        "scale": "50m",
+        "score": 3.172735553525418,
+        "bpb": 1.710618931224691,
+        "validation_loss": 5.526882471576814,
+        "mean_benchmark_acc": 0.29356191284963645,
+        "task_accuracy": {
+          "mmlu": 0.2647058823529412,
+          "arc": 0.22781569965870307,
+          "openbookqa": 0.234,
+          "arc_easy": 0.29545454545454547,
+          "hellaswag": 0.2432782314280024,
+          "piqa": 0.515233949945593,
+          "winogrande": 0.5011838989739542,
+          "boolq": 0.3804281345565749,
+          "commonsenseqa": 0.22358722358722358,
+          "socialiqa": 0.3669396110542477
+        },
+        "examples_evaluated": 37682,
+        "parameter_count": 49240448,
+        "bench_term": 1.412876174300727,
+        "parameter_term": 0.049240448000000006,
+        "training_steps": 97656.0,
+        "tokens": 49999872.0,
+        "training_seconds": 15703.735206400002,
+        "val_tokens": 999936.0
+      }
+    },
+    "100m": {
+      "architecture_sha256": "f1bbcde077e7ae1e2a2245411ebdea4e6ce408239d4f5cf2d24b7ac3b78bbb1d",
+      "final": {
+        "scale": "100m",
+        "score": 3.2173701375019803,
+        "bpb": 1.6998196902484373,
+        "validation_loss": 5.491990927604913,
+        "mean_benchmark_acc": 0.2916246483732286,
+        "task_accuracy": {
+          "mmlu": 0.26577410625267056,
+          "arc": 0.2167235494880546,
+          "openbookqa": 0.224,
+          "arc_easy": 0.28745791245791247,
+          "hellaswag": 0.24068910575582553,
+          "piqa": 0.5070729053318824,
+          "winogrande": 0.4980268350434096,
+          "boolq": 0.3782874617737003,
+          "commonsenseqa": 0.22194922194922195,
+          "socialiqa": 0.368474923234391
+        },
+        "examples_evaluated": 37682,
+        "parameter_count": 100799744,
+        "bench_term": 1.416750703253543,
+        "parameter_term": 0.10079974400000001,
+        "training_steps": 97656.0,
+        "tokens": 49999872.0,
+        "training_seconds": 25191.26170850001,
+        "val_tokens": 999936.0
+      }
+    },
+    "150m": {
+      "architecture_sha256": "a8dd986047c00afc32473f06f3074f7e8ff23f3cb0f6b73137eca787093eafb4",
+      "final": {
+        "scale": "150m",
+        "score": 3.2659664716796786,
+        "bpb": 1.6981069582525785,
+        "validation_loss": 5.486457217978748,
+        "mean_benchmark_acc": 0.2914388832864498,
+        "task_accuracy": {
+          "mmlu": 0.2619285002136448,
+          "arc": 0.22781569965870307,
+          "openbookqa": 0.24,
+          "arc_easy": 0.27904040404040403,
+          "hellaswag": 0.24576777534355707,
+          "piqa": 0.5054406964091404,
+          "winogrande": 0.500394632991318,
+          "boolq": 0.37920489296636084,
+          "commonsenseqa": 0.20884520884520885,
+          "socialiqa": 0.3725690890481064
+        },
+        "examples_evaluated": 37682,
+        "parameter_count": 150737280,
+        "bench_term": 1.4171222334271003,
+        "parameter_term": 0.15073728,
+        "training_steps": 97656.0,
+        "tokens": 49999872.0,
+        "training_seconds": 23946.60462170001,
+        "val_tokens": 999936.0
+      }
+    },
+    "200m": {
+      "architecture_sha256": "a97307a7d70e929ddb9107fbc955a02ee9dacb1311c4adf2c528237e8d91cf61",
+      "final": {
+        "scale": "200m",
+        "score": 3.310483250875842,
+        "bpb": 1.6925212704900872,
+        "validation_loss": 5.468410276475468,
+        "mean_benchmark_acc": 0.29255347380712277,
+        "task_accuracy": {
+          "mmlu": 0.26577410625267056,
+          "arc": 0.2150170648464164,
+          "openbookqa": 0.226,
+          "arc_easy": 0.29124579124579125,
+          "hellaswag": 0.24297948615813583,
+          "piqa": 0.5217627856365615,
+          "winogrande": 0.4996053670086819,
+          "boolq": 0.3782874617737003,
+          "commonsenseqa": 0.20884520884520885,
+          "socialiqa": 0.3638689866939611
+        },
+        "examples_evaluated": 37682,
+        "parameter_count": 203068928,
+        "bench_term": 1.4148930523857546,
+        "parameter_term": 0.203068928,
+        "training_steps": 97656.0,
+        "tokens": 49999872.0,
+        "training_seconds": 36272.15894320002,
+        "val_tokens": 999936.0
+      }
+    }
+  }
+}
