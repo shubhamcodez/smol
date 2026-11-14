@@ -1,0 +1,95 @@
+\section{Ablations: multi-seed, mid-width, rejects}
+\label{sec:ablations}
+
+We add measurements under the same \(S=2048\) budget (196 jobs, \(\approx43\) GPU-hours wall; logs in \texttt{research/ablations/results.jsonl}). Cross-seed sample std of unmodified 10M BPB is about \(0.036$--$0.054\) (Appendix Table~\ref{tab:seed-noise}). That is the wrong noise for the gate: Exp.~2 compares two files on the \emph{same} seed. Across seeds, the \emph{sample} SD (\(n=5\)) of champion BPB minus the same-seed unmodified \(\beta_2{=}0.999\) base is \(0.007\) (Mamba), \(0.012\) (MoE), \(0.020\) (LFM), and \(0.029\) (Transformer)---about \(0.007$--$0.029\). Table~\ref{tab:keep-seed} also reports sample SD of (keep minus then-best) for all eleven multi-seed keeps. Under a normal approximation, a zero-effect edit with paired SD \(s\) clears \(\varepsilon=0.01\) on one seed with probability about \(1-\Phi(0.01/s)\): roughly \(8\%\) at \(s=0.007\) to \(35\%\) at \(s=0.029\). That is a non-trivial false-keep risk near the threshold and helps explain why small-edit \(r=0.52\) is weak. Mamba i2 (WD \(0.01\)) is the documented example: it cleared \(\varepsilon\) on seed 1337 but has mean \(\Delta_{0.999}=+0.001\) and only \(1/5\) seeds clear \(\varepsilon\).
+
+\subsection{Keep multi-seed and held-out residual}
+Table~\ref{tab:keep-seed} re-trains each available keep at 10M on seeds \(\{1337,\ldots,1341\}\). Every champion beats same-seed unmodified \(\beta_2{=}0.95\) and \(\beta_2{=}0.999\) by more than \(\varepsilon\) on all five seeds. Residual beyond \(\beta_2\) (five-seed champion mean minus five-seed \(\beta_2{=}0.999\) mean): Mamba \(-0.074\), LFM \(-0.086\), MoE \(-0.190\), Transformer \(-0.211\). MoE's pure non-optimizer residual is closer to its Peri-LN keep (\(\Delta_{0.999}=-0.087\)); the champion includes a late \(\beta_2\)-cycle edit (re-applying \(\beta_2{=}0.999\) on the LayerScale+Peri-LN stack).
+
+Table~\ref{tab:held-fresh} splits champions by seed. On held-out seeds alone every champion still beats same-seed \(\beta_2{=}0.999\) by more than \(\varepsilon\) on \(4/4\) seeds (held-out \(\Delta_{0.999}\): Transformer \(-0.201\), Mamba \(-0.073\), LFM \(-0.088\), MoE \(-0.185\)). Selecting on seed 1337 inflates the Transformer residual versus \(\beta_2{=}0.999\) by about \(0.05\) BPB (\(-0.251\) on 1337 vs \(-0.201\) held-out). That inflation is in the \emph{reference}: seed 1337 is an unusually bad seed for the Transformer and MoE \(\beta_2{=}0.999\) bases (\(+0.048\) / \(+0.030\) above their held-out means); for 3 of 4 families the seed-1337 champion is slightly \emph{worse} than its held-out mean. Fresh seeds \(\{1342,1343,1344\}\) test the \(\beta_2{=}0.95\) base only (per-seed values in Appendix Table~\ref{tab:fresh-per-seed}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Keep multi-seed at 10M (\(n=5\)). Std is sample SD of keep BPB. \(\mathrm{SD}_{\Delta}\) is sample SD of (keep\(-\)then-best) over seeds. \(\Delta\) columns are mean keep minus same-seed unmodified means. ``Frac~\(<-\varepsilon\)'' counts seeds where \(\Delta_{0.999}<-\varepsilon\).}
+\label{tab:keep-seed}
+\begin{tabular}{llrrrrrr}
+\toprule
+Family & Keep & Mean & Std & \(\mathrm{SD}_{\Delta}\) & \(\Delta_{0.95}\) & \(\Delta_{0.999}\) & Frac \(<-\varepsilon\) \\
+\midrule
+Mamba & i1 \(\beta_2\) & 2.042 & 0.036 & 0.010 & $-0.082$ & $0.000$ & 0/5 \\
+Mamba & i2 WD\,0.01 & 2.043 & 0.039 & 0.008 & $-0.081$ & $+0.001$ & 1/5 \\
+Mamba & i7 LayerScale & 1.994 & 0.036 & 0.008 & $-0.130$ & $-0.048$ & 5/5 \\
+Mamba & i11 Peri-LN & 1.968 & 0.036 & 0.003 & $-0.156$ & $-0.074$ & 5/5 \\
+LFM & i1 \(\beta_2\) & 2.084 & 0.048 & 0.028 & $-0.076$ & $0.000$ & 0/5 \\
+LFM & i7 LayerScale & 2.022 & 0.037 & 0.020 & $-0.138$ & $-0.063$ & 5/5 \\
+LFM & i11 Peri-LN & 1.999 & 0.035 & 0.006 & $-0.161$ & $-0.086$ & 5/5 \\
+MoE & i6 LayerScale & 2.111 & 0.037 & 0.026 & $-0.097$ & $-0.074$ & 5/5 \\
+MoE & i10 Peri-LN & 2.098 & 0.036 & 0.005 & $-0.110$ & $-0.087$ & 5/5 \\
+MoE & i34 \(\beta_2\) cycle & 1.995 & 0.035 & 0.003 & $-0.213$ & $-0.190$ & 5/5 \\
+Trans. & i58 champion & 1.968 & 0.033 & 0.023 & $-0.259$ & $-0.211$ & 5/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Champion 10M BPB by seed split. Held-out $=$ \(\{1338,\ldots,1341\}\). Fresh $=$ mean over \(\{1342,1343,1344\}\) vs unmodified \(\beta_2{=}0.95\) (not \(0.999\)).}
+\label{tab:held-fresh}
+\begin{tabular}{lrrrrrr}
+\toprule
+Family & 5-seed & Held & 1337 & Held \(\Delta_{0.999}\) & Fresh & Fresh \(\Delta_{0.95}\) \\
+\midrule
+Trans. & 1.968 & 1.968 & 1.966 & $-0.201$ & 1.950 & $-0.259$ \\
+Mamba & 1.968 & 1.967 & 1.973 & $-0.073$ & 1.953 & $-0.156$ \\
+LFM & 1.999 & 1.998 & 2.002 & $-0.088$ & 1.983 & $-0.156$ \\
+MoE & 1.995 & 1.994 & 1.999 & $-0.185$ & 1.979 & $-0.219$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\(\beta_2{=}0.999\) at mid/large width}
+Table~\ref{tab:champ-beta2-mid} subtracts the same-seed unmodified \(\beta_2{=}0.999\) ladder from champion promotes. For Mamba/LFM the residual beyond \(\beta_2\) at mid/large width is about \(-0.05$--$0.07\) BPB---about \(35$--$45\%\) smaller than the 10M residual (\(-0.074\rightarrow-0.048\); \(-0.086\rightarrow-0.050\)), but still present on this seed. Transformer and MoE residuals remain larger; because seed 1337 is a bad \(\beta_2{=}0.999\) reference at 10M for those families, their width residuals may be inflated the same way. These are one-seed contrasts (selection seed). Appendix Tables~\ref{tab:beta2-lr}--\ref{tab:beta2-mid} give the LR sweep and unmodified \(\beta_2\) mid-width ladders.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Champion minus unmodified \(\beta_2{=}0.999\) at mid/large width (seed 1337). Negative means better.}
+\label{tab:champ-beta2-mid}
+\begin{tabular}{lrrr}
+\toprule
+Family & 50M & 100M & 200M \\
+\midrule
+Transformer & $-0.124$ & $-0.146$ & $-0.109$ \\
+Mamba & $-0.069$ & $-0.066$ & $-0.048$ \\
+LFM & $-0.067$ & $-0.069$ & $-0.050$ \\
+MoE & $-0.119$ & $-0.128$ & $-0.101$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fresh-seed determinism and rejected-edit promotes}
+On seeds \(\{1342,1343,1344\}\) we trained each family's unmodified \(\beta_2{=}0.95\) base twice: all 12 pairs matched to machine precision (\(\Delta=0\)). Same-seed gate comparisons of unmodified bases are therefore deterministic here. Champions on those seeds beat the paired \(\beta_2{=}0.95\) base (Table~\ref{tab:held-fresh}); this is \emph{not} a fresh-seed test of residual beyond \(\beta_2{=}0.999\).
+
+We promoted six LFM/MoE discards with saved sources (convenience sample: four near-misses with \(|\Delta_{10}|<\varepsilon\) but improving vs then-best, two mild worsens), stacked on the champion file, selection seed only (Table~\ref{tab:reject-promo}). In the search ledgers, improving near-misses (\(-\varepsilon<\Delta_{10}<0\)) numbered 27 (Mamba), 38 (LFM), 24 (MoE), and 37 (Transformer), including catalog repeats. Sign of the 10M champion-relative gap is kept at 200M for \(5/6\); Pearson \(r=0.96\) across width is driven by the two mild worsens (\(+0.025\), \(+0.010\)). Among the four near-misses alone, sign is kept \(3/4\) and \(r=0.68\). Millibit edges at 200M were already slightly better at 10M. This supports transfer of small deltas and suggests \(\varepsilon=0.01\) may be a strict filter---not that search missed a large 200M winner. Gate recall remains unmeasured without a random discard sample.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Rejected-edit promotes minus family champion (seed 1337).}
+\label{tab:reject-promo}
+\begin{tabular}{llrrrr}
+\toprule
+Family & Reject & 10M & 50M & 100M & 200M \\
+\midrule
+LFM & i32 bias on (near-miss) & $-0.003$ & $-0.004$ & $-0.004$ & $-0.001$ \\
+LFM & i44 squared ReLU (near-miss) & $-0.003$ & $+0.002$ & $+0.001$ & $+0.000$ \\
+LFM & i38 LR$\times$0.5 (mild worse) & $+0.025$ & $+0.022$ & $+0.027$ & $+0.031$ \\
+MoE & i35 WD cap (near-miss) & $-0.006$ & $-0.001$ & $+0.001$ & $-0.002$ \\
+MoE & i94 aux 0.001 (near-miss) & $-0.005$ & $-0.004$ & $-0.002$ & $-0.004$ \\
+MoE & i37 dropout 0.1 (mild worse) & $+0.010$ & $+0.008$ & $+0.009$ & $+0.005$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier

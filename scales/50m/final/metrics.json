@@ -1,0 +1,27 @@
+{
+  "scale": "50m",
+  "score": 3.172735553525418,
+  "bpb": 1.710618931224691,
+  "validation_loss": 5.526882471576814,
+  "mean_benchmark_acc": 0.29356191284963645,
+  "task_accuracy": {
+    "mmlu": 0.2647058823529412,
+    "arc": 0.22781569965870307,
+    "openbookqa": 0.234,
+    "arc_easy": 0.29545454545454547,
+    "hellaswag": 0.2432782314280024,
+    "piqa": 0.515233949945593,
+    "winogrande": 0.5011838989739542,
+    "boolq": 0.3804281345565749,
+    "commonsenseqa": 0.22358722358722358,
+    "socialiqa": 0.3669396110542477
+  },
+  "examples_evaluated": 37682,
+  "parameter_count": 49240448,
+  "bench_term": 1.412876174300727,
+  "parameter_term": 0.049240448000000006,
+  "training_steps": 97656.0,
+  "tokens": 49999872.0,
+  "training_seconds": 15703.735206400002,
+  "val_tokens": 999936.0
+}

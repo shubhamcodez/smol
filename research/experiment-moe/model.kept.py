@@ -4,6 +4,12 @@ GQA + RoPE attention with a sparse SwiGLU MoE FFN (8 experts, top-2).
 Expert width is intermediate_size // top_k so active FFN FLOPs ≈ dense SwiGLU.
 Total params are higher; get_num_active_params() reports the matched active count.
 """
+# RSI edit 1606.04838: Adam β2 cycle @i34
+
+# RSI edit 2502.02732: Peri-LN: RMSNorm after embeddings @i10
+
+# RSI edit 2103.17239: CaiT LayerScale on residual branches @i6
+
 
 from __future__ import annotations
 
@@ -220,9 +226,11 @@ class DecoderBlock(nn.Module):
         self.pre_attn_norm = RMSNorm(config.n_embd, config.norm_eps)
         self.attn = GroupedQueryAttention(config)
         self.post_attn_norm = RMSNorm(config.n_embd, config.norm_eps)
+        self.layer_scale_attn = nn.Parameter(torch.full((config.n_embd,), 1e-2))
         self.pre_mlp_norm = RMSNorm(config.n_embd, config.norm_eps)
         self.mlp = MoESwiGLU(config)
         self.post_mlp_norm = RMSNorm(config.n_embd, config.norm_eps)
+        self.layer_scale_mlp = nn.Parameter(torch.full((config.n_embd,), 1e-2))
 
     def forward(
         self,
@@ -233,8 +241,8 @@ class DecoderBlock(nn.Module):
         attention, present = self.attn(
             self.pre_attn_norm(x), past_key_value=past_key_value, use_cache=use_cache
         )
-        x = x + self.post_attn_norm(attention)
-        x = x + self.post_mlp_norm(self.mlp(self.pre_mlp_norm(x)))
+        x = x + self.layer_scale_attn * self.post_attn_norm(attention)
+        x = x + self.layer_scale_mlp * self.post_mlp_norm(self.mlp(self.pre_mlp_norm(x)))
         return x, present
 
 
@@ -244,6 +252,7 @@ class TransformerLM(nn.Module):
         self.config = config or ModelConfig()
         self.token_embedding = nn.Embedding(self.config.vocab_size, self.config.n_embd)
         self.embedding_dropout = nn.Dropout(self.config.dropout)
+        self.embed_norm = RMSNorm(self.config.n_embd, self.config.norm_eps)
         self.blocks = nn.ModuleList(DecoderBlock(self.config) for _ in range(self.config.n_layer))
         self.final_norm = RMSNorm(self.config.n_embd, self.config.norm_eps)
         self.lm_head = nn.Linear(self.config.n_embd, self.config.vocab_size, bias=False)
@@ -314,7 +323,7 @@ class TransformerLM(nn.Module):
         if past_key_values is not None and len(past_key_values) != len(self.blocks):
             raise ValueError("past_key_values must contain one KV cache per layer")
 
-        x = self.embedding_dropout(self.token_embedding(input_ids))
+        x = self.embed_norm(self.embedding_dropout(self.token_embedding(input_ids)))
         presents: list[KVCache] = []
         for layer_index, block in enumerate(self.blocks):
             layer_past = None if past_key_values is None else past_key_values[layer_index]
@@ -401,6 +410,7 @@ class TransformerLM(nn.Module):
         ]
         fused_available = "fused" in inspect.signature(torch.optim.AdamW).parameters
         fused_args = {"fused": True} if fused_available and device_type == "cuda" else {}
+        betas = (betas[0], 0.999)  # RSI: AdamW β2=0.999 (Decoupled WD / AdamW paper)
         return torch.optim.AdamW(groups, lr=learning_rate, betas=betas, **fused_args)
 
 

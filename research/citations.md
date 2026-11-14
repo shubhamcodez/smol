@@ -3109,3 +3109,47 @@ Trial papers are appended below as they are used. Related-work entries used in t
   url={https://arxiv.org/abs/2508.01128}
 }
 
+
+## 2507.15778
+
+@article{Wang2025250715778,
+  title={Stabilizing Knowledge, Promoting Reasoning: Dual-Token Constraints for RLVR},
+  author={Jiakang Wang and Runze Liu and Fuzheng Zhang and Xiu Li and Guorui Zhou and Ling Pan},
+  year={2025},
+  journal={arXiv preprint arXiv:2507.15778},
+  url={https://arxiv.org/abs/2507.15778}
+}
+
+
+## 2106.13898
+
+@article{Hasani2021210613898,
+  title={Closed-form Continuous-time Neural Models},
+  author={Ramin Hasani and Mathias Lechner and Alexander Amini and Lucas Liebenwein and Aaron Ray and Max Tschaikowski and Gerald Teschl and Daniela Rus},
+  year={2021},
+  journal={arXiv preprint arXiv:2106.13898},
+  url={https://arxiv.org/abs/2106.13898}
+}
+
+
+## 2101.03961
+
+@article{Fedus2021210103961,
+  title={Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity},
+  author={William Fedus and Barret Zoph and Noam Shazeer},
+  year={2021},
+  journal={arXiv preprint arXiv:2101.03961},
+  url={https://arxiv.org/abs/2101.03961}
+}
+
+
+## 2305.13245
+
+@article{Ainslie2023230513245,
+  title={GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints},
+  author={Joshua Ainslie and James Lee-Thorp and Michiel de Jong and Yury Zemlyanskiy and Federico Lebrón and Sumit Sanghai},
+  year={2023},
+  journal={arXiv preprint arXiv:2305.13245},
+  url={https://arxiv.org/abs/2305.13245}
+}
+

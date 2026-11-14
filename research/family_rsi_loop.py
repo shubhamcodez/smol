@@ -579,7 +579,7 @@ def catalog_for(family: str) -> list[tuple[str, str, Mutator]]:
     """Return ≥100 (paper_id, idea, mutator) entries; extras are skipped if inapplicable."""
     shared: list[tuple[str, str, Mutator]] = [
         ("1711.05101", "AdamW β2=0.999", mut_beta2_999),
-        ("2302.13971", "Cap weight decay at 0.01 (LLaMA-style)", mut_wd_001),
+        ("1711.05101", "Cap weight decay at 0.01 (AdamW / GPT-3-era practice)", mut_wd_001),
         ("2309.05233", "Enable Linear bias=True", mut_bias_true),
         ("1706.03762", "Dropout p=0.1", mut_dropout_01),
         ("2002.05202", "GeGLU instead of SwiGLU", mut_geglu),

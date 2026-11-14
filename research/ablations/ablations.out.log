@@ -1,0 +1,416 @@
+[ablations] 69 jobs queued; 0 already done
+[run] xfmr_ladder/10m/seed1337/b2=0.95/lr1.0 family=transformer scale=10m seed=1337 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5978    bpb    2.2377    loss   7.2102    acc    32.5%
+tasks    mmlu 22%   arc 28%   openbookqa 25%   arc_easy 30%   hellaswag 25%   piqa 53%   winogrande 48%   boolq 36%   commonsenseqa 23%   socialiqa 34%
+train    2048 steps    540s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] xfmr_ladder/10m/seed1337/b2=0.95/lr1.0 bpb=2.2377429128057367
+[run] xfmr_ladder/50m/seed1337/b2=0.95/lr1.0 family=transformer scale=50m seed=1337 beta2=0.95 lr=5.196e-04 (1.0x)
+score    3.5280    bpb    2.1569    loss   6.9496    acc    33.9%
+tasks    mmlu 23%   arc 25%   openbookqa 34%   arc_easy 27%   hellaswag 30%   piqa 56%   winogrande 50%   boolq 36%   commonsenseqa 22%   socialiqa 36%
+train    2048 steps    516s    49.2M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] xfmr_ladder/50m/seed1337/b2=0.95/lr1.0 bpb=2.156863846540057
+[run] xfmr_ladder/100m/seed1337/b2=0.95/lr1.0 family=transformer scale=100m seed=1337 beta2=0.95 lr=3.838e-04 (1.0x)
+score    3.5652    bpb    2.1551    loss   6.9438    acc    34.5%
+tasks    mmlu 23%   arc 23%   openbookqa 33%   arc_easy 25%   hellaswag 31%   piqa 59%   winogrande 52%   boolq 36%   commonsenseqa 25%   socialiqa 38%
+train    2048 steps    1075s    100.8M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] xfmr_ladder/100m/seed1337/b2=0.95/lr1.0 bpb=2.155063582381023
+[run] xfmr_ladder/150m/seed1337/b2=0.95/lr1.0 family=transformer scale=150m seed=1337 beta2=0.95 lr=3.795e-04 (1.0x)
+score    3.5854    bpb    2.1253    loss   6.8480    acc    34.5%
+tasks    mmlu 23%   arc 25%   openbookqa 28%   arc_easy 28%   hellaswag 34%   piqa 58%   winogrande 56%   boolq 36%   commonsenseqa 25%   socialiqa 31%
+train    2048 steps    767s    150.7M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] xfmr_ladder/150m/seed1337/b2=0.95/lr1.0 bpb=2.125323782500096
+[run] xfmr_ladder/200m/seed1337/b2=0.95/lr1.0 family=transformer scale=200m seed=1337 beta2=0.95 lr=3.133e-04 (1.0x)
+score    3.6736    bpb    2.1455    loss   6.9131    acc    33.8%
+tasks    mmlu 25%   arc 23%   openbookqa 33%   arc_easy 27%   hellaswag 30%   piqa 59%   winogrande 48%   boolq 36%   commonsenseqa 25%   socialiqa 31%
+train    2048 steps    1093s    203.1M params    cuda
+gpu      ██████░░░░  3.8 gb/  6.0 gb used
+[ok] xfmr_ladder/200m/seed1337/b2=0.95/lr1.0 bpb=2.1455198186627475
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr0.5 family=transformer scale=10m seed=1337 beta2=0.999 lr=4.366e-04 (0.5x)
+score    3.5561    bpb    2.2398    loss   7.2169    acc    34.7%
+tasks    mmlu 23%   arc 33%   openbookqa 28%   arc_easy 22%   hellaswag 34%   piqa 56%   winogrande 48%   boolq 36%   commonsenseqa 23%   socialiqa 42%
+train    2048 steps    309s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr0.5 bpb=2.2398042079377087
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr0.75 family=transformer scale=10m seed=1337 beta2=0.999 lr=6.548e-04 (0.75x)
+score    3.5792    bpb    2.2660    loss   7.3012    acc    34.8%
+tasks    mmlu 22%   arc 27%   openbookqa 34%   arc_easy 30%   hellaswag 34%   piqa 56%   winogrande 48%   boolq 36%   commonsenseqa 23%   socialiqa 38%
+train    2048 steps    228s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr0.75 bpb=2.2659682955486296
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.0 family=transformer scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5584    bpb    2.2171    loss   7.1436    acc    33.4%
+tasks    mmlu 20%   arc 25%   openbookqa 27%   arc_easy 31%   hellaswag 33%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 25%   socialiqa 41%
+train    2048 steps    230s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.0 bpb=2.217073429363112
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.25 family=transformer scale=10m seed=1337 beta2=0.999 lr=1.091e-03 (1.25x)
+score    3.5787    bpb    2.2811    loss   7.3500    acc    35.6%
+tasks    mmlu 25%   arc 28%   openbookqa 36%   arc_easy 28%   hellaswag 34%   piqa 55%   winogrande 48%   boolq 36%   commonsenseqa 27%   socialiqa 39%
+train    2048 steps    227s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.25 bpb=2.2811105060634516
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.5 family=transformer scale=10m seed=1337 beta2=0.999 lr=1.310e-03 (1.5x)
+score    3.5238    bpb    2.1919    loss   7.0624    acc    33.9%
+tasks    mmlu 20%   arc 28%   openbookqa 34%   arc_easy 31%   hellaswag 31%   piqa 58%   winogrande 45%   boolq 36%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    226s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr1.5 bpb=2.191878462537815
+[run] beta2_lr/transformer/10m/seed1337/b2=0.999/lr2.0 family=transformer scale=10m seed=1337 beta2=0.999 lr=1.746e-03 (2.0x)
+score    3.5324    bpb    2.2036    loss   7.1002    acc    34.1%
+tasks    mmlu 23%   arc 27%   openbookqa 33%   arc_easy 31%   hellaswag 30%   piqa 53%   winogrande 52%   boolq 36%   commonsenseqa 22%   socialiqa 34%
+train    2048 steps    229s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/transformer/10m/seed1337/b2=0.999/lr2.0 bpb=2.20360800397578
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr0.5 family=mamba scale=10m seed=1337 beta2=0.999 lr=4.366e-04 (0.5x)
+score    3.3970    bpb    2.0486    loss   6.6008    acc    33.1%
+tasks    mmlu 20%   arc 28%   openbookqa 30%   arc_easy 30%   hellaswag 31%   piqa 56%   winogrande 41%   boolq 36%   commonsenseqa 20%   socialiqa 39%
+train    2048 steps    903s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr0.5 bpb=2.048611731201619
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr0.75 family=mamba scale=10m seed=1337 beta2=0.999 lr=6.548e-04 (0.75x)
+score    3.3980    bpb    2.0434    loss   6.5839    acc    32.8%
+tasks    mmlu 19%   arc 28%   openbookqa 33%   arc_easy 25%   hellaswag 31%   piqa 56%   winogrande 41%   boolq 36%   commonsenseqa 20%   socialiqa 39%
+train    2048 steps    1533s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr0.75 bpb=2.0433631324117476
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.0 family=mamba scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4131    bpb    2.0522    loss   6.6124    acc    32.5%
+tasks    mmlu 17%   arc 27%   openbookqa 30%   arc_easy 31%   hellaswag 30%   piqa 52%   winogrande 45%   boolq 36%   commonsenseqa 19%   socialiqa 39%
+train    2048 steps    1301s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.0 bpb=2.0522069781318963
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.25 family=mamba scale=10m seed=1337 beta2=0.999 lr=1.091e-03 (1.25x)
+score    3.4137    bpb    2.0527    loss   6.6141    acc    32.5%
+tasks    mmlu 16%   arc 30%   openbookqa 28%   arc_easy 30%   hellaswag 31%   piqa 53%   winogrande 47%   boolq 36%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    813s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.25 bpb=2.052737817725782
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.5 family=mamba scale=10m seed=1337 beta2=0.999 lr=1.310e-03 (1.5x)
+score    3.3975    bpb    2.0522    loss   6.6123    acc    33.3%
+tasks    mmlu 20%   arc 28%   openbookqa 30%   arc_easy 28%   hellaswag 33%   piqa 56%   winogrande 44%   boolq 36%   commonsenseqa 17%   socialiqa 41%
+train    2048 steps    820s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr1.5 bpb=2.0521796000095462
+[run] beta2_lr/mamba/10m/seed1337/b2=0.999/lr2.0 family=mamba scale=10m seed=1337 beta2=0.999 lr=1.746e-03 (2.0x)
+score    3.4859    bpb    2.1093    loss   6.7963    acc    31.7%
+tasks    mmlu 20%   arc 25%   openbookqa 30%   arc_easy 23%   hellaswag 30%   piqa 56%   winogrande 39%   boolq 36%   commonsenseqa 19%   socialiqa 39%
+train    2048 steps    864s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/mamba/10m/seed1337/b2=0.999/lr2.0 bpb=2.1092917598854903
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr0.5 family=lfm scale=10m seed=1337 beta2=0.999 lr=4.366e-04 (0.5x)
+score    3.4059    bpb    2.0797    loss   6.7009    acc    34.2%
+tasks    mmlu 22%   arc 28%   openbookqa 30%   arc_easy 33%   hellaswag 30%   piqa 56%   winogrande 47%   boolq 36%   commonsenseqa 20%   socialiqa 41%
+train    2048 steps    309s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr0.5 bpb=2.079680956282723
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr0.75 family=lfm scale=10m seed=1337 beta2=0.999 lr=6.548e-04 (0.75x)
+score    3.3947    bpb    2.0778    loss   6.6949    acc    34.7%
+tasks    mmlu 23%   arc 31%   openbookqa 33%   arc_easy 30%   hellaswag 27%   piqa 59%   winogrande 47%   boolq 36%   commonsenseqa 22%   socialiqa 39%
+train    2048 steps    294s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr0.75 bpb=2.0778084962000394
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.0 family=lfm scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4293    bpb    2.0749    loss   6.6855    acc    32.8%
+tasks    mmlu 20%   arc 28%   openbookqa 28%   arc_easy 27%   hellaswag 27%   piqa 56%   winogrande 48%   boolq 36%   commonsenseqa 20%   socialiqa 38%
+train    2048 steps    330s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.0 bpb=2.0748880089932973
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.25 family=lfm scale=10m seed=1337 beta2=0.999 lr=1.091e-03 (1.25x)
+score    3.4410    bpb    2.1241    loss   6.8440    acc    34.7%
+tasks    mmlu 20%   arc 31%   openbookqa 38%   arc_easy 25%   hellaswag 30%   piqa 55%   winogrande 52%   boolq 36%   commonsenseqa 19%   socialiqa 42%
+train    2048 steps    321s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.25 bpb=2.1240931127770573
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.5 family=lfm scale=10m seed=1337 beta2=0.999 lr=1.310e-03 (1.5x)
+score    3.4481    bpb    2.1062    loss   6.7864    acc    33.4%
+tasks    mmlu 20%   arc 28%   openbookqa 38%   arc_easy 27%   hellaswag 33%   piqa 55%   winogrande 41%   boolq 36%   commonsenseqa 17%   socialiqa 41%
+train    2048 steps    321s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr1.5 bpb=2.106200811494341
+[run] beta2_lr/lfm/10m/seed1337/b2=0.999/lr2.0 family=lfm scale=10m seed=1337 beta2=0.999 lr=1.746e-03 (2.0x)
+score    3.5236    bpb    2.1692    loss   6.9893    acc    32.8%
+tasks    mmlu 20%   arc 28%   openbookqa 28%   arc_easy 27%   hellaswag 30%   piqa 55%   winogrande 42%   boolq 36%   commonsenseqa 19%   socialiqa 44%
+train    2048 steps    326s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] beta2_lr/lfm/10m/seed1337/b2=0.999/lr2.0 bpb=2.169175307193758
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr0.5 family=moe scale=10m seed=1337 beta2=0.999 lr=4.366e-04 (0.5x)
+score    3.5112    bpb    2.1752    loss   7.0086    acc    34.1%
+tasks    mmlu 23%   arc 27%   openbookqa 28%   arc_easy 30%   hellaswag 30%   piqa 56%   winogrande 48%   boolq 36%   commonsenseqa 23%   socialiqa 39%
+train    2048 steps    1241s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr0.5 bpb=2.175160030623627
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr0.75 family=moe scale=10m seed=1337 beta2=0.999 lr=6.548e-04 (0.75x)
+score    3.5252    bpb    2.1828    loss   7.0333    acc    33.8%
+tasks    mmlu 22%   arc 27%   openbookqa 31%   arc_easy 25%   hellaswag 30%   piqa 52%   winogrande 47%   boolq 36%   commonsenseqa 28%   socialiqa 41%
+train    2048 steps    608s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr0.75 bpb=2.18283218520086
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.0 family=moe scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5671    bpb    2.2092    loss   7.1182    acc    33.0%
+tasks    mmlu 20%   arc 23%   openbookqa 34%   arc_easy 30%   hellaswag 30%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 23%   socialiqa 36%
+train    2048 steps    586s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.0 bpb=2.209180316689658
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.25 family=moe scale=10m seed=1337 beta2=0.999 lr=1.091e-03 (1.25x)
+score    3.5005    bpb    2.1519    loss   6.9337    acc    33.4%
+tasks    mmlu 19%   arc 28%   openbookqa 33%   arc_easy 31%   hellaswag 31%   piqa 56%   winogrande 45%   boolq 36%   commonsenseqa 20%   socialiqa 34%
+train    2048 steps    600s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.25 bpb=2.1519126056067486
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.5 family=moe scale=10m seed=1337 beta2=0.999 lr=1.310e-03 (1.5x)
+score    3.5645    bpb    2.2035    loss   7.0998    acc    32.8%
+tasks    mmlu 19%   arc 27%   openbookqa 31%   arc_easy 27%   hellaswag 28%   piqa 58%   winogrande 45%   boolq 36%   commonsenseqa 25%   socialiqa 33%
+train    2048 steps    593s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr1.5 bpb=2.2034599632537293
+[run] beta2_lr/moe/10m/seed1337/b2=0.999/lr2.0 family=moe scale=10m seed=1337 beta2=0.999 lr=1.746e-03 (2.0x)
+score    3.5537    bpb    2.2114    loss   7.1252    acc    33.8%
+tasks    mmlu 22%   arc 27%   openbookqa 30%   arc_easy 28%   hellaswag 28%   piqa 56%   winogrande 52%   boolq 36%   commonsenseqa 22%   socialiqa 38%
+train    2048 steps    588s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] beta2_lr/moe/10m/seed1337/b2=0.999/lr2.0 bpb=2.211360803772191
+[run] seed_noise/transformer/10m/seed1337/b2=0.95/lr1.0 family=transformer scale=10m seed=1337 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5978    bpb    2.2377    loss   7.2102    acc    32.5%
+tasks    mmlu 22%   arc 28%   openbookqa 25%   arc_easy 30%   hellaswag 25%   piqa 53%   winogrande 48%   boolq 36%   commonsenseqa 23%   socialiqa 34%
+train    2048 steps    228s    10.1M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1337/b2=0.95/lr1.0 bpb=2.2377429128057367
+[run] seed_noise/transformer/10m/seed1337/b2=0.999/lr1.0 family=transformer scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5584    bpb    2.2171    loss   7.1436    acc    33.4%
+tasks    mmlu 20%   arc 25%   openbookqa 27%   arc_easy 31%   hellaswag 33%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 25%   socialiqa 41%
+train    2048 steps    225s    10.1M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1337/b2=0.999/lr1.0 bpb=2.217073429363112
+[run] seed_noise/transformer/10m/seed1338/b2=0.95/lr1.0 family=transformer scale=10m seed=1338 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5383    bpb    2.1533    loss   7.0528    acc    31.2%
+tasks    mmlu 31%   arc 14%   openbookqa 22%   arc_easy 20%   hellaswag 23%   piqa 53%   winogrande 58%   boolq 44%   commonsenseqa 19%   socialiqa 28%
+train    2048 steps    226s    10.1M params    cuda
+gpu      █████████░  5.6 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1338/b2=0.95/lr1.0 bpb=2.1532713872462654
+[run] seed_noise/transformer/10m/seed1338/b2=0.999/lr1.0 family=transformer scale=10m seed=1338 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4588    bpb    2.0893    loss   6.8434    acc    32.0%
+tasks    mmlu 34%   arc 14%   openbookqa 22%   arc_easy 20%   hellaswag 28%   piqa 55%   winogrande 55%   boolq 44%   commonsenseqa 16%   socialiqa 33%
+train    2048 steps    229s    10.1M params    cuda
+gpu      █████████░  5.6 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1338/b2=0.999/lr1.0 bpb=2.0893280110198322
+[run] seed_noise/transformer/10m/seed1339/b2=0.95/lr1.0 family=transformer scale=10m seed=1339 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6509    bpb    2.2377    loss   7.1478    acc    29.8%
+tasks    mmlu 22%   arc 17%   openbookqa 22%   arc_easy 33%   hellaswag 23%   piqa 38%   winogrande 53%   boolq 48%   commonsenseqa 9%   socialiqa 33%
+train    2048 steps    237s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1339/b2=0.95/lr1.0 bpb=2.237682375736717
+[run] seed_noise/transformer/10m/seed1339/b2=0.999/lr1.0 family=transformer scale=10m seed=1339 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.6159    bpb    2.1934    loss   7.0063    acc    29.4%
+tasks    mmlu 27%   arc 19%   openbookqa 22%   arc_easy 30%   hellaswag 27%   piqa 34%   winogrande 47%   boolq 48%   commonsenseqa 11%   socialiqa 30%
+train    2048 steps    231s    10.1M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1339/b2=0.999/lr1.0 bpb=2.1933637024945476
+[run] seed_noise/transformer/10m/seed1340/b2=0.95/lr1.0 family=transformer scale=10m seed=1340 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6895    bpb    2.2388    loss   7.0446    acc    28.0%
+tasks    mmlu 17%   arc 19%   openbookqa 23%   arc_easy 12%   hellaswag 19%   piqa 42%   winogrande 55%   boolq 41%   commonsenseqa 19%   socialiqa 33%
+train    2048 steps    228s    10.1M params    cuda
+gpu      █████████░  5.5 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1340/b2=0.95/lr1.0 bpb=2.23884991730691
+[run] seed_noise/transformer/10m/seed1340/b2=0.999/lr1.0 family=transformer scale=10m seed=1340 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.6547    bpb    2.2228    loss   6.9941    acc    28.9%
+tasks    mmlu 19%   arc 17%   openbookqa 20%   arc_easy 12%   hellaswag 25%   piqa 47%   winogrande 61%   boolq 41%   commonsenseqa 14%   socialiqa 33%
+train    2048 steps    226s    10.1M params    cuda
+gpu      █████████░  5.5 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1340/b2=0.999/lr1.0 bpb=2.2227859645516967
+[run] seed_noise/transformer/10m/seed1341/b2=0.95/lr1.0 family=transformer scale=10m seed=1341 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6650    bpb    2.2674    loss   7.2326    acc    30.6%
+tasks    mmlu 25%   arc 23%   openbookqa 25%   arc_easy 22%   hellaswag 31%   piqa 53%   winogrande 48%   boolq 33%   commonsenseqa 14%   socialiqa 31%
+train    2048 steps    229s    10.1M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1341/b2=0.95/lr1.0 bpb=2.2674375604092285
+[run] seed_noise/transformer/10m/seed1341/b2=0.999/lr1.0 family=transformer scale=10m seed=1341 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5513    bpb    2.1725    loss   6.9297    acc    31.6%
+tasks    mmlu 25%   arc 27%   openbookqa 30%   arc_easy 16%   hellaswag 30%   piqa 52%   winogrande 56%   boolq 33%   commonsenseqa 19%   socialiqa 30%
+train    2048 steps    228s    10.1M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] seed_noise/transformer/10m/seed1341/b2=0.999/lr1.0 bpb=2.172485986285877
+[run] seed_noise/mamba/10m/seed1337/b2=0.95/lr1.0 family=mamba scale=10m seed=1337 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.4737    bpb    2.1284    loss   6.8578    acc    33.3%
+tasks    mmlu 19%   arc 25%   openbookqa 31%   arc_easy 25%   hellaswag 28%   piqa 59%   winogrande 48%   boolq 36%   commonsenseqa 25%   socialiqa 36%
+train    2048 steps    773s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1337/b2=0.95/lr1.0 bpb=2.128369113019817
+[run] seed_noise/mamba/10m/seed1337/b2=0.999/lr1.0 family=mamba scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4131    bpb    2.0522    loss   6.6124    acc    32.5%
+tasks    mmlu 17%   arc 27%   openbookqa 30%   arc_easy 31%   hellaswag 30%   piqa 52%   winogrande 45%   boolq 36%   commonsenseqa 19%   socialiqa 39%
+train    2048 steps    772s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1337/b2=0.999/lr1.0 bpb=2.0522069781318963
+[run] seed_noise/mamba/10m/seed1338/b2=0.95/lr1.0 family=mamba scale=10m seed=1338 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.4248    bpb    2.0483    loss   6.7089    acc    31.7%
+tasks    mmlu 36%   arc 11%   openbookqa 19%   arc_easy 25%   hellaswag 23%   piqa 55%   winogrande 56%   boolq 44%   commonsenseqa 17%   socialiqa 31%
+train    2048 steps    780s    10.9M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1338/b2=0.95/lr1.0 bpb=2.048254748725755
+[run] seed_noise/mamba/10m/seed1338/b2=0.999/lr1.0 family=mamba scale=10m seed=1338 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.3492    bpb    1.9789    loss   6.4817    acc    32.0%
+tasks    mmlu 34%   arc 14%   openbookqa 22%   arc_easy 20%   hellaswag 27%   piqa 59%   winogrande 52%   boolq 44%   commonsenseqa 16%   socialiqa 33%
+train    2048 steps    772s    10.9M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1338/b2=0.999/lr1.0 bpb=1.9788941215084308
+[run] seed_noise/mamba/10m/seed1339/b2=0.95/lr1.0 family=mamba scale=10m seed=1339 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5383    bpb    2.1492    loss   6.8653    acc    31.1%
+tasks    mmlu 30%   arc 22%   openbookqa 22%   arc_easy 31%   hellaswag 22%   piqa 39%   winogrande 53%   boolq 48%   commonsenseqa 11%   socialiqa 33%
+train    2048 steps    773s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1339/b2=0.95/lr1.0 bpb=2.1492378539117976
+[run] seed_noise/mamba/10m/seed1339/b2=0.999/lr1.0 family=mamba scale=10m seed=1339 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4291    bpb    2.0681    loss   6.6062    acc    32.5%
+tasks    mmlu 28%   arc 25%   openbookqa 27%   arc_easy 33%   hellaswag 25%   piqa 38%   winogrande 58%   boolq 48%   commonsenseqa 12%   socialiqa 31%
+train    2048 steps    774s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1339/b2=0.999/lr1.0 bpb=2.068123234853334
+[run] seed_noise/mamba/10m/seed1340/b2=0.95/lr1.0 family=mamba scale=10m seed=1340 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6065    bpb    2.1518    loss   6.7707    acc    27.8%
+tasks    mmlu 16%   arc 16%   openbookqa 20%   arc_easy 19%   hellaswag 22%   piqa 48%   winogrande 53%   boolq 41%   commonsenseqa 11%   socialiqa 33%
+train    2048 steps    773s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1340/b2=0.95/lr1.0 bpb=2.151789877942931
+[run] seed_noise/mamba/10m/seed1340/b2=0.999/lr1.0 family=mamba scale=10m seed=1340 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5229    bpb    2.0589    loss   6.4783    acc    27.3%
+tasks    mmlu 19%   arc 16%   openbookqa 17%   arc_easy 16%   hellaswag 20%   piqa 48%   winogrande 56%   boolq 41%   commonsenseqa 9%   socialiqa 31%
+train    2048 steps    771s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1340/b2=0.999/lr1.0 bpb=2.058867881263275
+[run] seed_noise/mamba/10m/seed1341/b2=0.95/lr1.0 family=mamba scale=10m seed=1341 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5400    bpb    2.1446    loss   6.8409    acc    30.8%
+tasks    mmlu 27%   arc 31%   openbookqa 22%   arc_easy 22%   hellaswag 27%   piqa 52%   winogrande 52%   boolq 33%   commonsenseqa 16%   socialiqa 28%
+train    2048 steps    774s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1341/b2=0.95/lr1.0 bpb=2.1446487268712224
+[run] seed_noise/mamba/10m/seed1341/b2=0.999/lr1.0 family=mamba scale=10m seed=1341 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4520    bpb    2.0535    loss   6.5503    acc    30.6%
+tasks    mmlu 23%   arc 25%   openbookqa 23%   arc_easy 30%   hellaswag 23%   piqa 45%   winogrande 58%   boolq 33%   commonsenseqa 17%   socialiqa 28%
+train    2048 steps    771s    10.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/mamba/10m/seed1341/b2=0.999/lr1.0 bpb=2.0535289687457006
+[run] seed_noise/lfm/10m/seed1337/b2=0.95/lr1.0 family=lfm scale=10m seed=1337 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5214    bpb    2.1732    loss   7.0024    acc    33.1%
+tasks    mmlu 23%   arc 27%   openbookqa 27%   arc_easy 25%   hellaswag 33%   piqa 56%   winogrande 45%   boolq 36%   commonsenseqa 25%   socialiqa 34%
+train    2048 steps    166s    10.6M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1337/b2=0.95/lr1.0 bpb=2.1732303585896617
+[run] seed_noise/lfm/10m/seed1337/b2=0.999/lr1.0 family=lfm scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.4293    bpb    2.0749    loss   6.6855    acc    32.8%
+tasks    mmlu 20%   arc 28%   openbookqa 28%   arc_easy 27%   hellaswag 27%   piqa 56%   winogrande 48%   boolq 36%   commonsenseqa 20%   socialiqa 38%
+train    2048 steps    166s    10.6M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1337/b2=0.999/lr1.0 bpb=2.0748880089932973
+[run] seed_noise/lfm/10m/seed1338/b2=0.95/lr1.0 family=lfm scale=10m seed=1338 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.4559    bpb    2.0796    loss   6.8116    acc    31.7%
+tasks    mmlu 34%   arc 12%   openbookqa 25%   arc_easy 25%   hellaswag 23%   piqa 52%   winogrande 52%   boolq 44%   commonsenseqa 19%   socialiqa 31%
+train    2048 steps    183s    10.6M params    cuda
+gpu      █████████░  5.4 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1338/b2=0.95/lr1.0 bpb=2.079629284819027
+[run] seed_noise/lfm/10m/seed1338/b2=0.999/lr1.0 family=lfm scale=10m seed=1338 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.3904    bpb    2.0110    loss   6.5867    acc    31.6%
+tasks    mmlu 36%   arc 16%   openbookqa 22%   arc_easy 23%   hellaswag 23%   piqa 52%   winogrande 53%   boolq 44%   commonsenseqa 16%   socialiqa 31%
+train    2048 steps    165s    10.6M params    cuda
+gpu      █████████░  5.4 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1338/b2=0.999/lr1.0 bpb=2.010970391636096
+[run] seed_noise/lfm/10m/seed1339/b2=0.95/lr1.0 family=lfm scale=10m seed=1339 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5339    bpb    2.1732    loss   6.9419    acc    32.5%
+tasks    mmlu 28%   arc 25%   openbookqa 28%   arc_easy 33%   hellaswag 27%   piqa 42%   winogrande 53%   boolq 48%   commonsenseqa 8%   socialiqa 33%
+train    2048 steps    165s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1339/b2=0.95/lr1.0 bpb=2.173216947307503
+[run] seed_noise/lfm/10m/seed1339/b2=0.999/lr1.0 family=lfm scale=10m seed=1339 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5073    bpb    2.1436    loss   6.8473    acc    32.3%
+tasks    mmlu 33%   arc 22%   openbookqa 23%   arc_easy 33%   hellaswag 27%   piqa 42%   winogrande 53%   boolq 48%   commonsenseqa 14%   socialiqa 28%
+train    2048 steps    163s    10.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1339/b2=0.999/lr1.0 bpb=2.143587268031632
+[run] seed_noise/lfm/10m/seed1340/b2=0.95/lr1.0 family=lfm scale=10m seed=1340 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6450    bpb    2.1906    loss   6.8929    acc    27.8%
+tasks    mmlu 19%   arc 17%   openbookqa 17%   arc_easy 20%   hellaswag 22%   piqa 45%   winogrande 55%   boolq 41%   commonsenseqa 9%   socialiqa 33%
+train    2048 steps    166s    10.6M params    cuda
+gpu      █████████░  5.4 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1340/b2=0.95/lr1.0 bpb=2.1906210303105556
+[run] seed_noise/lfm/10m/seed1340/b2=0.999/lr1.0 family=lfm scale=10m seed=1340 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5411    bpb    2.1023    loss   6.6150    acc    28.6%
+tasks    mmlu 20%   arc 19%   openbookqa 25%   arc_easy 16%   hellaswag 19%   piqa 47%   winogrande 58%   boolq 41%   commonsenseqa 9%   socialiqa 33%
+train    2048 steps    165s    10.6M params    cuda
+gpu      █████████░  5.4 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1340/b2=0.999/lr1.0 bpb=2.1023266209938205
+[run] seed_noise/lfm/10m/seed1341/b2=0.95/lr1.0 family=lfm scale=10m seed=1341 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5766    bpb    2.1816    loss   6.9588    acc    30.8%
+tasks    mmlu 30%   arc 23%   openbookqa 25%   arc_easy 25%   hellaswag 23%   piqa 52%   winogrande 47%   boolq 33%   commonsenseqa 17%   socialiqa 33%
+train    2048 steps    163s    10.6M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1341/b2=0.95/lr1.0 bpb=2.181598240989658
+[run] seed_noise/lfm/10m/seed1341/b2=0.999/lr1.0 family=lfm scale=10m seed=1341 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5151    bpb    2.0889    loss   6.6630    acc    29.2%
+tasks    mmlu 23%   arc 23%   openbookqa 20%   arc_easy 17%   hellaswag 27%   piqa 47%   winogrande 55%   boolq 33%   commonsenseqa 20%   socialiqa 27%
+train    2048 steps    164s    10.6M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] seed_noise/lfm/10m/seed1341/b2=0.999/lr1.0 bpb=2.0888628290689955
+[run] seed_noise/moe/10m/seed1337/b2=0.95/lr1.0 family=moe scale=10m seed=1337 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5052    bpb    2.1660    loss   6.9791    acc    33.9%
+tasks    mmlu 19%   arc 28%   openbookqa 34%   arc_easy 23%   hellaswag 27%   piqa 56%   winogrande 53%   boolq 36%   commonsenseqa 25%   socialiqa 38%
+train    2048 steps    602s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1337/b2=0.95/lr1.0 bpb=2.1659995513688837
+[run] seed_noise/moe/10m/seed1337/b2=0.999/lr1.0 family=moe scale=10m seed=1337 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5671    bpb    2.2092    loss   7.1182    acc    33.0%
+tasks    mmlu 20%   arc 23%   openbookqa 34%   arc_easy 30%   hellaswag 30%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 23%   socialiqa 36%
+train    2048 steps    586s    17.3M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1337/b2=0.999/lr1.0 bpb=2.209180316689658
+[run] seed_noise/moe/10m/seed1338/b2=0.95/lr1.0 family=moe scale=10m seed=1338 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.5374    bpb    2.1576    loss   7.0670    acc    31.9%
+tasks    mmlu 38%   arc 9%   openbookqa 25%   arc_easy 20%   hellaswag 22%   piqa 52%   winogrande 58%   boolq 44%   commonsenseqa 20%   socialiqa 31%
+train    2048 steps    595s    17.3M params    cuda
+gpu      █████████░  5.6 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1338/b2=0.95/lr1.0 bpb=2.157613001208963
+[run] seed_noise/moe/10m/seed1338/b2=0.999/lr1.0 family=moe scale=10m seed=1338 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5172    bpb    2.1155    loss   6.9291    acc    30.8%
+tasks    mmlu 34%   arc 12%   openbookqa 22%   arc_easy 23%   hellaswag 23%   piqa 55%   winogrande 50%   boolq 44%   commonsenseqa 16%   socialiqa 28%
+train    2048 steps    613s    17.3M params    cuda
+gpu      █████████░  5.6 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1338/b2=0.999/lr1.0 bpb=2.1154879999779537
+[run] seed_noise/moe/10m/seed1339/b2=0.95/lr1.0 family=moe scale=10m seed=1339 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6482    bpb    2.2371    loss   7.1461    acc    30.3%
+tasks    mmlu 23%   arc 22%   openbookqa 23%   arc_easy 30%   hellaswag 23%   piqa 34%   winogrande 58%   boolq 48%   commonsenseqa 9%   socialiqa 31%
+train    2048 steps    602s    17.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1339/b2=0.95/lr1.0 bpb=2.237128178026215
+[run] seed_noise/moe/10m/seed1339/b2=0.999/lr1.0 family=moe scale=10m seed=1339 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.5923    bpb    2.1969    loss   7.0175    acc    31.1%
+tasks    mmlu 27%   arc 20%   openbookqa 30%   arc_easy 34%   hellaswag 27%   piqa 34%   winogrande 52%   boolq 48%   commonsenseqa 11%   socialiqa 28%
+train    2048 steps    593s    17.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1339/b2=0.999/lr1.0 bpb=2.19688127024914
+[run] seed_noise/moe/10m/seed1340/b2=0.95/lr1.0 family=moe scale=10m seed=1340 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.7010    bpb    2.2399    loss   7.0479    acc    27.8%
+tasks    mmlu 19%   arc 17%   openbookqa 20%   arc_easy 16%   hellaswag 20%   piqa 45%   winogrande 48%   boolq 41%   commonsenseqa 16%   socialiqa 36%
+train    2048 steps    599s    17.3M params    cuda
+gpu      █████████░  5.5 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1340/b2=0.95/lr1.0 bpb=2.2398938395802106
+[run] seed_noise/moe/10m/seed1340/b2=0.999/lr1.0 family=moe scale=10m seed=1340 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.6574    bpb    2.2119    loss   6.9598    acc    28.6%
+tasks    mmlu 17%   arc 19%   openbookqa 28%   arc_easy 12%   hellaswag 22%   piqa 45%   winogrande 55%   boolq 41%   commonsenseqa 11%   socialiqa 36%
+train    2048 steps    602s    17.3M params    cuda
+gpu      █████████░  5.5 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1340/b2=0.999/lr1.0 bpb=2.2119001570463315
+[run] seed_noise/moe/10m/seed1341/b2=0.95/lr1.0 family=moe scale=10m seed=1341 beta2=0.95 lr=8.731e-04 (1.0x)
+score    3.6694    bpb    2.2396    loss   7.1438    acc    29.4%
+tasks    mmlu 25%   arc 22%   openbookqa 22%   arc_easy 19%   hellaswag 25%   piqa 48%   winogrande 50%   boolq 33%   commonsenseqa 19%   socialiqa 31%
+train    2048 steps    607s    17.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1341/b2=0.95/lr1.0 bpb=2.239592097761773
+[run] seed_noise/moe/10m/seed1341/b2=0.999/lr1.0 family=moe scale=10m seed=1341 beta2=0.999 lr=8.731e-04 (1.0x)
+score    3.6189    bpb    2.1922    loss   6.9926    acc    29.5%
+tasks    mmlu 23%   arc 19%   openbookqa 27%   arc_easy 20%   hellaswag 27%   piqa 52%   winogrande 53%   boolq 33%   commonsenseqa 17%   socialiqa 25%
+train    2048 steps    604s    17.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] seed_noise/moe/10m/seed1341/b2=0.999/lr1.0 bpb=2.1921814530576116
+[ablations] suite finished

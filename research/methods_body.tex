@@ -1,43 +1,14 @@
-\subsection{Base architecture}
+\subsection{Study~1 (summary)}
+Study~1 searches a sandwich-RMSNorm transformer under a 60-second wall-clock budget and the composite
+\(\texttt{score}=\texttt{bpb}+2(1-\texttt{mean\_benchmark\_acc})+10^{-9}\cdot\texttt{params}\).
+An LLM editor (\texttt{grok-4.6}) applies one paper-tagged change per paper turn. Full protocol, keep tables, and the paper ledger are in Appendix~\ref{app:study1}. The quiz term for this mixed 2--5-way task set sits near \(1.3$--$1.4\) at chance-level accuracy (observed quiz terms \(1.288$--$1.375\)), not a uniform 4-way ``1.5''. On the full labeled eval after final training, quiz accuracy is \(29.0$--$29.4\%\), below the \(\approx33\%\) chance level of this mix---so the Study~1 quiz term is noise around chance.
 
-\texttt{base.\allowbreak{}py} is the starting point at every width. It is a decoder-only transformer: sandwich RMSNorm (a pre-norm and a post-norm on each residual branch), rotary positions, grouped-query attention, QK-norm, SwiGLU, a sigmoid gate on the attention output, and a tied input and output embedding. Residual projections are scaled by depth. There is no dropout and no bias. The five widths differ only by the configuration table in \texttt{data.\allowbreak{}md}. Each experiment copies \texttt{base.\allowbreak{}py} into its own \texttt{scales/\allowbreak{}<size>/\allowbreak{}architecture.\allowbreak{}py} and trains that file from scratch. A kept edit replaces that file. A discarded edit restores it.
+\subsection{Experiment~2 protocol}
+\label{sec:methods-exp2}
+Every Exp.~2 trial trains for fixed \(S=2048\) steps. An edit is kept when 10M held-out BPB falls by at least \(\varepsilon=0.01\) versus the best 10M BPB so far; the quiz is logged but does not decide the keep. On a keep, the same source is promoted at 50M--200M under the same step count. Defaults: batch 1, sequence 512, AdamW \((\beta_1,\beta_2)=(0.9,0.95)\), weight decay 0.1, width-dependent LR from \(8.73\times10^{-4}\) (10M) to \(3.13\times10^{-4}\) (200M) (Appendix Table~\ref{tab:width-lr}). Holding \(\beta_2=0.95\) at batch size one is fragile relative to \(\beta_2=0.999\) \citep{marek2025}.
 
-\subsection{Search}
+\paragraph{Edit source.}
+The transformer arm used an interactive Cursor agent to propose one paper-tagged source change per iteration (underlying LLM version not recorded in the release materials; prompt log not released) and is therefore not comparable to the catalog arms on search efficiency. Mamba, LFM, and MoE used one shared ordered mutator catalog, then family-specific knobs, then repeats. Shared prefix order: \(\beta_2{=}0.999\), WD cap \(0.01\), bias on, dropout, GeGLU, squared-ReLU, LayerScale, ReZero, softcap, z-loss, init std, Peri-LN, \ldots\ Entries inapplicable to a family are skipped: Mamba/LFM omit one shared-prefix slot before Peri-LN (i11, not i12); MoE rejects early WD and lands LayerScale/Peri-LN at i6/i10. MoE i34 (``Adam \(\beta_2\) cycle'') re-applies \(\beta_2{=}0.999\) on the LayerScale+Peri-LN stack---a catalog repeat of the optimizer edit, not a scheduled \(\beta_2\) oscillation. Paper ids are provenance tags, not proof that the edit implements that paper; some tags are wrong (WD \(0.01\) was mis-labeled ``LLaMA-style''; LLaMA used \(0.1\)).
 
-Each iteration is one trial.
-
-- On a paper turn, the loop asks for a pretraining query, searches arXiv and the venue indexes, and takes the newest hit from 2017 through 2026 that this scale has not already logged. Newer papers are preferred by sorting on year. The paper's abstract is given to the editing model (\texttt{grok-4.\allowbreak{}6}), which must apply one pretraining change in the forward computation, the loss, or the optimizer. Papers already logged for this scale are excluded. The same arXiv id may be used at another width.
-- The trial trains for 60 seconds. It is kept when the fixed score drops by at least 0.01 relative to the best score at that width.
-- After a kept paper edit, the next three iterations are hyperparameter turns. They halve the learning rate, double the learning rate, and halve weight decay, in that order, each clamped to the evaluator's legal range. A kept hyperparameter setting becomes the new baseline. These turns do not open a new paper. Three turns is a retune of the edit that just landed, not a second search.
-
-Crashes are logged and consume an iteration. The paper that crashed is marked rejected for that scale so the loop cannot select it again there.
-
-The runner copies each proposal to \texttt{scales/\allowbreak{}<size>/\allowbreak{}iterations/\allowbreak{}} before training, and the evaluator copies \texttt{model.\allowbreak{}py} to \texttt{source.\allowbreak{}py} next to that trial's checkpoint. The process that wrote the 10M, 50M, and 100M logs, and the early 150M trials, started before those copies, so those scales have no saved proposals. Results counts the files that exist. The search itself uses a 60-second budget. Saved sources can be replayed with \texttt{replay\_\allowbreak{}budget.\allowbreak{}py} for 600 seconds into \texttt{scales/\allowbreak{}<size>/\allowbreak{}replay-600/\allowbreak{}metrics.\allowbreak{}jsonl} without changing the search ledger; that replay was not required for the results below. After search, each kept \texttt{architecture.\allowbreak{}py} is trained on the full shard as described next.
-
-\subsection{Score}
-
-The search minimizes
-
-\begin{verbatim}
-score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count
-\end{verbatim}
-
-\texttt{bpb} is held-out FineWeb bits per byte. \texttt{mean\_\allowbreak{}benchmark\_\allowbreak{}acc} is the accuracy of one shared 64-question draw from each of ten tasks: MMLU, ARC-Challenge, OpenBookQA, ARC-Easy, HellaSwag, PIQA, WinoGrande, BoolQ, CommonsenseQA, and SocialIQA. Each item is scored by the length-normalized log-likelihood of its choices. The factor 2.0 puts a perfect quiz at zero extra cost and a chance-level quiz near 1.5, the same order as bits per byte. The last term adds 0.01 per 10 million parameters, so an edit that grows the model has to pay for those parameters inside the same 0.01 keep threshold. The logs store the three inputs separately. The paper reports each term, the rank correlation of the composite with bits per byte alone, and how often a keep would flip if the quiz term or the parameter term were removed. During search, BoolQ passages and other long items are clipped to the 512-token context. Models above about 180 million parameters score that same quiz in batches of 8 rather than 32, and one answer at a time if a batch of 8 does not fit. Their training loss is the same mean token loss, computed in 128-token pieces so the output layer fits in 6GB. The accuracy does not depend on the batch size.
-
-\subsection{Same change at every width}
-
-\texttt{--scale-test} trains the model from the width you are searching at every other width. A 10M run then trains that same file at 50M, 100M, 150M, and 200M. Only the depth, width, heads, and feed-forward size change. Learning rate, weight decay, sequence length, batch, and seed stay with the trial. The extra runs use a fixed step count, not the one-minute budget, so a slower wide model is not cut off early. \texttt{--scale-test} alone reuses the step count of the trial just finished. \texttt{--scale-test --steps 200} trains each other width for 200 steps. This happens after every successful trial, including the baseline, and before a discarded edit is restored. Results go to \texttt{scales/\allowbreak{}<home>/\allowbreak{}scale-test/\allowbreak{}metrics.\allowbreak{}jsonl} and do not enter the other widths' ledgers. Pass \texttt{--scales 10m --scale-test --steps 200} to search at 10M and train each other width for 200 steps.
-
-\subsection{Final pretraining}
-
-After the search, each scale's kept \texttt{architecture.\allowbreak{}py} is trained once on the full training shard: 50 million tokens, in order, one token per position. The peak learning rate and weight decay are the values in that scale's \texttt{best.\allowbreak{}json}, which is the last keep, not the last discarded trial. The learning rate warms up over the first 5 percent of steps and then follows a cosine down to 10 percent of the peak. Gradients are clipped at 1.0. The 60-second trials stay on a constant learning rate; this pass is the pretraining run. Validation bits per byte are measured on the full 1 million-token validation shard. The same ten tasks are then scored on every labeled example, not the 64-question sample. Models above about 180 million parameters use quiz batches of 8 there too, and one answer at a time if that does not fit. The paper compares that full-data score, and each of its three terms, with the 60-second score that the search optimized.
-
-\subsection{What is recorded}
-
-\texttt{scales/\allowbreak{}<size>/\allowbreak{}metrics.\allowbreak{}jsonl} has one row per iteration: phase (baseline, paper, or hyperparameter), status, paper id, idea, score, bits per byte, validation loss, benchmark accuracy, parameter count, steps, tokens, learning rate, and weight decay. \texttt{scales/\allowbreak{}<size>/\allowbreak{}papers.\allowbreak{}tsv} is that scale's ledger. \texttt{research/\allowbreak{}papers/\allowbreak{}<arxiv id>.\allowbreak{}md} is the citation, the BibTeX, and the outcome at every scale that used the paper. \texttt{research/\allowbreak{}citations.\allowbreak{}md} collects the BibTeX entries.
-
-Figures are written from those logs: best bits per byte against iteration, best composite score against iteration, the quiz term against iteration, and a scatter of bits per byte against parameter count with kept papers annotated by a short title.
-
-\subsection{What this design does not claim}
-
-A keep at one width is not, by itself, evidence about a 10B or 10T model. The widths here sit inside one decade. The training budget is one minute on an RTX 3050, and the smaller models see more tokens. The score mixes bits per byte with a 640-question quiz. Those are properties of the measurement, and the logs keep the raw bits per byte so the quiz term can be set aside. Runs are launched with \texttt{.\allowbreak{}venv\textbackslash{}\allowbreak{}Scripts\textbackslash{}\allowbreak{}python.\allowbreak{}exe} so training lands on the RTX 3050. A CPU-only interpreter is rejected because \texttt{scale\_\allowbreak{}experiment.\allowbreak{}py} requests the CUDA backend.
+\paragraph{What this design does not claim.}
+Keeps are winner-only and path-dependent (later edits stack on earlier keeps). Transfer here means transfer in the first \(\approx1\)M tokens under batch~1, not under a compute-optimal token budget. Width results mix depth, shape, and LR. The transformer search cannot be reproduced from the released materials alone.

@@ -1,0 +1,33 @@
+\section{Study~1: wall-clock composite protocol}
+\label{app:study1}
+
+Study~1 is a noisier composite-score protocol reported for completeness. It is not the main transfer evidence.
+
+\subsection{Protocol}
+\texttt{base.py} is a decoder-only sandwich-RMSNorm transformer (RoPE, GQA, QK-norm, SwiGLU, gated attention, tied embeddings). Each width copies that file into \texttt{scales/<size>/architecture.py}. On a paper turn, an LLM editor (\texttt{grok-4.6}) applies one pretraining change from a retrieved abstract. Trials train for 60 seconds on an RTX~3050 and are kept when the composite score falls by at least 0.01. After a keep, three hyperparameter retunes follow (halve LR, double LR, halve WD). The composite is
+\[
+\texttt{score}=\texttt{bpb}+2(1-\texttt{mean\_benchmark\_acc})+10^{-9}\cdot\texttt{parameter\_count}.
+\]
+The quiz term for this mixed 2--5-way task set sits near \(1.3$--$1.4\) at chance-level accuracy (logged quiz terms \(1.288$--$1.375\)). Bits per byte, the quiz term, and the parameter term are stored separately so the quiz can be removed in analysis.
+
+\subsection{Results}
+\input{results_body.tex}
+
+\IfFileExists{figures/fig1_best_bpb_by_iteration.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_best_bpb_by_iteration.png}
+  \caption{Study~1: best validation bits per byte at each width across search iterations.}
+  \label{fig:best-bpb}
+\end{figure}}{}
+
+\IfFileExists{figures/fig2_pareto_bpb.png}{%
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_pareto_bpb.png}
+  \caption{Study~1 kept models annotated by paper title.}
+  \label{fig:pareto-bpb}
+\end{figure}}{}
+
+\paragraph{Architecture note.}
+Study~1's five on-disk keeps collapse to parallel residuals and/or LayerScale despite distinct hashes. That qualitative point survives; it is not evidence of five scaling-specific algorithms.

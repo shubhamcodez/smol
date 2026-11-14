@@ -1,0 +1,38 @@
+[lfm] re-run i11 200m only steps=2048
+[lfm] i11 paper 200m 2048 steps lr=3.13e-04
+score    3.5386    bpb    1.9676    loss   6.3399    acc    33.1%
+tasks    mmlu 17%   arc 31%   openbookqa 30%   arc_easy 30%   hellaswag 28%   piqa 58%   winogrande 47%   boolq 36%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    652s    233.5M params    cuda
+gpu      ███████░░░  4.0 gb/  6.0 gb used
+[lfm] 200m result: {
+  "status": "keep",
+  "bpb": 1.9676305981858953,
+  "wall_seconds": 712.0174889999907
+}
+[lfm] updated summary {
+  "spearman": -0.19999999999999996,
+  "slope": -0.01133542492768124,
+  "adjacent_ordered": false,
+  "mean_bpb": 1.9739279437004733,
+  "bpb_by_scale": {
+    "10m": 2.0019451204475787,
+    "50m": 1.9673893562307845,
+    "100m": 1.9648940901114709,
+    "150m": 1.9677805535266373,
+    "200m": 1.9676305981858953
+  },
+  "params_by_scale": {
+    "10m": 10641024,
+    "50m": 54774528,
+    "100m": 112388096,
+    "150m": 171472128,
+    "200m": 233462784
+  },
+  "train_loss_by_scale": {
+    "10m": 6.008572578430176,
+    "50m": 5.8610053062438965,
+    "100m": 5.852497100830078,
+    "150m": 5.854275703430176,
+    "200m": 5.862465858459473
+  }
+}

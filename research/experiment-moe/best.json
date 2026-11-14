@@ -1,8 +1,8 @@
 {
-  "iteration": 0,
-  "bpb_10m": 2.1659995513688837,
-  "paper_id": "",
-  "idea": "base.py",
-  "model_sha256": "ee961836c148b6d693234af771bb407ba888fafc5c2bfb4b3656cb8e3cf7bd88",
+  "iteration": 34,
+  "bpb_10m": 1.9992752031812142,
+  "paper_id": "1606.04838",
+  "idea": "Adam \u03b22 cycle",
+  "model_sha256": "64e5f485bba399bb72b4a28b97b6d1ef638d0e4071a26b22054e48154d0b9088",
   "family": "moe"
 }

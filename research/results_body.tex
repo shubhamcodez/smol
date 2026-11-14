@@ -1,4 +1,4 @@
-The search minimizes \texttt{score = bpb + 2.\allowbreak{}0 * (1 - mean\_\allowbreak{}benchmark\_\allowbreak{}acc) + 1e-9 * parameter\_\allowbreak{}count}. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Numbers are whatever \texttt{scales/\allowbreak{}*/\allowbreak{}metrics.\allowbreak{}jsonl} contains when this file is generated. Each width is finished when its log reaches iteration 100.
+The search minimizes \texttt{score = bpb + 2.\allowbreak{}0 * (1 - mean\_\allowbreak{}benchmark\_\allowbreak{}acc) + 1e-9 * parameter\_\allowbreak{}count}. A trial is kept when that score falls by at least 0.01. The tables replay that same threshold on the logged score, on bits per byte alone, on bits per byte plus the parameter term (quiz removed), and on bits per byte plus the quiz term (parameter term removed). A flip is a trial where two of those rules disagree. In the second table, vs BPB, No quiz, and No param are those flip counts. Spearman correlation is between the composite and bits per byte across scored trials, including the baseline. Counts come from \texttt{scales/*/metrics.jsonl} at the end of each 100-iteration search.
 
 \begin{tabular}{llllllll}
 \toprule
@@ -54,15 +54,15 @@ Scale & Iteration & Phase & Paper & Composite & Bits per byte & BPB & Score \\
 
 The file on disk is the last composite keep. Its bits per byte can be worse than the best bits per byte in the table above, because a discarded trial can improve bits per byte without clearing the 0.01 composite threshold.
 
-10m (finished). Last composite keep: iteration 33 (paper 2603.14315), learning rate 0.0006, weight decay 0.1, 562 steps, bits per byte 2.279, score 3.595. Logged change: Keep the shared \textasciitilde{}204M pre-norm decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-norm, SwiGLU, gated attention, tied 50304 vocab) and replace sequential resid.... Architecture edit vs the sequential sandwich baseline: PaLM/GPT-J parallel residuals (attention and MLP from the same residual, summed in one skip).
+10m (finished). Last composite keep: iteration 33 (paper 2603.14315), learning rate 0.0006, weight decay 0.1, 562 steps, bits per byte 2.279, score 3.595. Architecture edit: PaLM/GPT-J parallel residuals (attention and MLP from the same residual, summed in one skip) on the shared sandwich-RMSNorm decoder.
 
-50m (finished). Last composite keep: iteration 10 (paper 2605.25263), learning rate 0.00015, weight decay 0.1, 546 steps, bits per byte 2.210, score 3.571. Logged change: Add LayerScale (learnable per-channel residual multipliers) on the parallel attention and MLP branches so deep residual mixing is initialized near identity a.... Paper edit (this file): LayerScale on parallel attn+MLP residuals (Touvron et al. 2021, arXiv:2103.17239).
+50m (finished). Last composite keep: iteration 10 (paper 2605.25263), learning rate 0.00015, weight decay 0.1, 546 steps, bits per byte 2.210, score 3.571. Paper edit: LayerScale on parallel attn+MLP residuals (Touvron et al.\ 2021, arXiv:2103.17239).
 
-100m (finished). Last composite keep: iteration 5 (paper 2610.32492), learning rate 0.0003, weight decay 0.1, 237 steps, bits per byte 2.292, score 3.680. Logged change: Keep the shared recursive-pretraining decoder (Gemma-2 sandwich RMSNorm, RoPE, GQA, QK-norm, SwiGLU, gated attention, tied embeddings) and add CaiT LayerScal.... Paper edit (one change): CaiT LayerScale on residual branches (Touvron et al., arXiv:2103.17239).
+100m (finished). Last composite keep: iteration 5 (paper 2610.32492), learning rate 0.0003, weight decay 0.1, 237 steps, bits per byte 2.292, score 3.680. Paper edit: CaiT LayerScale on residual branches (Touvron et al., arXiv:2103.17239).
 
-150m (finished). Last composite keep: iteration 28 (hpo), learning rate 0.0003, weight decay 0.1, 263 steps, bits per byte 2.300, score 3.764. Logged change: double learning rate. Architecture edit vs the sequential sandwich block: PaLM/GPT-J parallel attention and MLP (arXiv:2204.02311). Attention and SwiGLU share one pre-norm hidden state; sandwich post-norms are summed onto the residual.
+150m (finished). Last composite keep: iteration 28 (hpo), learning rate 0.0003, weight decay 0.1, 263 steps, bits per byte 2.300, score 3.764. Logged change: double learning rate on a parallel-residual block (arXiv:2204.02311).
 
-200m (finished). Last composite keep: iteration 42 (paper 2506.05447), learning rate 0.0003, weight decay 0.1, 169 steps, bits per byte 2.354, score 3.873. Logged change: Keep the Gemma-2 sandwich RMSNorm decoder, GQA, RoPE, QK-norm, SwiGLU, gated attention, and tied embeddings, but replace sequential residuals with PaLM paral.... One paper edit is applied: PaLM parallel residual (attention and MLP from the same residual stream; Chowdhery et al. 2022, arXiv:2204.02311).
+200m (finished). Last composite keep: iteration 42 (paper 2506.05447), learning rate 0.0003, weight decay 0.1, 169 steps, bits per byte 2.354, score 3.873. Paper edit: PaLM parallel residual (Chowdhery et al.\ 2022, arXiv:2204.02311).
 
 \subsection{Final architectures}
 
@@ -83,7 +83,7 @@ Scale & SHA-256 & Bytes & Family & Last keep \\
 
 Distinct file hashes: 5 of 5. Family counts: parallel residuals (10m, 150m, 200m), LayerScale on parallel residuals (50m), LayerScale (100m).
 
-So the search did produce a different on-disk keep at every width, but the inductive bias that survived is narrow: three widths kept parallel residuals without LayerScale (10M, 150M, 200M), and two kept LayerScale (50M on parallel residuals, 100M as CaiT-style LayerScale). The 10M and 150M files are not byte-identical—their banners and a few lines differ—but they implement the same parallel-residual change relative to the sequential sandwich baseline.
+So the search did produce a different on-disk keep at every width, but the inductive bias that survived is narrow: three widths kept parallel residuals without LayerScale (10M, 150M, 200M), and two kept LayerScale (50M on parallel residuals, 100M as CaiT-style LayerScale). The 10M and 150M files are not byte-identical---their banners and a few lines differ---but they implement the same parallel-residual change relative to the sequential sandwich baseline.
 
 Edit banners from each file:
 

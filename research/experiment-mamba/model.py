@@ -7,8 +7,6 @@ Block: RMSNorm → Selective SSM (Mamba) → RMSNorm → SwiGLU, sandwich residu
 Scan is a sequential selective SSM (Gu & Dao 2023) implemented in PyTorch so it
 runs without custom CUDA kernels on a 6GB laptop GPU.
 """
-# RSI edit 1910.07467: eps 1e-6 @i79
-
 # RSI edit 2502.02732: Peri-LN: RMSNorm after embeddings @i11
 
 # RSI edit 2103.17239: CaiT LayerScale on residual branches @i7
@@ -53,7 +51,7 @@ class ModelConfig:
     d_conv: int = 4
     expand: int = 2
     dt_rank: int = 0
-    norm_eps: float = 1e-6
+    norm_eps: float = 1e-5
     dropout: float = 0.0
     bias: bool = False
     tie_embeddings: bool = True

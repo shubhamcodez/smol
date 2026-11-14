@@ -1,0 +1,7 @@
+{
+  "iteration": 58,
+  "bpb_10m": 1.9655288185804352,
+  "paper_id": "2002.05202",
+  "idea": "GEGLU FFN plus 1.8x AdamW LR (stack GEGLU near-gain with AdaLRS near-miss).",
+  "model_sha256": "f66aa15aa3f9490522fdcc70da599575f2b2945fe6cc8499b079dc2cb94259cc"
+}

@@ -1,0 +1,84 @@
+\section{Experiment~2: matched-step search across architectures}
+\label{sec:exp2}
+
+\subsection{Headline 10M-gate outcomes}
+Table~\ref{tab:headline} reports the unmodified-ladder 10M BPB, the champion, and the \(\beta_2\) keep's same-seed delta in the search log. Mamba's gate smoke start was 2.154; the unmodified ladder at the same setup is 2.128. The search \(\beta_2\) \(\Delta\) of \(-0.101\) is versus that smoke then-best (\(2.052-2.154\)); versus the ladder it would be \(-0.076\). We use the ladder everywhere below so transfer numbers are comparable across families. That 0.026 gap is not seed noise: same-seed re-trains of unmodified bases are deterministic (Section~\ref{sec:ablations}), and seed-1337 champion re-runs reproduce the search values in Table~\ref{tab:held-fresh}. It is a baseline bookkeeping inconsistency between the smoke start and the ladder run (some config or code path differed; the cause is not identified).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exp.~2 10M gate versus unmodified ladder. Search \(\beta_2\) \(\Delta\) is versus the then-best file (same seed); for Mamba that then-best was the 2.154 smoke start. Transformer used an interactive editor; other arms used a fixed catalog.}
+\label{tab:headline}
+\begin{tabular}{llrrrrr}
+\toprule
+Family & Champion (iter.) & Ladder & Best & \(\Delta\) & Keeps & Search \(\beta_2\) \(\Delta\) \\
+\midrule
+Transformer & GEGLU+LR$\times$1.8 (i58) & 2.238 & 1.966 & 0.272 & 7 & $-0.101$ \\
+Mamba & Peri-LN (i11) & 2.128 & 1.973 & 0.155 & 4 & $-0.101$ \\
+LFM hybrid & Peri-LN (i11) & 2.173 & 2.002 & 0.171 & 3 & $-0.098$ \\
+MoE & \(\beta_2\) cycle (i34) & 2.166 & 1.999 & 0.167 & 3 & $-0.100$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Search-log \(\beta_2\) deltas of about $-0.10$ are same-seed keep steps. Five-seed means of swapping \(\beta_2\) on the unmodified base (Appendix Table~\ref{tab:seed-noise}) are smaller and family-dependent: Mamba $-0.083$, LFM $-0.076$, Transformer $-0.048$, MoE $-0.023$.
+
+\subsection{Unmodified ladder versus champion}
+Table~\ref{tab:base-vs-champ} and Figure~\ref{fig:family-ladder} compare each champion to the unmodified base at every width. Every champion beats its unmodified ladder at every width under matched steps. LFM's first keep (\(\beta_2{=}0.999\)) promotes to 2.017 at 200M, matching the unmodified \(\beta_2{=}0.999\) mid-width ladder (2.017) within logging precision; the all-keeps table's 2.018 is the same value rounded.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Unmodified base versus final champion, matched \(S=2048\). Bold marks the better of the two.}
+\label{tab:base-vs-champ}
+\begin{tabular}{llrrrrr}
+\toprule
+Family & Model & 10M & 50M & 100M & 150M & 200M \\
+\midrule
+Trans. & Unmod. & 2.238 & 2.157 & 2.155 & 2.125 & 2.146 \\
+Trans. & Champ. & \textbf{1.966} & \textbf{1.942} & \textbf{1.941} & \textbf{1.956} & \textbf{1.960} \\
+Mamba & Unmod. & 2.128 & 2.100 & 2.095 & 2.092 & 2.090 \\
+Mamba & Champ. & \textbf{1.973} & \textbf{1.942} & \textbf{1.939} & \textbf{1.944} & \textbf{1.949} \\
+LFM & Unmod. & 2.173 & 2.126 & 2.116 & 2.108 & 2.111 \\
+LFM & Champ. & \textbf{2.002} & \textbf{1.967} & \textbf{1.965} & \textbf{1.968} & \textbf{1.968} \\
+MoE & Unmod. & 2.166 & 2.161 & 2.152 & 2.139 & 2.145 \\
+MoE & Champ. & \textbf{1.999} & \textbf{1.965} & \textbf{1.962} & \textbf{1.962} & \textbf{1.964} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transfer of keep gains across width}
+For each of the 17 keeps, let \(g_{10}\) be the improvement over the then-best file at 10M and \(\overline{g}_{W}\) the mean of the same improvement at 50M--200M (Table~\ref{tab:transfer-gains}). Overall Pearson \(r(g_{10},\overline{g}_{W})=0.93\) (\(n=17\); approximate 95\% CI \([0.81,0.97]\)). Dropping the four \(\beta_2\)-type keeps cuts the correlation to \(r=0.78\) (\(n=13\); CI \([0.40,0.93]\), \(p\approx0.002\)). Among the eight smallest remaining edits, \(r=0.52\) (\(n=8\); CI \([-0.29,0.90]\), \(p\approx0.19\)). The honest claim is that \emph{large} keep gains transfer. Winner-only promotion also cannot show that the 10M gate selects the edits that are best at 200M.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Same-seed keep gains vs then-best file: \(g_{10}\) and mean gain at 50M--200M (\(\overline{g}_{W}\)). \(\beta_2\)-type keeps marked.}
+\label{tab:transfer-gains}
+\begin{tabular}{llrrl}
+\toprule
+Family & Keep & \(g_{10}\) & \(\overline{g}_{W}\) & Note \\
+\midrule
+Trans. & i2 parallel & $+0.078$ & $+0.048$ & \\
+Trans. & i4 Mix-LN & $+0.041$ & $+0.015$ & \\
+Trans. & i6 LayerScale & $+0.018$ & $+0.011$ & \\
+Trans. & i11 DeepNorm & $+0.010$ & $+0.004$ & \\
+Trans. & i18 \(\beta_2\) & $+0.101$ & $+0.091$ & \(\beta_2\) \\
+Trans. & i29 bias+WD & $+0.012$ & $-0.001$ & \\
+Trans. & i58 GEGLU+LR & $+0.011$ & $+0.028$ & \\
+Mamba & i1 \(\beta_2\) & $+0.076$ & $+0.092$ & \(\beta_2\) \\
+Mamba & i2 WD\,0.01 & $+0.012$ & $+0.003$ & \\
+Mamba & i7 LayerScale & $+0.039$ & $+0.033$ & \\
+Mamba & i11 Peri-LN & $+0.028$ & $+0.023$ & \\
+LFM & i1 \(\beta_2\) & $+0.098$ & $+0.088$ & \(\beta_2\) \\
+LFM & i7 LayerScale & $+0.052$ & $+0.040$ & \\
+LFM & i11 Peri-LN & $+0.021$ & $+0.020$ & \\
+MoE & i6 LayerScale & $+0.051$ & $+0.071$ & \\
+MoE & i10 Peri-LN & $+0.016$ & $+0.009$ & \\
+MoE & i34 \(\beta_2\) cycle & $+0.100$ & $+0.106$ & \(\beta_2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Family ranking of champions}
+On the single-seed search logs, Transformer leads at 10M (1.966 vs Mamba 1.973). Over five seeds the two champions tie at mean \(1.968\) (Table~\ref{tab:held-fresh}). At mid/large width on the single-seed ladders, Mamba is best at 100M (1.939), 150M (1.944), and 200M (1.949), ahead of Transformer (1.941 / 1.956 / 1.960); the 100M margin is 0.002 and is a tie at single-seed resolution. Full promote BPBs for all 17 keeps are in Appendix Table~\ref{tab:all-keeps-promo}.

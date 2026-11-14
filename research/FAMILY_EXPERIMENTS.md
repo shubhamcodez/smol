@@ -4,10 +4,10 @@ Same protocol as Experiment 2 (transformer). One directory per backbone:
 
 | Dir | Family | Status |
 |---|---|---|
-| `experiment2/` | Transformer (GQA + SwiGLU) | 100 iters done |
-| `experiment-mamba/` | Selective SSM (Mamba-style, pure PyTorch) | smoke → ladder → 100 |
-| `experiment-lfm/` | Liquid / LFM hybrid (gated short conv + CfC) | smoke → ladder → 100 |
-| `experiment-moe/` | MoE (8 experts, top-2, active-FLOP matched) | smoke → ladder → 100 |
+| `experiment2/` | Transformer (GQA + SwiGLU) | 100 iters done (best 10M BPB 1.966) |
+| `experiment-mamba/` | Selective SSM (Mamba-style, pure PyTorch) | 100 iters done (best 1.973) |
+| `experiment-lfm/` | Liquid / LFM hybrid (gated short conv + CfC) | 100 iters done (best 2.002) |
+| `experiment-moe/` | MoE (8 experts, top-2, active-FLOP matched) | 100 iters done (best 1.999) |
 
 Shared runner: `research/rsi_family.py`. Per-family CLI: `run.py`.
 

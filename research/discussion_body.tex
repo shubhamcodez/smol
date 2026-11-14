@@ -1,0 +1,39 @@
+\subsection*{What we can claim}
+\begin{enumerate}
+  \item \textbf{Large keep gains transfer; small-edit \(r\) is weak.}
+  Overall \(r=0.93\) (CI \([0.81,0.97]\)); without \(\beta_2\), \(r=0.78\) (CI \([0.40,0.93]\)); among eight small non-\(\beta_2\) edits \(r=0.52\) (\(n=8\); not distinguishable from 0).
+
+  \item \textbf{Champions beat unmodified ladders at matched steps} (Table~\ref{tab:base-vs-champ}).
+
+  \item \(\boldsymbol{\beta_2}\) \textbf{effects are family-dependent} (Appendix Table~\ref{tab:seed-noise}).
+
+  \item \textbf{Beyond-\(\beta_2\) residual at 10M on held-out seeds; mid-width residual on one seed.}
+  Tables~\ref{tab:keep-seed}, \ref{tab:held-fresh}, \ref{tab:champ-beta2-mid}. Seed-1337 residual inflation for Transformer/MoE comes from a bad \(\beta_2{=}0.999\) reference seed, not from lucky champions. Fresh seeds test the \(\beta_2{=}0.95\) base, not \(\beta_2{=}0.999\). Mid-width Mamba/LFM residuals shrink about \(35$--$45\%\) from 10M to 200M but remain negative on this seed.
+
+  \item \textbf{Rejected small deltas often keep sign across width.}
+  Table~\ref{tab:reject-promo}: \(5/6\) keep sign; \(r=0.96\) is range-driven (near-misses alone \(3/4\), \(r=0.68\)).
+
+  \item \textbf{Among single-seed champions, Mamba leads at 100M--200M.}
+  Five-seed 10M means tie Transformer and Mamba at \(1.968\); the 100M single-seed margin is 0.002.
+
+  \item \textbf{Study~1} uses a noisier composite protocol and is reported in Appendix~\ref{app:study1} for completeness.
+\end{enumerate}
+
+\subsection*{Limitations}
+\FloatBarrier
+\begin{itemize}
+  \item \textbf{\(\approx1\)M-token, batch-1 regime.} Every Exp.~2 run sees \(2048\times512\approx1.05\)M tokens. ``Transfer across width'' is transfer in that short horizon, not under a compute-optimal token budget.
+  \item \textbf{Width confounded with depth, shape, and LR.} Depth is non-monotonic; 150M and 200M share width 768 and differ only in depth; LR also changes with width.
+  \item \textbf{Winner-only, path-dependent search.} Keeps stack on earlier keeps; rejects were convenience-sampled and re-applied on the champion file, so gate miss rate is unknown.
+  \item \textbf{Single-seed gate decisions; paired SD only partly reported.} Width ladders and reject promotes use the selection seed. Across-seed sample SD of (champion\(-\)same-seed \(\beta_2{=}0.999\) base) is \(0.007$--$0.029\); Table~\ref{tab:keep-seed} also gives SD(keep\(-\)then-best) for the eleven multi-seed keeps. Mid-width contrasts are not multi-seed.
+  \item \textbf{Selection-seed contamination of contrasts.} Held-out and fresh seeds still support absolute champion BPB, but seed-1337 \(\beta_2{=}0.999\) bases inflate Transformer/MoE residuals; Table~\ref{tab:champ-beta2-mid} may inherit that.
+  \item \textbf{Unequal arms and incomplete sources.} The interactive transformer arm is not comparable to catalog search; six non-champion transformer keep sources and the prompt log are unreleased. Paper tags are not implementations; catalog skips are family-dependent.
+  \item \textbf{Study~1 noise.} Wall-clock budgets, composite score, and a quiz term at or below chance make Study~1 a noisier protocol than Exp.~2.
+  \item \textbf{MoE champion residual is not pure:} it includes a late \(\beta_2\)-cycle keep (Peri-LN alone is \(\Delta_{0.999}=-0.087\)).
+\end{itemize}
+
+\subsection*{Broader impacts}
+Positive uses include cheaper measurement of which small-model training edits transfer before spending large-scale compute. The same recursive editing loop can automate stacking of opaque training changes, which could accelerate release of models without commensurate evaluation, or assist misuse if an agent is pointed at harmful objectives. The models here are tiny and the code is not frontier-capable; risks scale with the stack being edited. We do not release a packaged agent that edits arbitrary training code.
+
+\subsection*{Conclusions}
+Large keep gains transfer; small-edit correlations are weak; \(\varepsilon=0.01\) may be strict because tiny champion-relative gaps often keep sign across width. Beyond-\(\beta_2\) residuals are supported at 10M on held-out seeds and at mid-width on one seed---not by the fresh-seed \(\beta_2{=}0.95\) contrast. Mamba leads among champions at 100M--200M on the single-seed ladders.

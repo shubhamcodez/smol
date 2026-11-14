@@ -1,26 +1,23 @@
-Training and validation tokens are the FineWeb shards already prepared for this repository (\texttt{data/\allowbreak{}shards/\allowbreak{}train.\allowbreak{}bin} and \texttt{data/\allowbreak{}shards/\allowbreak{}val.\allowbreak{}bin}), encoded with the tied 50,304-token vocabulary. The evaluator holds out bits per byte on the validation shard and also scores a shared 64-question sample from each of ten tasks: MMLU, ARC-Challenge, OpenBookQA, ARC-Easy, HellaSwag, PIQA, WinoGrande, BoolQ, CommonsenseQA, and SocialIQA. The keep rule uses the repository score
+Training and validation tokens are FineWeb shards already prepared for this repository (\texttt{data/shards/train.bin}, \texttt{data/shards/val.bin}), encoded with the tied 50,304-token vocabulary. FineWeb is an openly released pretraining corpus \citep{penedo2024fineweb} under the ODC-By 1.0 license; we use the repository's pre-tokenized shards derived from that release. The evaluator holds out bits per byte on the validation shard and also scores a shared 64-question sample from each of ten public multiple-choice tasks: MMLU \citep{hendrycks2021mmlu} (MIT), ARC-Challenge/ARC-Easy \citep{clark2018arc} (CC BY-SA), OpenBookQA \citep{mihaylov2018obqa}, HellaSwag \citep{zellers2019hellaswag} (MIT), PIQA \citep{bisk2020piqa}, WinoGrande \citep{sakaguchi2020winogrande} (CC BY), BoolQ \citep{clark2019boolq} (CC BY-SA), CommonsenseQA \citep{talmor2019csqa}, and SocialIQA \citep{sap2019socialiqa}. Where a public license is named above we follow it; the remaining sets are used under their original academic distribution terms. We do not redistribute labeled items beyond the project's evaluation harness.
 
-\begin{verbatim}
-score = bpb + 2.0 * (1 - mean_benchmark_acc) + 1e-9 * parameter_count
-\end{verbatim}
+The five models share \texttt{base.py}. Only depth, width, head count, and feed-forward width change (head dimension 64; FFN width \(3\times\) model width). Depth is non-monotonic across the ladder (17/16/22/15/22), and 150M/200M share width 768 while differing only in depth---so ``width'' results are confounded with shape and with width-dependent learning rates (Appendix Table~\ref{tab:width-lr}).
 
-Bits per byte, validation loss, per-task accuracy, parameter count, training steps, and tokens seen are stored separately in \texttt{scales/\allowbreak{}<size>/\allowbreak{}metrics.\allowbreak{}jsonl}, so the benchmark term can be removed in analysis.
-
-The five models share \texttt{base.\allowbreak{}py}. Only depth, width, head count, and feed-forward width change. Head dimension is 64. The feed-forward width is three times the model width. Grouped-query attention uses the largest divisor of the head count that keeps a 3:1 or 2:1 query-to-KV ratio.
-
-\begin{tabular}{llllllll}
+\begin{table}[t]
+\centering
+\small
+\caption{Scale table. 150M and 200M share width 768.}
+\label{tab:scales}
+\begin{tabular}{lrrrrrr}
 \toprule
-Scale & Target & Actual parameters & Layers & Width & Heads & KV heads & Feed-forward \\
+Scale & Params & L & \(d\) & Heads & KV & FFN \\
 \midrule
-10M & 10,000,000 & 10,070,784 & 17 & 128 & 2 & 1 & 384 \\
-50M & 50,000,000 & 49,228,160 & 16 & 384 & 6 & 2 & 1,152 \\
-100M & 100,000,000 & 100,777,216 & 22 & 512 & 8 & 4 & 1,536 \\
-150M & 150,000,000 & 150,748,800 & 15 & 768 & 12 & 4 & 2,304 \\
-200M & 200,000,000 & 203,068,928 & 22 & 768 & 12 & 4 & 2,304 \\
+10M & 10.1M & 17 & 128 & 2 & 1 & 384 \\
+50M & 49.2M & 16 & 384 & 6 & 2 & 1,152 \\
+100M & 100.8M & 22 & 512 & 8 & 4 & 1,536 \\
+150M & 150.7M & 15 & 768 & 12 & 4 & 2,304 \\
+200M & 203.1M & 22 & 768 & 12 & 4 & 2,304 \\
 \bottomrule
 \end{tabular}
+\end{table}
 
-
-The 10M model is the special case. At width 128 the embedding table is already 6.4M parameters, so most of the remaining budget is depth. A wider 10M model is not available with this vocabulary. That fact is part of the result the study is built to measure: a 10M search is partly a search over a model whose parameters are the vocabulary.
-
-Sequence length is 512 and the micro-batch is 1, matching the existing candidate. Training uses the project virtualenv, whose PyTorch is \texttt{2.\allowbreak{}11.\allowbreak{}0+cu128}, on the local NVIDIA GeForce RTX 3050 6GB. The system Python is a CPU-only build and is not used. The training budget is 60 seconds of wall clock per trial. Smaller models take more steps in that minute. Tokens seen are logged on every row for that reason. The evaluator also runs at least five optimizer steps.
+Sequence length is 512 and the micro-batch is 1. Exp.~2 trains for \(S=2048\) steps (\(\approx1.05\)M tokens per run: \(\approx0.1\) tokens/parameter at 10M and \(\approx0.005\) at 200M). All reported GPU work used one local NVIDIA GeForce RTX~3050~6GB. Approximate wall times for a 2048-step run at 10M are \(\sim\)5~min (Transformer/LFM), \(\sim\)12~min (MoE), and \(\sim\)19~min (Mamba); mid/large widths are slower (e.g.\ Mamba 200M \(\sim\)75~min; LFM/Transformer 200M \(\sim\)10--16~min; MoE 200M \(\sim\)105~min). Study~1 used \(\sim\)500 one-minute trials (\(\gtrsim8\) GPU-hours). Logged Exp.~2 ablations total 196 jobs and \(\approx43\) GPU-hours of wall time. Family 10M searches alone are about \(100\times\) those per-trial times (\(\sim\)65 GPU-hours across four arms before promotes); with matched-step promotes, full-shard final trains, and unlogged preliminaries the project total is roughly \(150$--$200\) GPU-hours on one RTX~3050.

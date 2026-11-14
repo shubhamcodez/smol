@@ -1,0 +1,5 @@
+family	baseline_bpb	best_bpb	delta	best_iter	keeps	discards	crashes	paper	ide
+transformer	2.237743	1.965529	-0.272214	58	7	93	0	2002.05202	GEGLU FFN plus 1.8x AdamW LR (stack GEGLU near-gain with AdaLRS near-miss).
+mamba	2.153544	1.972706	-0.180838	11	4	96	0	2502.02732	Peri-LN: RMSNorm after embeddings
+lfm	2.173230	2.001945	-0.171285	11	3	92	5	2502.02732	Peri-LN: RMSNorm after embeddings
+moe	2.166000	1.999275	-0.166724	34	3	97	0	1606.04838	Adam β2 cycle

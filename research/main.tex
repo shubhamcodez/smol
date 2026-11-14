@@ -1,28 +1,45 @@
 \documentclass{article}
 
-\usepackage[margin=1in]{geometry}
-\usepackage{booktabs}
-\usepackage{graphicx}
+% NeurIPS 2026 submission style (Times, footer, line numbers, anonymous).
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
 \usepackage{microtype}
-\emergencystretch=1em
-\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{longtable}
 \usepackage{array}
+\usepackage{placeins}
 
-\title{Cross-Scale Transfer of Recursive Pretraining Search\\from 10 Million to 200 Million Parameters}
-\author{Autoresearch study}
-\date{}
+\title{Cross-Scale and Cross-Architecture Transfer of\\Recursive Pretraining Search}
+
+\author{%
+  Anonymous Author(s)\\
+  Affiliation\\
+  Address\\
+  \texttt{email}
+}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Recursive self-improvement, as implemented here, is a loop that retrieves a pretraining paper, applies one change to a language model, trains for a fixed wall-clock budget, and keeps the change only when a fixed score falls by at least 0.01. That score is held-out bits per byte, plus twice the error on a ten-task quiz, plus a penalty of \(10^{-9}\) per parameter. Scaling laws for a single architecture do not say whether that keep decision transfers to a larger model. We run the same loop at five widths, about 10M, 50M, 100M, 150M, and 200M parameters, each for 100 iterations from one shared base model. A paper may be tried at more than one width and is never repeated inside one width. The measurement is the trajectory of validation bits per byte, the paper behind every kept edit, and the final architecture at each width.
+We study whether short recursive search for pretraining edits on small language models yields changes that still help at larger width, and whether that depends on the mixer. Study~1 (appendix) runs a wall-clock, composite-score loop at five widths. Experiment~2 uses matched \(S=2048\) steps, a 10M bits-per-byte (BPB) gate (\(\varepsilon=0.01\)), and promote-on-keep on four backbones (Transformer, Mamba-style SSM, liquid/LFM hybrid, MoE). Non-transformer arms use a fixed ordered catalog; the transformer arm used an interactive editor and is not directly comparable. Large same-seed keep gains transfer across width (\(r=0.93\) overall; \(r=0.78\) without \(\beta_2\); among eight small non-\(\beta_2\) edits \(r=0.52\), not distinguishable from zero). Multi-seed and fresh-seed tests show champions beat the unmodified \(\beta_2{=}0.95\) base at 10M, and beat \(\beta_2{=}0.999\) on \(4/4\) held-out seeds; champion-versus-\(\beta_2{=}0.999\) residuals at 50M--200M are about \(-0.05$--$0.07\) for Mamba/LFM on one seed. Of six rejected edits (four near-misses, two mild worsens), \(5/6\) keep the sign of their tiny champion-relative gap across width (\(r=0.96\), driven by the two worsens; near-misses alone \(3/4\), \(r=0.68\)), which supports transfer and suggests \(\varepsilon=0.01\) may be strict---not that the gate found a large missed winner. Same-seed re-trains of unmodified bases are deterministic (\(\Delta=0\)). At mid/large width among champions on one seed, Mamba is best.
 \end{abstract}
 
 \section{Introduction}
 \input{introduction_body.tex}
+
+\section{Related work}
+\input{related_work_body.tex}
 
 \section{Data}
 \input{data_body.tex}
@@ -30,116 +47,49 @@ Recursive self-improvement, as implemented here, is a loop that retrieves a pret
 \section{Methods}
 \input{methods_body.tex}
 
-\section{Results}
-\input{results_body.tex}
+\input{family_results_body.tex}
 
-\IfFileExists{figures/fig1_best_bpb_by_iteration.png}{%
+\IfFileExists{figures/fig7_family_delta_bpb.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig1_best_bpb_by_iteration.png}
-  \caption{Best validation bits per byte at each width across search iterations.}
-  \label{fig:best-bpb}
+  \includegraphics[width=0.92\linewidth]{figures/fig7_family_delta_bpb.png}
+  \caption{Experiment~2: 10M BPB improvement over the unmodified ladder (axis from 0). Transformer used an interactive editor; other arms used a fixed catalog.}
+  \label{fig:family-delta}
 \end{figure}}{}
 
-\IfFileExists{figures/fig2_pareto_bpb.png}{%
+\IfFileExists{figures/fig6_family_champion_ladder.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig2_pareto_bpb.png}
-  \caption{Kept models. Each annotation is the title of the paper whose edit produced that point.}
-  \label{fig:pareto-bpb}
+  \includegraphics[width=\linewidth]{figures/fig6_family_champion_ladder.png}
+  \caption{Unmodified ladder (dashed) versus champion keep (solid) at matched \(S=2048\).}
+  \label{fig:family-ladder}
 \end{figure}}{}
 
-\IfFileExists{figures/fig3_score_bench_term.png}{%
+\IfFileExists{figures/fig9_transfer_corr.png}{%
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig3_score_bench_term.png}
-  \caption{The benchmark term of the search score, \(2(1-\mathrm{accuracy})\), at each logged trial.}
-  \label{fig:score-bench}
+  \includegraphics[width=0.85\linewidth]{figures/fig9_transfer_corr.png}
+  \caption{Same-seed keep gains: 10M improvement versus mean improvement at 50M--200M (vs then-best file). Overall \(r=0.93\); without \(\beta_2\) edits \(r=0.78\).}
+  \label{fig:transfer-corr}
 \end{figure}}{}
 
-\IfFileExists{figures/fig4_best_score_by_iteration.png}{%
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig4_best_score_by_iteration.png}
-  \caption{Best composite search score at each width. Lower is better. This is the quantity the keep rule optimizes.}
-  \label{fig:best-score}
-\end{figure}}{}
+\input{ablation_results_body.tex}
 
 \section{Discussion}
-
-\subsection*{Learnings}
-Five results constrain what this search protocol can claim.
-
-\begin{enumerate}
-  \item \textbf{The keep rule is not a loss rule.}
-  Dropping the quiz term flips every disagreement between the composite and bits per byte; dropping the parameter term flips none. At 100M the Spearman correlation of the composite with bits per byte is 0.192, so a keep there is not a ranking by held-out loss. The quiz term is the same order of magnitude as bits per byte; the parameter term only matters for edits that move parameter count by about \(10^{7}\) or more.
-
-  \item \textbf{Named papers rarely transfer; written edits often do not change the file.}
-  No arXiv id was kept at two widths. A keep at one width was discarded wherever it was retried, or it was never retried. The logged idea usually restates parallel residuals or LayerScale. Where proposal sources were saved, most are byte-identical to the kept file. Those rows are ledger entries for a paper, not tests of that paper's method.
-
-  \item \textbf{Final keeps differ on disk, not in inductive bias.}
-  The five finished \texttt{architecture.py} files are pairwise distinct by SHA-256. They are not five unrelated architectures. Results lists each hash, byte size, and family. Three widths (10M, 150M, 200M) kept PaLM/GPT-J parallel residuals without LayerScale. Two widths kept LayerScale: 50M on top of parallel residuals, and 100M as CaiT-style residual multipliers. The 10M and 150M files implement the same parallel-residual change; they are not byte-identical only because their comment banners and a few surrounding lines differ. Width, depth, heads, and feed-forward size still come from the shared scale table; what the search changed is the block topology, and that change collapsed to two families.
-
-  \item \textbf{Short-budget ranking is not full-pretrain ranking.}
-  After one ordered pass over the 50M-token shard, bits per byte fell at every width (search keeps near 2.21--2.35 down to about 1.69--1.84), while the full quiz stayed near 29\%. The composite fell mainly because loss fell. The search ranking by width is not the full-data ranking: 50M has the best full-data score, then 100M, 150M, 10M, and 200M. 200M has the lowest full-data bits per byte and the worst full-data score.
-
-  \item \textbf{A wall-clock budget is a noisy keep signal.}
-  The same code and the same step count produce one score. The one-minute budget does not fix the step count, so an unchanged file can still score differently when the minute fits more or fewer steps. The kept 150M file ran for 136--259 steps across saved copies; same steps, learning rate, and weight decay never disagreed on score. At 200M the best logged score is a discarded hyperparameter trial that missed the 0.01 threshold, and several ``keeps'' were the same bytes with more steps than the previous keep.
-\end{enumerate}
-
-\subsection*{Final architectures in detail}
-Every scale writes its last composite keep to \texttt{scales/<name>/architecture.py}. After 100 iterations at each width, those five paths hold five different byte strings. That matters for provenance: a later transfer run can point at a concrete file per width. It does not mean the search discovered five scaling-specific algorithms. Relative to the shared sequential sandwich baseline in \texttt{base.py}, the surviving edits are:
-
-\begin{itemize}
-  \item \textbf{10M.} Parallel residuals. Last keep at iteration 33 (paper 2603.14315). Attention and MLP read the same pre-norm hidden state; their post-norm outputs are added in one skip.
-  \item \textbf{50M.} LayerScale on parallel residuals. Last keep at iteration 10 (paper 2605.25263). Same parallel block, plus learnable per-channel multipliers on the residual branches.
-  \item \textbf{100M.} LayerScale. Last keep at iteration 5 (paper 2610.32492). CaiT-style residual multipliers on the branches; the ledger names Accordion, but the file is LayerScale.
-  \item \textbf{150M.} Parallel residuals. Last keep at iteration 28 (hyperparameter double learning rate on a prior parallel keep). Same family as 10M; file hash differs from 10M.
-  \item \textbf{200M.} Parallel residuals. Last keep at iteration 42 (paper 2506.05447). Same parallel family; several earlier ``keeps'' at this width reused the same bytes with more steps.
-\end{itemize}
-
-No width kept a third family (for example a changed attention kernel, a different MLP, or an optimizer rewrite) as its final on-disk architecture. The paper titles in the ledgers therefore overstate diversity: five keeps, two block templates.
-
-The 200M log makes the wall-clock point concrete. The first keep lowered bits per byte from 2.415 to 2.370 while the quiz rose; the composite still cleared 0.01. The next three hyperparameter turns used the same file for 77--79 steps against 162 for the keep, so they are not clean learning-rate comparisons. Later ``keeps'' at iterations 17 and 42 reused the same bytes at 167 and 169 steps. Iteration 25 actually changed the file (SwiGLU channel reweighting): bits per byte alone would have kept it, the composite discarded it. Iteration 42's composite keep was carried by the quiz, not by a new low in bits per byte.
-
-A claim that one change scales has to train that same file at the other widths for the same number of steps. That is the \texttt{--scale-test} option. Study~1 did not make that the primary measurement: each width picked its own papers, and many written edits left the code unchanged.
-
-\subsection*{Next experiment}
-Experiment~1 is archived under \texttt{research/experiment1/}. Experiment~2 (\texttt{research/experiment2/}) is the transformer arm: shared \texttt{model.py}, agent paper edits, 10M BPB gate (\(\varepsilon=0.01\)), matched-step promote at 50M--200M, \(S=2048\). Sibling family arms reuse that protocol with different backbones: \texttt{research/experiment-mamba/} (selective SSM), \texttt{research/experiment-lfm/} (liquid/LFM hybrid), and \texttt{research/experiment-moe/} (sparse MoE). The cross-family question is whether pretraining RSI remains productive as width grows, and whether that depends on inductive bias.
-
-\InputIfFileExists{appendix_papers.tex}{}{}
+\input{discussion_body.tex}
 
 \bibliographystyle{plainnat}
-\begin{thebibliography}{9}
-\bibitem[Kaplan et~al.(2020)]{kaplan2020}
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
-\newblock Scaling laws for neural language models.
-\newblock \emph{arXiv:2001.08361}, 2020.
-
-\bibitem[Hoffmann et~al.(2022)]{hoffmann2022}
-Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de~Las~Casas, Lisa~Anne Hendricks, Johannes Welbl, Aidan Clark, et~al.
-\newblock Training compute-optimal large language models.
-\newblock \emph{arXiv:2203.15556}, 2022.
-
-\bibitem[Tay et~al.(2022)]{tay2022}
-Yi Tay, Mostafa Dehghani, Samira Abnar, Hyung~Won Chung, William Fedus, Jinfeng Rao, Sharan Narang, Vinh~Q. Tran, Dani Yogatama, and Donald Metzler.
-\newblock Scaling laws vs model architectures: How does inductive bias influence scaling?
-\newblock \emph{arXiv:2207.10551}, 2022.
-
-\bibitem[Ivgi et~al.(2022)Ivgi, Carmon, and Berant]{ivgi2022}
-Maor Ivgi, Yair Carmon, and Jonathan Berant.
-\newblock Scaling laws under the microscope: Predicting transformer performance from small scale experiments.
-\newblock \emph{arXiv:2202.06387}, 2022.
-
-\bibitem[Choshen et~al.(2024)]{choshen2024}
-Leshem Choshen, Yang Zhang, and Jacob Andreas.
-\newblock A hitchhiker's guide to scaling law estimation.
-\newblock \emph{arXiv:2410.11840}, 2024.
-
-\bibitem[Tay et~al.(2021)]{tay2021}
-Yi Tay, Mostafa Dehghani, Jinfeng Rao, William Fedus, Samira Abnar, Hyung~Won Chung, Sharan Narang, Dani Yogatama, Ashish Vaswani, and Donald Metzler.
-\newblock Scale efficiently: Insights from pre-training and fine-tuning transformers.
-\newblock \emph{arXiv:2109.10686}, 2021.
+\begin{thebibliography}{99}
+\input{references_body.tex}
 \end{thebibliography}
+
+\appendix
+\input{appendix_extra_tables.tex}
+\FloatBarrier
+\input{appendix_study1.tex}
+\InputIfFileExists{appendix_papers.tex}{}{}
+
+\FloatBarrier
+\input{neurips_checklist_body.tex}
 
 \end{document}

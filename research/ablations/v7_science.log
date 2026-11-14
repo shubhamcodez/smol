@@ -1,0 +1,437 @@
+[reject] mamba i10 then_best=7 method=mutator_on_thenbest d=0.015248869574915336
+[reject] mamba i14 then_best=11 method=mutator_on_thenbest d=0.008224614563345334
+[reject] mamba i17 then_best=11 method=mutator_on_thenbest d=-0.003505047116373561
+[reject] mamba i24 then_best=11 method=mutator_on_thenbest d=0.0027130794312106854
+[reject] mamba i46 then_best=11 method=mutator_on_thenbest d=0.004485253266739431
+[reject] mamba i51 then_best=11 method=mutator_on_thenbest d=0.008169127618758543
+[reject] mamba i55 then_best=11 method=mutator_on_thenbest d=-0.003505047116373561
+[reject] mamba i73 then_best=11 method=mutator_on_thenbest d=0.0050185161944273915
+[reject] mamba i79 then_best=11 method=mutator_on_thenbest d=-0.003505047116373561
+[reject] mamba i88 then_best=11 method=mutator_on_thenbest d=7.746806207453716e-05
+[reject] lfm i6 then_best=1 method=mutator_on_thenbest d=0.002278317623105597
+[reject] lfm i10 then_best=7 method=mutator_on_thenbest d=0.019673927969948046
+[reject] lfm i17 then_best=11 method=mutator_on_thenbest d=0.0
+[reject] lfm i20 then_best=11 method=mutator_on_thenbest d=-0.0008995655558705629
+[reject] lfm i36 then_best=11 method=mutator_on_thenbest d=-0.0008995655558705629
+[reject] lfm i39 then_best=11 method=mutator_on_thenbest d=0.0020197932282610687
+[reject] lfm i62 then_best=11 method=mutator_on_thenbest d=-0.0008995655558705629
+[reject] lfm i64 then_best=11 method=mutator_on_thenbest d=-0.0006733260718583267
+[reject] lfm i73 then_best=11 method=mutator_on_thenbest d=0.0
+[reject] lfm i79 then_best=11 method=mutator_on_thenbest d=-0.002398360515307063
+[reject] moe i8 then_best=6 method=mutator_on_thenbest d=0.0016375354443174395
+[reject] moe i9 then_best=6 method=mutator_on_thenbest d=0.01101605924509963
+[reject] moe i18 then_best=10 method=mutator_on_thenbest d=0.007376447732440283
+[reject] moe i31 then_best=10 method=mutator_on_thenbest d=0.0
+[reject] moe i54 then_best=34 method=mutator_on_thenbest d=0.02558435587016361
+[reject] moe i58 then_best=34 method=mutator_on_thenbest d=0.0011733976508800925
+[reject] moe i76 then_best=34 method=mutator_on_thenbest d=0.0
+[reject] moe i77 then_best=34 method=mutator_on_thenbest d=0.0
+[reject] moe i78 then_best=34 method=mutator_on_thenbest d=0.0020188127955014235
+[reject] moe i84 then_best=34 method=mutator_on_thenbest d=0.02558435587016361
+[v7] reject manifest n=30
+[v7] 308 jobs (306 remaining, 198 done keys)
+[skip] width_ms/champ/transformer/50m/seed1337
+[skip] width_ms/beta2/transformer/50m/seed1337/b2=0.999
+[run] width_ms/champ/transformer/50m/seed1338 steps=2048 src=model.kept.py
+score    3.3043    bpb    1.8925    loss   6.1988    acc    31.9%
+tasks    mmlu 34%   arc 11%   openbookqa 19%   arc_easy 25%   hellaswag 23%   piqa 53%   winogrande 52%   boolq 52%   commonsenseqa 14%   socialiqa 36%
+train    2048 steps    527s    49.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/50m/seed1338 bpb=1.8925333939501248
+[run] width_ms/beta2/transformer/50m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4825    bpb    2.0646    loss   6.7623    acc    31.6%
+tasks    mmlu 36%   arc 16%   openbookqa 22%   arc_easy 23%   hellaswag 20%   piqa 53%   winogrande 55%   boolq 44%   commonsenseqa 17%   socialiqa 30%
+train    2048 steps    323s    49.2M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/50m/seed1338/b2=0.999 bpb=2.0645635604954187
+[run] width_ms/champ/transformer/50m/seed1339 steps=2048 src=model.kept.py
+score    3.3757    bpb    1.9701    loss   6.2931    acc    32.2%
+tasks    mmlu 31%   arc 25%   openbookqa 30%   arc_easy 22%   hellaswag 27%   piqa 41%   winogrande 53%   boolq 48%   commonsenseqa 14%   socialiqa 31%
+train    2048 steps    286s    49.3M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/50m/seed1339 bpb=1.9700896152550988
+[run] width_ms/beta2/transformer/50m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.5593    bpb    2.1226    loss   6.7803    acc    30.6%
+tasks    mmlu 28%   arc 20%   openbookqa 22%   arc_easy 31%   hellaswag 28%   piqa 38%   winogrande 52%   boolq 48%   commonsenseqa 9%   socialiqa 30%
+train    2048 steps    258s    49.2M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/50m/seed1339/b2=0.999 bpb=2.122616444579542
+[run] width_ms/champ/transformer/150m/seed1337 steps=2048 src=model.kept.py
+score    3.4444    bpb    1.9560    loss   6.3023    acc    33.1%
+tasks    mmlu 17%   arc 25%   openbookqa 34%   arc_easy 30%   hellaswag 28%   piqa 56%   winogrande 42%   boolq 36%   commonsenseqa 27%   socialiqa 36%
+train    2048 steps    536s    150.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/150m/seed1337 bpb=1.955955049919963
+[run] width_ms/beta2/transformer/150m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.5442    bpb    2.0466    loss   6.5943    acc    32.7%
+tasks    mmlu 19%   arc 27%   openbookqa 38%   arc_easy 27%   hellaswag 27%   piqa 55%   winogrande 42%   boolq 36%   commonsenseqa 22%   socialiqa 36%
+train    2048 steps    529s    150.7M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/150m/seed1337/b2=0.999 bpb=2.0465775228369787
+[run] width_ms/champ/transformer/150m/seed1338 steps=2048 src=model.kept.py
+score    3.4116    bpb    1.9013    loss   6.2276    acc    32.0%
+tasks    mmlu 33%   arc 12%   openbookqa 20%   arc_easy 20%   hellaswag 22%   piqa 56%   winogrande 56%   boolq 44%   commonsenseqa 22%   socialiqa 34%
+train    2048 steps    530s    150.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/150m/seed1338 bpb=1.9013320406029677
+[run] width_ms/beta2/transformer/150m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4687    bpb    1.9710    loss   6.4560    acc    32.7%
+tasks    mmlu 38%   arc 16%   openbookqa 20%   arc_easy 20%   hellaswag 28%   piqa 58%   winogrande 55%   boolq 44%   commonsenseqa 17%   socialiqa 31%
+train    2048 steps    620s    150.7M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/150m/seed1338/b2=0.999 bpb=1.9710485505705202
+[run] width_ms/champ/transformer/150m/seed1339 steps=2048 src=model.kept.py
+score    3.4772    bpb    1.9700    loss   6.2928    acc    32.2%
+tasks    mmlu 33%   arc 22%   openbookqa 28%   arc_easy 20%   hellaswag 27%   piqa 44%   winogrande 52%   boolq 48%   commonsenseqa 12%   socialiqa 36%
+train    2048 steps    830s    150.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/150m/seed1339 bpb=1.970012928559171
+[run] width_ms/beta2/transformer/150m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.5723    bpb    2.0622    loss   6.5873    acc    32.0%
+tasks    mmlu 27%   arc 25%   openbookqa 22%   arc_easy 38%   hellaswag 23%   piqa 39%   winogrande 53%   boolq 48%   commonsenseqa 14%   socialiqa 31%
+train    2048 steps    835s    150.7M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/150m/seed1339/b2=0.999 bpb=2.062212084943255
+[run] width_ms/champ/transformer/200m/seed1337 steps=2048 src=model.kept.py
+score    3.5163    bpb    1.9599    loss   6.3150    acc    32.3%
+tasks    mmlu 17%   arc 27%   openbookqa 34%   arc_easy 28%   hellaswag 27%   piqa 56%   winogrande 36%   boolq 36%   commonsenseqa 27%   socialiqa 36%
+train    2048 steps    1210s    203.3M params    cuda
+gpu      ██████░░░░  3.9 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/200m/seed1337 bpb=1.9599126037524581
+[run] width_ms/beta2/transformer/200m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.5877    bpb    2.0690    loss   6.6667    acc    34.2%
+tasks    mmlu 22%   arc 31%   openbookqa 36%   arc_easy 25%   hellaswag 30%   piqa 59%   winogrande 44%   boolq 36%   commonsenseqa 23%   socialiqa 36%
+train    2048 steps    1230s    203.1M params    cuda
+gpu      ██████░░░░  3.8 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/200m/seed1337/b2=0.999 bpb=2.0690450228427824
+[run] width_ms/champ/transformer/200m/seed1338 steps=2048 src=model.kept.py
+score    3.4634    bpb    1.9070    loss   6.2461    acc    32.3%
+tasks    mmlu 36%   arc 14%   openbookqa 23%   arc_easy 23%   hellaswag 20%   piqa 58%   winogrande 52%   boolq 44%   commonsenseqa 16%   socialiqa 38%
+train    2048 steps    1178s    203.3M params    cuda
+gpu      ██████░░░░  3.8 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/200m/seed1338 bpb=1.906974087422027
+[run] width_ms/beta2/transformer/200m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.5816    bpb    2.0035    loss   6.5624    acc    31.2%
+tasks    mmlu 36%   arc 17%   openbookqa 17%   arc_easy 20%   hellaswag 20%   piqa 58%   winogrande 53%   boolq 44%   commonsenseqa 16%   socialiqa 31%
+train    2048 steps    1165s    203.1M params    cuda
+gpu      ██████░░░░  3.7 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/200m/seed1338/b2=0.999 bpb=2.0035287362006557
+[run] width_ms/champ/transformer/200m/seed1339 steps=2048 src=model.kept.py
+score    3.5074    bpb    1.9728    loss   6.3018    acc    33.4%
+tasks    mmlu 28%   arc 27%   openbookqa 30%   arc_easy 33%   hellaswag 27%   piqa 42%   winogrande 55%   boolq 48%   commonsenseqa 12%   socialiqa 33%
+train    2048 steps    1174s    203.3M params    cuda
+gpu      ███████░░░  4.4 gb/  6.0 gb used
+[ok] width_ms/champ/transformer/200m/seed1339 bpb=1.9728237369082897
+[run] width_ms/beta2/transformer/200m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.6600    bpb    2.0882    loss   6.6704    acc    31.6%
+tasks    mmlu 28%   arc 23%   openbookqa 22%   arc_easy 33%   hellaswag 25%   piqa 39%   winogrande 52%   boolq 48%   commonsenseqa 12%   socialiqa 33%
+train    2048 steps    1108s    203.1M params    cuda
+gpu      ███████░░░  4.4 gb/  6.0 gb used
+[ok] width_ms/beta2/transformer/200m/seed1339/b2=0.999 bpb=2.0882058240021473
+[run] width_ms/champ/mamba/50m/seed1337 steps=2048 src=model.kept.py
+score    3.3539    bpb    1.9416    loss   6.2561    acc    32.2%
+tasks    mmlu 17%   arc 25%   openbookqa 33%   arc_easy 27%   hellaswag 30%   piqa 53%   winogrande 42%   boolq 36%   commonsenseqa 25%   socialiqa 34%
+train    2048 steps    1897s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/50m/seed1337 bpb=1.9416191389823918
+[run] width_ms/beta2/mamba/50m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.3942    bpb    2.0101    loss   6.4768    acc    33.6%
+tasks    mmlu 19%   arc 28%   openbookqa 38%   arc_easy 31%   hellaswag 23%   piqa 56%   winogrande 44%   boolq 36%   commonsenseqa 27%   socialiqa 34%
+train    2048 steps    1782s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/50m/seed1337/b2=0.999 bpb=2.0101256479095118
+[run] width_ms/champ/mamba/50m/seed1338 steps=2048 src=model.kept.py
+score    3.2466    bpb    1.8812    loss   6.1618    acc    34.5%
+tasks    mmlu 36%   arc 17%   openbookqa 17%   arc_easy 28%   hellaswag 25%   piqa 58%   winogrande 56%   boolq 50%   commonsenseqa 22%   socialiqa 36%
+train    2048 steps    1768s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/50m/seed1338 bpb=1.8812480128267932
+[run] width_ms/beta2/mamba/50m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.3467    bpb    1.9376    loss   6.3465    acc    32.3%
+tasks    mmlu 31%   arc 14%   openbookqa 20%   arc_easy 25%   hellaswag 23%   piqa 61%   winogrande 55%   boolq 41%   commonsenseqa 19%   socialiqa 34%
+train    2048 steps    1518s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/50m/seed1338/b2=0.999 bpb=1.9376234508808343
+[run] width_ms/champ/mamba/50m/seed1339 steps=2048 src=model.kept.py
+score    3.3500    bpb    1.9658    loss   6.2794    acc    33.6%
+tasks    mmlu 33%   arc 19%   openbookqa 30%   arc_easy 27%   hellaswag 28%   piqa 48%   winogrande 58%   boolq 48%   commonsenseqa 16%   socialiqa 30%
+train    2048 steps    1522s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/50m/seed1339 bpb=1.965817803827265
+[run] width_ms/beta2/mamba/50m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.4181    bpb    2.0152    loss   6.4372    acc    32.7%
+tasks    mmlu 33%   arc 27%   openbookqa 25%   arc_easy 28%   hellaswag 23%   piqa 47%   winogrande 58%   boolq 48%   commonsenseqa 9%   socialiqa 28%
+train    2048 steps    1517s    56.0M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/50m/seed1339/b2=0.999 bpb=2.015227500575777
+[run] width_ms/champ/mamba/150m/seed1337 steps=2048 src=model.kept.py
+score    3.4846    bpb    1.9441    loss   6.2642    acc    31.7%
+tasks    mmlu 17%   arc 27%   openbookqa 30%   arc_easy 25%   hellaswag 25%   piqa 55%   winogrande 44%   boolq 36%   commonsenseqa 23%   socialiqa 36%
+train    2048 steps    3121s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/150m/seed1337 bpb=1.944127640943963
+[run] width_ms/beta2/mamba/150m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.4965    bpb    1.9966    loss   6.4332    acc    33.8%
+tasks    mmlu 23%   arc 31%   openbookqa 31%   arc_easy 28%   hellaswag 30%   piqa 58%   winogrande 38%   boolq 36%   commonsenseqa 27%   socialiqa 36%
+train    2048 steps    3111s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/150m/seed1337/b2=0.999 bpb=1.9965879017320942
+[run] width_ms/champ/mamba/150m/seed1338 steps=2048 src=model.kept.py
+score    3.3699    bpb    1.8826    loss   6.1661    acc    34.4%
+tasks    mmlu 36%   arc 17%   openbookqa 17%   arc_easy 27%   hellaswag 27%   piqa 58%   winogrande 55%   boolq 56%   commonsenseqa 14%   socialiqa 38%
+train    2048 steps    3119s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/150m/seed1338 bpb=1.882551157136113
+[run] width_ms/beta2/mamba/150m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4562    bpb    1.9282    loss   6.3155    acc    32.3%
+tasks    mmlu 30%   arc 12%   openbookqa 17%   arc_easy 20%   hellaswag 23%   piqa 55%   winogrande 53%   boolq 58%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    3127s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/150m/seed1338/b2=0.999 bpb=1.9281691375973873
+[run] width_ms/champ/mamba/150m/seed1339 steps=2048 src=model.kept.py
+score    3.5107    bpb    1.9671    loss   6.2835    acc    31.6%
+tasks    mmlu 34%   arc 22%   openbookqa 27%   arc_easy 25%   hellaswag 23%   piqa 41%   winogrande 53%   boolq 48%   commonsenseqa 11%   socialiqa 31%
+train    2048 steps    3116s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/150m/seed1339 bpb=1.9671040541645628
+[run] width_ms/beta2/mamba/150m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.5324    bpb    2.0138    loss   6.4327    acc    32.8%
+tasks    mmlu 30%   arc 27%   openbookqa 27%   arc_easy 27%   hellaswag 25%   piqa 44%   winogrande 52%   boolq 48%   commonsenseqa 12%   socialiqa 38%
+train    2048 steps    3077s    174.9M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/150m/seed1339/b2=0.999 bpb=2.0137981676703487
+[run] width_ms/champ/mamba/200m/seed1337 steps=2048 src=model.kept.py
+score    3.5375    bpb    1.9490    loss   6.2798    acc    32.5%
+tasks    mmlu 20%   arc 25%   openbookqa 33%   arc_easy 30%   hellaswag 23%   piqa 52%   winogrande 45%   boolq 36%   commonsenseqa 25%   socialiqa 36%
+train    2048 steps    4515s    238.5M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/200m/seed1337 bpb=1.948979381826198
+[run] width_ms/beta2/mamba/200m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.5984    bpb    1.9975    loss   6.4360    acc    31.9%
+tasks    mmlu 16%   arc 28%   openbookqa 28%   arc_easy 31%   hellaswag 25%   piqa 53%   winogrande 42%   boolq 36%   commonsenseqa 23%   socialiqa 36%
+train    2048 steps    4498s    238.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/200m/seed1337/b2=0.999 bpb=1.9974525879300657
+[run] width_ms/champ/mamba/200m/seed1338 steps=2048 src=model.kept.py
+score    3.4573    bpb    1.8844    loss   6.1722    acc    33.3%
+tasks    mmlu 31%   arc 14%   openbookqa 17%   arc_easy 23%   hellaswag 23%   piqa 58%   winogrande 53%   boolq 53%   commonsenseqa 20%   socialiqa 39%
+train    2048 steps    4510s    238.5M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/200m/seed1338 bpb=1.8844115368743402
+[run] width_ms/beta2/mamba/200m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4743    bpb    1.9327    loss   6.3305    acc    34.8%
+tasks    mmlu 34%   arc 16%   openbookqa 23%   arc_easy 31%   hellaswag 25%   piqa 55%   winogrande 55%   boolq 55%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    4498s    238.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/200m/seed1338/b2=0.999 bpb=1.9327462931128976
+[run] width_ms/champ/mamba/200m/seed1339 steps=2048 src=model.kept.py
+score    3.5468    bpb    1.9677    loss   6.2854    acc    33.0%
+tasks    mmlu 36%   arc 23%   openbookqa 27%   arc_easy 27%   hellaswag 25%   piqa 48%   winogrande 58%   boolq 48%   commonsenseqa 8%   socialiqa 30%
+train    2048 steps    4510s    238.5M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/mamba/200m/seed1339 bpb=1.9677065105203217
+[run] width_ms/beta2/mamba/200m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.6151    bpb    2.0204    loss   6.4539    acc    32.2%
+tasks    mmlu 28%   arc 23%   openbookqa 30%   arc_easy 33%   hellaswag 27%   piqa 44%   winogrande 48%   boolq 48%   commonsenseqa 9%   socialiqa 31%
+train    2048 steps    4498s    238.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/mamba/200m/seed1339/b2=0.999 bpb=2.0204365093557635
+[run] width_ms/champ/lfm/50m/seed1337 steps=2048 src=model.kept.py
+score    3.3690    bpb    1.9674    loss   6.3391    acc    32.7%
+tasks    mmlu 20%   arc 27%   openbookqa 33%   arc_easy 27%   hellaswag 27%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 25%   socialiqa 36%
+train    2048 steps    181s    54.8M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/50m/seed1337 bpb=1.9673893562307845
+[run] width_ms/beta2/lfm/50m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.4235    bpb    2.0344    loss   6.5549    acc    33.3%
+tasks    mmlu 19%   arc 28%   openbookqa 33%   arc_easy 27%   hellaswag 27%   piqa 61%   winogrande 42%   boolq 36%   commonsenseqa 22%   socialiqa 39%
+train    2048 steps    172s    54.8M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/50m/seed1337/b2=0.999 bpb=2.034353616678603
+[run] width_ms/champ/lfm/50m/seed1338 steps=2048 src=model.kept.py
+score    3.2624    bpb    1.9045    loss   6.2381    acc    34.8%
+tasks    mmlu 36%   arc 17%   openbookqa 22%   arc_easy 22%   hellaswag 25%   piqa 61%   winogrande 50%   boolq 59%   commonsenseqa 19%   socialiqa 38%
+train    2048 steps    178s    54.8M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/50m/seed1338 bpb=1.9045181934542326
+[run] width_ms/beta2/lfm/50m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.3596    bpb    1.9611    loss   6.4234    acc    32.8%
+tasks    mmlu 34%   arc 12%   openbookqa 20%   arc_easy 23%   hellaswag 23%   piqa 56%   winogrande 55%   boolq 48%   commonsenseqa 20%   socialiqa 34%
+train    2048 steps    174s    54.8M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/50m/seed1338/b2=0.999 bpb=1.9610918223416403
+[run] width_ms/champ/lfm/50m/seed1339 steps=2048 src=model.kept.py
+score    3.4014    bpb    1.9935    loss   6.3677    acc    32.3%
+tasks    mmlu 34%   arc 19%   openbookqa 28%   arc_easy 25%   hellaswag 27%   piqa 47%   winogrande 56%   boolq 48%   commonsenseqa 9%   socialiqa 30%
+train    2048 steps    176s    54.8M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/50m/seed1339 bpb=1.99346613567193
+[run] width_ms/beta2/lfm/50m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.4752    bpb    2.0610    loss   6.5836    acc    32.0%
+tasks    mmlu 23%   arc 22%   openbookqa 22%   arc_easy 34%   hellaswag 28%   piqa 39%   winogrande 58%   boolq 48%   commonsenseqa 12%   socialiqa 33%
+train    2048 steps    173s    54.8M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/50m/seed1339/b2=0.999 bpb=2.0610377181581887
+[run] width_ms/champ/lfm/150m/seed1337 steps=2048 src=model.kept.py
+score    3.4893    bpb    1.9678    loss   6.3404    acc    32.5%
+tasks    mmlu 19%   arc 27%   openbookqa 31%   arc_easy 31%   hellaswag 28%   piqa 56%   winogrande 39%   boolq 36%   commonsenseqa 19%   socialiqa 39%
+train    2048 steps    376s    171.5M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/150m/seed1337 bpb=1.9677805535266373
+[run] width_ms/beta2/lfm/150m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.5363    bpb    2.0243    loss   6.5223    acc    33.0%
+tasks    mmlu 22%   arc 28%   openbookqa 33%   arc_easy 28%   hellaswag 25%   piqa 48%   winogrande 45%   boolq 36%   commonsenseqa 27%   socialiqa 38%
+train    2048 steps    368s    171.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/150m/seed1337/b2=0.999 bpb=2.024255524602352
+[run] width_ms/champ/lfm/150m/seed1338 steps=2048 src=model.kept.py
+score    3.4178    bpb    1.9026    loss   6.2318    acc    32.8%
+tasks    mmlu 34%   arc 12%   openbookqa 25%   arc_easy 28%   hellaswag 23%   piqa 55%   winogrande 53%   boolq 42%   commonsenseqa 17%   socialiqa 38%
+train    2048 steps    376s    171.5M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/150m/seed1338 bpb=1.902602292622203
+[run] width_ms/beta2/lfm/150m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4790    bpb    1.9513    loss   6.3913    acc    32.2%
+tasks    mmlu 38%   arc 17%   openbookqa 16%   arc_easy 22%   hellaswag 20%   piqa 56%   winogrande 55%   boolq 44%   commonsenseqa 20%   socialiqa 34%
+train    2048 steps    368s    171.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/150m/seed1338/b2=0.999 bpb=1.9513141591940502
+[run] width_ms/champ/lfm/150m/seed1339 steps=2048 src=model.kept.py
+score    3.5229    bpb    1.9858    loss   6.3433    acc    31.7%
+tasks    mmlu 33%   arc 19%   openbookqa 27%   arc_easy 20%   hellaswag 25%   piqa 48%   winogrande 56%   boolq 48%   commonsenseqa 11%   socialiqa 30%
+train    2048 steps    378s    171.5M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/150m/seed1339 bpb=1.9858145676928074
+[run] width_ms/beta2/lfm/150m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.5691    bpb    2.0320    loss   6.4908    acc    31.7%
+tasks    mmlu 31%   arc 16%   openbookqa 27%   arc_easy 27%   hellaswag 25%   piqa 41%   winogrande 58%   boolq 48%   commonsenseqa 17%   socialiqa 28%
+train    2048 steps    368s    171.4M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/150m/seed1339/b2=0.999 bpb=2.031996687061183
+[run] width_ms/champ/lfm/200m/seed1337 steps=2048 src=model.kept.py
+score    3.5386    bpb    1.9676    loss   6.3399    acc    33.1%
+tasks    mmlu 17%   arc 31%   openbookqa 30%   arc_easy 30%   hellaswag 28%   piqa 58%   winogrande 47%   boolq 36%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    536s    233.5M params    cuda
+gpu      ███████░░░  4.0 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/200m/seed1337 bpb=1.9676305981858953
+[run] width_ms/beta2/lfm/200m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.6040    bpb    2.0175    loss   6.5006    acc    32.3%
+tasks    mmlu 22%   arc 28%   openbookqa 30%   arc_easy 25%   hellaswag 25%   piqa 53%   winogrande 44%   boolq 36%   commonsenseqa 22%   socialiqa 39%
+train    2048 steps    524s    233.4M params    cuda
+gpu      ███████░░░  4.0 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/200m/seed1337/b2=0.999 bpb=2.0174943076760674
+[run] width_ms/champ/lfm/200m/seed1338 steps=2048 src=model.kept.py
+score    3.4854    bpb    1.9051    loss   6.2399    acc    32.7%
+tasks    mmlu 38%   arc 16%   openbookqa 19%   arc_easy 25%   hellaswag 19%   piqa 55%   winogrande 50%   boolq 50%   commonsenseqa 16%   socialiqa 41%
+train    2048 steps    534s    233.5M params    cuda
+gpu      ███████░░░  4.2 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/200m/seed1338 bpb=1.905085219230064
+[run] width_ms/beta2/lfm/200m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.5352    bpb    1.9487    loss   6.3828    acc    32.3%
+tasks    mmlu 31%   arc 16%   openbookqa 19%   arc_easy 22%   hellaswag 25%   piqa 53%   winogrande 50%   boolq 56%   commonsenseqa 19%   socialiqa 33%
+train    2048 steps    523s    233.4M params    cuda
+gpu      ███████░░░  4.2 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/200m/seed1338/b2=0.999 bpb=1.9486948637901613
+[run] width_ms/champ/lfm/200m/seed1339 steps=2048 src=model.kept.py
+score    3.6022    bpb    1.9906    loss   6.3586    acc    31.1%
+tasks    mmlu 33%   arc 19%   openbookqa 27%   arc_easy 23%   hellaswag 23%   piqa 45%   winogrande 52%   boolq 48%   commonsenseqa 8%   socialiqa 33%
+train    2048 steps    534s    233.5M params    cuda
+gpu      ████████░░  4.5 gb/  6.0 gb used
+[ok] width_ms/champ/lfm/200m/seed1339 bpb=1.9906021798365465
+[run] width_ms/beta2/lfm/200m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.6259    bpb    2.0424    loss   6.5242    acc    32.5%
+tasks    mmlu 30%   arc 19%   openbookqa 28%   arc_easy 28%   hellaswag 27%   piqa 45%   winogrande 55%   boolq 48%   commonsenseqa 12%   socialiqa 33%
+train    2048 steps    555s    233.4M params    cuda
+gpu      ████████░░  5.1 gb/  6.0 gb used
+[ok] width_ms/beta2/lfm/200m/seed1339/b2=0.999 bpb=2.0424401611148397
+[run] width_ms/champ/moe/50m/seed1337 steps=2048 src=model.kept.py
+score    3.4227    bpb    1.9652    loss   6.3321    acc    32.7%
+tasks    mmlu 19%   arc 30%   openbookqa 33%   arc_easy 28%   hellaswag 27%   piqa 55%   winogrande 42%   boolq 36%   commonsenseqa 23%   socialiqa 34%
+train    2048 steps    1499s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/moe/50m/seed1337 bpb=1.9652129804912868
+[run] width_ms/beta2/moe/50m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.5288    bpb    2.0838    loss   6.7142    acc    33.3%
+tasks    mmlu 23%   arc 28%   openbookqa 33%   arc_easy 33%   hellaswag 28%   piqa 52%   winogrande 42%   boolq 36%   commonsenseqa 23%   socialiqa 34%
+train    2048 steps    1087s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/50m/seed1337/b2=0.999 bpb=2.083794963135335
+[run] width_ms/champ/moe/50m/seed1338 steps=2048 src=model.kept.py
+score    3.3767    bpb    1.9098    loss   6.2553    acc    32.2%
+tasks    mmlu 38%   arc 16%   openbookqa 19%   arc_easy 28%   hellaswag 23%   piqa 55%   winogrande 50%   boolq 41%   commonsenseqa 20%   socialiqa 33%
+train    2048 steps    1085s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/moe/50m/seed1338 bpb=1.9097919831068768
+[run] width_ms/beta2/moe/50m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.4786    bpb    2.0180    loss   6.6097    acc    32.5%
+tasks    mmlu 36%   arc 12%   openbookqa 25%   arc_easy 27%   hellaswag 22%   piqa 56%   winogrande 53%   boolq 44%   commonsenseqa 19%   socialiqa 31%
+train    2048 steps    1036s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/50m/seed1338/b2=0.999 bpb=2.0179929137668062
+[run] width_ms/champ/moe/50m/seed1339 steps=2048 src=model.kept.py
+score    3.4436    bpb    1.9861    loss   6.3442    acc    32.7%
+tasks    mmlu 33%   arc 23%   openbookqa 30%   arc_easy 25%   hellaswag 25%   piqa 42%   winogrande 53%   boolq 48%   commonsenseqa 12%   socialiqa 34%
+train    2048 steps    1061s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/moe/50m/seed1339 bpb=1.9861119846272675
+[run] width_ms/beta2/moe/50m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.5890    bpb    2.0940    loss   6.6890    acc    30.8%
+tasks    mmlu 30%   arc 23%   openbookqa 25%   arc_easy 27%   hellaswag 25%   piqa 42%   winogrande 52%   boolq 48%   commonsenseqa 8%   socialiqa 28%
+train    2048 steps    1044s    110.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/50m/seed1339/b2=0.999 bpb=2.09404563321992
+[run] width_ms/champ/moe/150m/seed1337 steps=2048 src=model.kept.py
+score    3.6805    bpb    1.9621    loss   6.3220    acc    33.1%
+tasks    mmlu 20%   arc 28%   openbookqa 34%   arc_easy 33%   hellaswag 25%   piqa 56%   winogrande 36%   boolq 36%   commonsenseqa 28%   socialiqa 34%
+train    2048 steps    3335s    380.9M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] width_ms/champ/moe/150m/seed1337 bpb=1.9620633494997155
+[run] width_ms/beta2/moe/150m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.7794    bpb    2.0767    loss   6.6913    acc    33.9%
+tasks    mmlu 23%   arc 27%   openbookqa 31%   arc_easy 31%   hellaswag 31%   piqa 55%   winogrande 48%   boolq 36%   commonsenseqa 22%   socialiqa 34%
+train    2048 steps    3040s    380.9M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/150m/seed1337/b2=0.999 bpb=2.076697994235639
+[run] width_ms/champ/moe/150m/seed1338 steps=2048 src=model.kept.py
+score    3.6607    bpb    1.9079    loss   6.2491    acc    31.4%
+tasks    mmlu 33%   arc 11%   openbookqa 19%   arc_easy 27%   hellaswag 19%   piqa 61%   winogrande 53%   boolq 42%   commonsenseqa 17%   socialiqa 33%
+train    2048 steps    3433s    380.9M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] width_ms/champ/moe/150m/seed1338 bpb=1.9079044524437223
+[run] width_ms/beta2/moe/150m/seed1338/b2=0.999 steps=2048 src=base.py
+score    3.7221    bpb    1.9818    loss   6.4913    acc    32.0%
+tasks    mmlu 38%   arc 16%   openbookqa 17%   arc_easy 22%   hellaswag 25%   piqa 58%   winogrande 52%   boolq 44%   commonsenseqa 17%   socialiqa 33%
+train    2048 steps    3429s    380.9M params    cuda
+gpu      ██████████  5.8 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/150m/seed1338/b2=0.999 bpb=1.981824956488073
+[run] width_ms/champ/moe/150m/seed1339 steps=2048 src=model.kept.py
+score    3.7362    bpb    1.9897    loss   6.3557    acc    31.7%
+tasks    mmlu 31%   arc 22%   openbookqa 30%   arc_easy 23%   hellaswag 28%   piqa 42%   winogrande 56%   boolq 48%   commonsenseqa 8%   socialiqa 28%
+train    2048 steps    3904s    380.9M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] width_ms/champ/moe/150m/seed1339 bpb=1.9897113658299515
+[run] width_ms/beta2/moe/150m/seed1339/b2=0.999 steps=2048 src=base.py
+score    3.8280    bpb    2.0721    loss   6.6190    acc    31.2%
+tasks    mmlu 30%   arc 27%   openbookqa 25%   arc_easy 31%   hellaswag 25%   piqa 38%   winogrande 50%   boolq 48%   commonsenseqa 9%   socialiqa 30%
+train    2048 steps    2781s    380.9M params    cuda
+gpu      ██████████  5.9 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/150m/seed1339/b2=0.999 bpb=2.0721160278094337
+[run] width_ms/champ/moe/200m/seed1337 steps=2048 src=model.kept.py
+score    3.8542    bpb    1.9636    loss   6.3270    acc    32.5%
+tasks    mmlu 19%   arc 27%   openbookqa 34%   arc_easy 28%   hellaswag 25%   piqa 58%   winogrande 41%   boolq 36%   commonsenseqa 23%   socialiqa 34%
+train    2048 steps    5875s    540.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/moe/200m/seed1337 bpb=1.9636157075356817
+[run] width_ms/beta2/moe/200m/seed1337/b2=0.999 steps=2048 src=base.py
+score    3.9459    bpb    2.0646    loss   6.6525    acc    33.0%
+tasks    mmlu 20%   arc 31%   openbookqa 33%   arc_easy 23%   hellaswag 28%   piqa 58%   winogrande 44%   boolq 36%   commonsenseqa 22%   socialiqa 34%
+train    2048 steps    5346s    540.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/beta2/moe/200m/seed1337/b2=0.999 bpb=2.0646491091989407
+[run] width_ms/champ/moe/200m/seed1338 steps=2048 src=model.kept.py
+score    3.7707    bpb    1.9082    loss   6.2502    acc    33.9%
+tasks    mmlu 36%   arc 16%   openbookqa 19%   arc_easy 28%   hellaswag 23%   piqa 58%   winogrande 52%   boolq 53%   commonsenseqa 19%   socialiqa 36%
+train    2048 steps    5724s    540.6M params    cuda
+gpu      ██████████  6.0 gb/  6.0 gb used
+[ok] width_ms/champ/moe/200m/seed1338 bpb=1.908213089490973
+[run] width_ms/beta2/moe/200m/seed1338/b2=0.999 steps=2048 src=base.py

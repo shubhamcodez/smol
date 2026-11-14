@@ -1,8 +1,8 @@
 {
-  "iteration": 0,
-  "bpb_10m": 2.1732303585896617,
-  "paper_id": "",
-  "idea": "base.py",
-  "model_sha256": "6794b8c6304e5bb9694a81e12f285083cbd1263a9d7d78f42caa6476bef17efa",
+  "iteration": 11,
+  "bpb_10m": 2.0019451204475787,
+  "paper_id": "2502.02732",
+  "idea": "Peri-LN: RMSNorm after embeddings",
+  "model_sha256": "9ec14534fb66247f32375133994159688d9bed76ed20f668f04bc6f449bda3b0",
   "family": "lfm"
 }
